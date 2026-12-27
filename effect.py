@@ -39,12 +39,29 @@ def describe(gap):
     return " | ".join(f"{b:+.1f}% ({lo:+.1f} to {hi:+.1f})" for b, lo, hi in estimate(gap).values())
 
 
+def winter_change(gap):
+    """How far the gap moved over each winter: weeks 40 to 50, then weeks 3 to 13 of the next year."""
+    g = gap.set_index(["year", "week"]).gap
+    return [100 * np.expm1(g.loc[y, 3:13].mean() - g.loc[y - 1, 40:50].mean()) for y in (2024, 2025)]
+
+
+def smallest_detectable(gap):
+    """Smallest change this comparison would detect 80% of the time. 1.96 + 0.84 = 2.8 standard errors."""
+    _, low, high = estimate(gap)["difference"]
+    return 100 * 2.8 * (np.log1p(high / 100) - np.log1p(low / 100)) / (2 * 1.98)
+
+
 def main():
     trips = pd.read_csv("tableau/trips_by_region.csv", parse_dates=["trip_date"])
     print("| trips | compared with | 2023 to 2024 (placebo) | 2024 to 2025 (fee) | difference |\n|---|---|---|---|---|")
     for group, services in GROUPS.items():
         for control in CONTROLS:
             print(f"| {group} | {control[0].lower() + control[1:]} | {describe(weekly_gap(trips, services, control))} |")
+    for control in CONTROLS:
+        gap = weekly_gap(trips, ["Uber", "Lyft"], control)
+        before, fee = winter_change(gap)
+        print(f"\nUber + Lyft vs {control[0].lower() + control[1:]}: the gap moved {before:+.1f}% in winter 2023-24 and {fee:+.1f}% "
+              f"in winter 2024-25. Smallest detectable change: about {smallest_detectable(gap):.1f}%")
     # Neither area is in the fee zone, so a large difference here means the method moves on its own.
     print("\nPretend the rest of Manhattan is the fee zone, compared with outside Manhattan (Uber + Lyft):")
     print(describe(weekly_gap(trips, ["Uber", "Lyft"], "Outside Manhattan", zone="Rest of Manhattan")))

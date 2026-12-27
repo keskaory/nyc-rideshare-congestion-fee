@@ -4,7 +4,9 @@
 
 On January 5, 2025, New York started adding $1.50 to Uber and Lyft trips that touch Manhattan's congestion zone (local streets south of 60th). I wanted to see what happened to those trips afterward, so I ran 714 million of them from 2023 to 2025 through Spark, plus 128 million taxi trips (about 843 million in total), and put the main results in Tableau.
 
-Daily Uber and Lyft trips in the fee zone fell 3.6% in 2025 while the rest of the city grew 4.9%. That looks like the fee at first. But the gap was almost as big the year before, when there was no fee: zone trips fell 1.8% while the rest of the city grew 5.9%. Taxis also picked up more trips than Uber and Lyft lost. So I don't think the drop is good evidence that the fee kept people from riding, though I can't show the fee did nothing either.
+Not in a way I can show. Daily Uber and Lyft trips in the fee zone fell 3.6% in 2025 while the rest of the city grew 4.9%, which looks like the fee at first. But the gap was almost as big the year before, when there was no fee: zone trips fell 1.8% while the rest of the city grew 5.9%. I still can't rule out a small effect.
+
+![Weekly Uber and Lyft trips in the fee zone relative to other areas, 2023 to 2025. The zone falls behind by about the same amount before and after the fee.](tableau/gap.png)
 
 **Dashboard:** [see it on Tableau Public](https://public.tableau.com/app/profile/kaory.gatmaitan/viz/NYCridesharetripsaftercongestionfee/Dashboard1)
 
@@ -42,9 +44,14 @@ The table shows how fee-zone trips changed compared with each area, matching the
 | with taxis | rest of Manhattan | -3.7% (-4.4 to -2.9) | -2.5% (-3.2 to -1.7) | +1.3% (-0.1 to +2.7) |
 | with taxis | outside Manhattan | -5.5% (-6.9 to -4.0) | -4.8% (-6.1 to -3.4) | +0.7% (-1.6 to +3.1) |
 
-The first column isn't near zero. The zone was already losing ground at about the same rate, and none of the differences in this table can be told apart from no change.
+The first column isn't near zero. The zone was already losing ground at about the same rate, and none of the differences in this table can be told apart from no change. There wasn't a sudden drop in January 2025 either. The gap moved about as much that winter as it did the winter before.
 
-It gets messier when I split it up:
+That isn't the same as showing the fee did nothing. At best, this comparison could reliably pick up a change of about 2.3% against the rest of Manhattan, or 3.4% against everywhere else. A $1.50 fee on a $41 trip could easily have a smaller effect than that.
+
+It gets messier when I split it up. Uber was losing ground in the zone before the fee, while Lyft was gaining and then reversed. That could be riders moving between the two, which is why I trust the combined rows more, but I can't prove it. The big taxi number in there is because taxi trips outside Manhattan grew 61%, mostly from trips booked in an app.
+
+<details>
+<summary>Uber, Lyft and taxis separately</summary>
 
 | trips | compared with | 2023 to 2024 (no fee) | 2024 to 2025 (fee) | difference |
 |---|---|---|---|---|
@@ -55,7 +62,7 @@ It gets messier when I split it up:
 | taxis | rest of Manhattan | +0.8% (-0.3 to +1.9) | +2.3% (+1.1 to +3.4) | +1.4% (-0.3 to +3.2) |
 | taxis | outside Manhattan | +6.1% (+0.4 to +12.1) | -27.3% (-31.8 to -22.6) | -31.5% (-38.3 to -24.0) |
 
-Uber was losing ground in the zone before the fee, while Lyft was gaining and then reversed. That could be riders moving between the two, which is why I trust the combined rows more, but I can't prove it. The big taxi number is there because taxi trips outside Manhattan grew 61%, mostly from trips booked in an app.
+</details>
 
 Taxi trips in the zone went from 81,341 to 94,420 a day, up 16%. Add them to Uber and Lyft and total trips in the zone rose 1.6%. All of the taxi growth came from trips with a fare set by an app, which went from 8,384 to 22,279 a day. That fits what the [city's own report](https://www.nyc.gov/assets/tlc/downloads/pdf/license-pause-report-2026-02.pdf) says about Uber passing requests to taxis. If the fee helped push requests to taxis, that would still be an effect on Uber and Lyft, just not fewer people riding.
 
@@ -63,6 +70,7 @@ What I can't rule out:
 
 - A real drop. The combined ranges for Uber and Lyft run from a 3.6% drop to a 2% gain.
 - Something else changing in 2025 that hid an effect. The biggest candidate is the toll on private cars, which started the same day and may have pushed some drivers into Ubers and taxis. I'm measuring the whole program, not just the $1.50.
+- Uber's own prices. Its average base fare in the zone went up 11%, compared with 1.6% elsewhere, so riders were reacting to more than the fee.
 - Normal ups and downs between years. I only have two year-to-year changes, and the ranges only cover week-to-week noise. When I pretended the rest of Manhattan was the fee zone, I got a difference of -1.6% (-2.9 to -0.4), and it isn't in the zone at all.
 - The fee affecting the areas I'm comparing with. About 3% of those trips paid it in 2025, and probably more than that in the rest of Manhattan.
 
@@ -70,11 +78,14 @@ What I can't rule out:
 
 1. `pipeline.py` downloads a month of Uber, Lyft and taxi trips, cleans and summarizes them in Spark, then deletes the raw files before they can pile up. All 36 months are 19.8 GB, which I didn't want sitting on my laptop. If it stops partway, it picks up at the month it was on.
 2. `export.py` checks for missing hours, missing companies, odd totals or prices, and tables that don't match, then writes the CSVs in `tableau/`.
-3. `effect.py` makes the two model tables above. It's a difference-in-differences regression on weekly trips.
-4. `warehouse/` has the SQL models. dbt builds them in DuckDB and tests them, including whether the 2025 trip changes in this README still match the data. They also run in BigQuery, so they aren't tied to my laptop, and I checked that both give the same results.
-5. `schedule.py` runs all of that in order with Dagster. When it's switched on, it checks every morning for a new month and skips the day if there isn't one. If any step fails, it tries again the next morning.
+3. `effect.py` makes the two model tables above, and `chart.py` draws the chart. It's a difference-in-differences regression on weekly trips.
+4. `warehouse/` has the SQL models. dbt builds them in DuckDB and tests them, including whether the 2025 trip changes in this README still match the data. They also run in BigQuery, so they aren't tied to my laptop. That copy only holds the summary tables, not the raw trips.
+5. `schedule.py` runs all of that in order with Dagster. It looks for a new month and stops there if there isn't one. If any step fails, the next check tries again.
+6. GitHub runs `schedule.py` every day, so new months get processed without my laptop.
 
-The dashboard and the results here stop at December 2025, even when newer months come in. The tests run on GitHub with every push.
+The first real refresh through Dagster was on December 27, 2026. It picked up all ten months from January to October 2026, about 250 million rows, and finished in 3 minutes and 18 seconds on my laptop. Every check passed and the 2024 and 2025 dashboard files came out unchanged.
+
+The dashboard and the results here stop at December 2025 on purpose, so they compare full years. Newer months go into the `monthly_trips` table. The tests run on GitHub with every push.
 
 ## data decisions
 
@@ -100,8 +111,6 @@ python3.13 -m venv .venv
 To run the whole thing, install the requirements the same way, then:
 
 ```bash
-mkdir -p data
-curl -o data/taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
 .venv/bin/python -m pytest
 .venv/bin/python pipeline.py 2023-01 2025-12
 .venv/bin/python export.py
@@ -109,7 +118,7 @@ curl -o data/taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/misc/tax
 .venv/bin/dbt build --project-dir warehouse --profiles-dir warehouse
 ```
 
-Or let Dagster do it, and turn on `daily_check` at localhost:3000 if you want the schedule. It runs on your machine, so it only checks while this is open. The first run downloads every month since 2023 that you don't have yet.
+Or let Dagster do it. `.venv/bin/python schedule.py` checks once. To keep it checking every morning, run this and turn on `daily_check` at localhost:3000. The first run downloads every month since 2023 that you don't have yet.
 
 ```bash
 mkdir -p data/dagster

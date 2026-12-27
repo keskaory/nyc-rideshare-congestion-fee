@@ -57,9 +57,10 @@ What I still can't rule out:
 1. `pipeline.py` downloads a month of Uber, Lyft and taxi trips, cleans and summarizes them in Spark, then deletes the raw files before they can pile up. All 36 months are 19.8 GB, which I didn't want sitting on my laptop. If it stops partway, it picks up at the month it was on.
 2. `export.py` checks for missing hours, missing companies, odd totals or prices, and tables that don't match, then writes the CSVs in `tableau/`.
 3. `effect.py` makes the table above. It's a difference-in-differences regression on weekly trips.
-4. `analysis.py` prints the 2024 vs 2025 numbers, including Uber and Lyft separately.
+4. `warehouse/` has the SQL models. dbt builds them in DuckDB and tests them, including whether the 2025 trip changes in this README still match the data.
+5. `schedule.py` runs all of that in order with Dagster. When it's switched on, it checks every morning for a new month and skips the day if there isn't one.
 
-The tests run on GitHub with every push.
+The dashboard and the results here stop at December 2025, even when newer months come in. The tests run on GitHub with every push.
 
 ## data decisions
 
@@ -80,7 +81,13 @@ curl -o data/taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/misc/tax
 .venv/bin/python pipeline.py 2023-01 2025-12
 .venv/bin/python export.py
 .venv/bin/python effect.py
-.venv/bin/python analysis.py
+.venv/bin/dbt build --project-dir warehouse --profiles-dir warehouse
+```
+
+Or let Dagster do it, and turn on `daily_check` at localhost:3000 if you want the schedule. It runs on your machine, so it only checks while this is open. The first run downloads every month since 2023 that you don't have yet.
+
+```bash
+.venv/bin/dagster dev -f schedule.py
 ```
 
 To run the tests without setting up Python or Spark:
@@ -90,7 +97,7 @@ docker build -t rideshare .
 docker run --rm rideshare
 ```
 
-`effect.py` and `analysis.py` work from the CSVs in this repo, so you can skip the download.
+`effect.py` and dbt work from the CSVs in this repo, so you can skip the download.
 
 If you change the fee zones or cleaning rules, delete `data/summary` before running it again. Finished months get skipped otherwise.
 

@@ -36,10 +36,18 @@ def test_area_uses_either_end(spark):
 
 
 def test_bad_rows_are_counted_and_dropped(spark):
-    q, trips = run(spark, {}, dict(base_passenger_fare=-5.0), dict(driver_pay=None), dict(trip_time=0),
+    q, trips = run(spark, {}, dict(driver_pay=None), dict(trip_time=0),
                    dict(trip_miles=0.0), dict(hvfhs_license_num="HV0002"), dict(pickup_datetime=datetime(2025, 2, 1)))
-    assert (q.raw_trips, q.kept_trips, len(trips)) == (7, 1, 1)
-    assert q.bad_fare == q.bad_pay == q.bad_time == q.bad_miles == q.unknown_company == q.wrong_month == 1
+    assert (q.raw_trips, q.kept_trips, len(trips)) == (6, 1, 1)
+    assert q.bad_pay == q.bad_time == q.bad_miles == q.unknown_company == q.wrong_month == 1
+
+
+def test_trip_without_fare_is_kept_out_of_fare_totals(spark):
+    q, trips = run(spark, {}, dict(base_passenger_fare=0.0))
+    assert (q.kept_trips, q.kept_without_fare) == (2, 1)
+    assert trips[1].driver_pay == 15 and trips[1].base_passenger_fare is None and trips[1].rider_total is None
+    [total] = p.summarize(p.clean(*p.flag(spark.createDataFrame([GOOD, {**GOOD, "base_passenger_fare": 0.0}]), "2025-01"))).collect()
+    assert (total.trips, total.trips_with_fare, total.rider_total) == (2, 1, pytest.approx(25.75))
 
 
 def test_negative_wait_keeps_trip_without_wait(spark):

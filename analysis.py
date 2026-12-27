@@ -5,8 +5,8 @@ from pipeline import get_spark
 
 METRICS = {
     "avg_wait_min": "sum(wait_minutes) / sum(trips_with_wait)",
-    "avg_rider_total": "sum(rider_total) / sum(trips)",
-    "avg_base_fare": "sum(base_passenger_fare) / sum(trips)",
+    "avg_rider_total": "sum(rider_total) / sum(trips_with_fare)",
+    "avg_base_fare": "sum(base_passenger_fare) / sum(trips_with_fare)",
     "avg_driver_pay": "sum(driver_pay) / sum(trips)",
     "driver_pay_per_hour": "sum(driver_pay) / sum(trip_minutes) * 60",
     "avg_miles": "sum(trip_miles) / sum(trips)",

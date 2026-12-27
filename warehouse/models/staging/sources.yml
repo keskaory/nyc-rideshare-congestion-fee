@@ -1,0 +1,10 @@
+sources:
+  - name: spark
+    description: CSV files written by export.py. Paths are relative to the project root.
+    config:
+      meta:
+        external_location: "read_csv('tableau/{name}.csv', header = true)"
+    tables:
+      - name: trips_hourly
+      - name: trips_by_pickup_zone
+      - name: trips_by_region

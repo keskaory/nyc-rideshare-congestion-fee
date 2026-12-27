@@ -3,3 +3,7 @@
 data*
 __pycache__
 .pytest_cache
+.tmp_dagster_home*
+warehouse/*.duckdb*
+warehouse/target
+warehouse/logs

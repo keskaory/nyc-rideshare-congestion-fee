@@ -42,14 +42,6 @@ def main():
             cells = [f"{b:+.1f}% ({lo:+.1f} to {hi:+.1f})" for b, lo, hi in estimate(weekly_gap(trips, services, control)).values()]
             print(f"| {group} | {control[0].lower() + control[1:]} | {' | '.join(cells)} |")
 
-    same = trips[(trips.trip_date.dt.strftime("%m%d") >= "0105") & (trips.trip_date.dt.strftime("%m%d") != "0229")]
-    days = same.groupby(same.trip_date.dt.year).trip_date.nunique()
-    print("\nTrips per day, January 5 to December 31")
-    daily = same.pivot_table(index=["region", "service"], columns=same.trip_date.dt.year, values="trips", aggfunc="sum") / days
-    print(daily.round(0).astype(int).to_string())
-    taxi = same[same.service == "Taxi"].pivot_table(index="region", columns=same.trip_date.dt.year, values="app_fare_trips", aggfunc="sum") / days
-    print("\nTaxi trips per day with a fare set by an app\n" + taxi.round(0).astype(int).to_string())
-
 
 if __name__ == "__main__":
     main()

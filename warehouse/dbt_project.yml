@@ -1,0 +1,13 @@
+name: rideshare
+version: "1.0"
+profile: rideshare
+model-paths: [models]
+test-paths: [tests]
+flags:
+  send_anonymous_usage_stats: false
+models:
+  rideshare:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

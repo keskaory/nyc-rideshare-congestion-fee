@@ -1,0 +1,29 @@
+models:
+  - name: dim_dates
+    columns:
+      - name: trip_date
+        data_tests: [unique, not_null]
+  - name: year_comparison
+    columns:
+      - name: area
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Fee zone, Elsewhere]}
+      - name: company
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Uber, Lyft, Both]}
+      - name: trips_per_day
+        data_tests: [not_null]
+  - name: region_by_year
+    columns:
+      - name: region
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Fee zone, Rest of Manhattan, Outside Manhattan]}
+      - name: trips_per_day
+        data_tests: [not_null]
+  - name: zone_changes
+    columns:
+      - name: zone_id
+        data_tests: [unique, not_null]

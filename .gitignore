@@ -4,3 +4,8 @@ data
 __pycache__/
 .pytest_cache/
 .DS_Store
+warehouse/*.duckdb*
+warehouse/target/
+warehouse/logs/
+logs/
+.tmp_dagster_home*

@@ -1,0 +1,6 @@
+rideshare:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: warehouse/rideshare.duckdb

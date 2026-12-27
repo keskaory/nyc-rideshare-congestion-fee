@@ -43,10 +43,10 @@ RULES = {
 HAS_FARE = "coalesce(base_passenger_fare, 0) > 0"
 
 
-def month_range(start, end):
+def month_range(start, end, limit=None):
     y, m = map(int, start.split("-"))
     months = []
-    while f"{y}-{m:02}" <= end:
+    while f"{y}-{m:02}" <= end and len(months) != limit:
         months.append(f"{y}-{m:02}")
         y, m = (y, m + 1) if m < 12 else (y + 1, 1)
     return months

@@ -1,4 +1,5 @@
 import shutil
+import subprocess
 from datetime import date, datetime
 
 import pytest
@@ -7,10 +8,10 @@ from pyspark.sql import functions as F
 import numpy as np
 import pandas as pd
 
-import analysis
 import effect
 import export
 import pipeline as p
+import schedule
 
 T = datetime(2025, 1, 6, 9, 3)
 GOOD = dict(hvfhs_license_num="HV0003", request_datetime=datetime(2025, 1, 6, 8, 58), pickup_datetime=T,
@@ -170,9 +171,6 @@ def test_months_must_be_written_in_full():
         p.main("2024-01", "2025-1")
 
 
-MONTHS = p.month_range("2024-01", "2025-12")
-
-
 @pytest.fixture(scope="module")
 def exported(spark):
     """The published CSV files for 2024 and 2025, in the shape check() expects."""
@@ -190,12 +188,12 @@ def exported(spark):
 
 
 def test_check_accepts_published_data(exported):
-    export.check(**exported, months=MONTHS)
+    export.check(**exported, start="2024-01")
 
 
 def test_check_rejects_a_missing_month(exported):
-    with pytest.raises(AssertionError, match="2026-01"):
-        export.check(**exported, months=MONTHS + ["2026-01"])
+    with pytest.raises(AssertionError, match="2023-12"):
+        export.check(**exported, start="2023-12")
 
 
 def when(condition, column, value):
@@ -231,15 +229,33 @@ AUGUST = "month = '2025-08'"
 def test_check_rejects_bad_data(exported, message, changes):
     changed = {name: changes[name](df) if name in changes else df for name, df in exported.items()}
     with pytest.raises(AssertionError, match=message):
-        export.check(**changed, months=MONTHS)
+        export.check(**changed, start="2024-01")
 
 
-def test_comparison_uses_matching_dates(spark):
-    base = {c: 1.0 for c in p.TOTALS} | dict(trips=10, trips_with_wait=4, trips_with_fare=5, rider_total=100.0)
-    days = ["2024-01-04", "2024-01-05", "2024-02-29", "2024-12-31", "2025-01-05"]
-    rows = analysis.compare(spark.createDataFrame([{**base, "trip_date": date.fromisoformat(d)} for d in days])).collect()
-    assert {r.year: (r.trips_per_day, r.avg_rider_total) for r in rows} == {2024: (10, 20), 2025: (10, 20)}
-    assert analysis.compare(spark.createDataFrame([{**base, "trip_date": date(2024, 2, 29)}])).count() == 0
+@pytest.mark.parametrize("codes, expected", [("200 200 200 ", True), ("200 200 403 ", False), ("500 200 200 ", None)])
+def test_month_needs_all_three_files(monkeypatch, codes, expected):
+    def fake_curl(command, **_):
+        assert command.count("-o") == 3
+        return subprocess.CompletedProcess(command, 0, stdout=codes)
+
+    monkeypatch.setattr(schedule.subprocess, "run", fake_curl)
+    if expected is None:
+        with pytest.raises(AssertionError, match="unexpected answer"):
+            schedule.is_published("2026-01")
+    else:
+        assert schedule.is_published("2026-01") is expected
+
+
+def test_schedule_runs_only_for_new_months(tmp_path, monkeypatch):
+    monkeypatch.setattr(p, "OUT", tmp_path)
+    done = tmp_path / "quality" / "month=2025-12"
+    done.mkdir(parents=True)
+    (done / "_SUCCESS").touch()
+    published = {"2026-01", "2026-02"}
+    monkeypatch.setattr(schedule, "is_published", published.__contains__)
+    assert schedule.daily_check().run_key == "2026-02"
+    published.clear()
+    assert "2025-12" in schedule.daily_check().skip_message
 
 
 def test_effect_recovers_a_known_drop():

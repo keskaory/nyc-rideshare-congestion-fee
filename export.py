@@ -1,4 +1,4 @@
-"""Check the monthly summaries and write the CSV files that Tableau and effect.py read."""
+"""Check the monthly summaries and write the CSV files that Tableau, dbt and effect.py read."""
 import calendar
 import csv
 from pathlib import Path
@@ -9,7 +9,7 @@ from pyspark.sql import functions as F
 from pipeline import FEE_ZONES, OTHER_MANHATTAN, OUT, get_spark, month_range
 
 DEST = Path("tableau")
-MONTHS = month_range("2023-01", "2025-12")
+START = "2023-01"
 AVERAGES = {
     "rider cost": "sum(rider_total) / nullif(sum(trips_with_fare), 0)",
     "driver pay": "sum(driver_pay) / sum(trips)",
@@ -17,10 +17,12 @@ AVERAGES = {
 }
 
 
-def check(hourly, zones, quality, regions, months=MONTHS):
+def check(hourly, zones, quality, regions, start=START):
     """Stop before exporting if a month looks wrong or the tables disagree."""
     q = {r.month: r for r in quality.collect()}
-    assert sorted(q) == months, f"months differ from expected: {sorted(set(q) ^ set(months))}"
+    months = month_range(start, max(q))
+    assert months[-1] >= "2025-12", "the comparison needs all of 2025"
+    assert sorted(q) == months, f"missing months: {sorted(set(months) - set(q))}"
     h = {(r.month, r.company): r for r in hourly.groupBy("month", "company").agg(
         F.sum("trips").alias("trips"), F.sum("trips_paying_fee").alias("fee"),
         F.sum("trips_with_wait").alias("waits"), F.countDistinct("trip_date", "trip_hour").alias("hours"),
@@ -101,9 +103,10 @@ def main():
     zones = (zones.join(names, "pickup_zone_id", "left")
              .withColumn("in_fee_zone", F.col("pickup_zone_id").isin(FEE_ZONES))
              .withColumn("month_start", F.to_date(F.concat("month", F.lit("-01")))))
-    # The dashboard compares 2024 with 2025. 2023 is only used by effect.py.
-    write_csv(hourly.where("month >= '2024'").drop("month").orderBy("trip_date", "trip_hour", "company", "area"), "trips_hourly.csv")
-    write_csv(zones.where("month >= '2024'").drop("month").orderBy("month_start", "pickup_zone_id", "company"), "trips_by_pickup_zone.csv")
+    # The dashboard compares 2024 with 2025.
+    dashboard = "month between '2024-01' and '2025-12'"
+    write_csv(hourly.where(dashboard).drop("month").orderBy("trip_date", "trip_hour", "company", "area"), "trips_hourly.csv")
+    write_csv(zones.where(dashboard).drop("month").orderBy("month_start", "pickup_zone_id", "company"), "trips_by_pickup_zone.csv")
     write_csv(regions.drop("month").orderBy("trip_date", "service", "region"), "trips_by_region.csv")
     write_csv(quality.orderBy("month"), "data_quality.csv")
 

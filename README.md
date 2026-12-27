@@ -17,12 +17,15 @@ The short version: daily trips in the fee zone fell 3.6% while the rest of the c
 
 A trip counts as fee zone if it starts or ends there. Both years cover January 5 to December 31, and I left out February 29 so they have the same 361 days.
 
-Two things I didn't want to bury in the table:
+Three things I didn't want to bury in the table:
 
-- Riders paid $4.23 more per fee-zone trip, but the fee is only $1.50 of that. Most of the rest is higher base fares.
-- The drop is all Uber. Its daily fee-zone trips fell 7.9%, while Lyft's went up 9.2%.
+- Riders paid $4.24 more per fee-zone trip (before rounding), but the fee is only $1.50 of that. Most of the rest is higher base fares.
+- Uber's daily fee-zone trips fell 7.9% while Lyft's went up 9.2%. Lyft was growing everywhere, though, and it grew more slowly in the zone than outside it (9.2% vs 14.4%). Uber was up 1.6% outside the zone.
+- The drop is biggest late at night. Fee-zone trips fell 8.1% between 11pm and 5am, and only 1.8% between 5am and 7pm.
 
 ## what this doesn't prove
+
+The biggest thing missing here is taxis. Uber now passes some ride requests to them, and I only have Uber and Lyft trips. The [city's own report](https://www.nyc.gov/assets/tlc/downloads/pdf/license-pause-report-2026-02.pdf) says that may be a larger factor in Manhattan than the fee. It also cites MTA numbers for January to September 2025: app trips in the zone fell 4.5%, taxi trips rose 17%, and the two together were up 1.4%. So some of these riders may have just ended up in a taxi.
 
 This is a before and after comparison, so other things could be behind the change, like pricing, Uber and Lyft competing with each other, or more people taking the subway. I also only have one year from before the fee, which isn't enough to rule out a trend that was already happening.
 
@@ -31,7 +34,7 @@ This is a before and after comparison, so other things could be behind the chang
 ## how it works
 
 1. `pipeline.py` downloads a month of trips, cleans and summarizes it in Spark, then deletes the raw file before it can pile up. All 24 months are 11.7 GB, which I didn't want sitting on my laptop. If it stops partway, it picks up at the month it was on.
-2. `export.py` checks for missing days and totals that don't match, then writes the CSVs that Tableau reads.
+2. `export.py` checks for missing hours, missing fares, odd monthly totals and tables that don't match, then writes the CSVs that Tableau reads.
 3. `analysis.py` prints the 2024 vs 2025 numbers, including Uber and Lyft separately.
 
 ## data decisions
@@ -53,5 +56,7 @@ curl -o data/taxi_zone_lookup.csv https://d37ci6vzurychx.cloudfront.net/misc/tax
 .venv/bin/python export.py
 .venv/bin/python analysis.py
 ```
+
+If you change the fee zones or cleaning rules, delete `data/summary` before running it again. Finished months get skipped otherwise.
 
 The data comes from the [NYC Taxi and Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).

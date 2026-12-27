@@ -1,7 +1,9 @@
 """Run the whole pipeline with Dagster when the city publishes a new month.
 
-Usage: dagster dev -f schedule.py
+Usage: dagster dev -f schedule.py   (keeps checking every morning)
+       python schedule.py           (checks once)
 """
+import csv
 import subprocess
 import sys
 
@@ -70,7 +72,9 @@ def warehouse():
 def fee_effect():
     """Estimate the effect of the fee, then record that the whole refresh worked."""
     run("effect.py")
-    (pipeline.OUT / "last_refresh").write_text(finished_months()[-1])
+    # Use the newest exported month, in case this step was run on its own.
+    with open(export.DEST / "data_quality.csv") as f:
+        (pipeline.OUT / "last_refresh").write_text(max(row["month"] for row in csv.DictReader(f)))
 
 
 # One step at a time, because Spark needs most of a laptop's memory.
@@ -86,3 +90,11 @@ def daily_check():
 
 
 defs = dg.Definitions(assets=[monthly_summaries, checked_csvs, warehouse, fee_effect], jobs=[refresh], schedules=[daily_check])
+
+
+if __name__ == "__main__":
+    decision = daily_check()
+    if isinstance(decision, dg.SkipReason):
+        print(decision.skip_message)
+    else:
+        run("-m", "dagster", "job", "execute", "-f", __file__, "-j", "refresh")

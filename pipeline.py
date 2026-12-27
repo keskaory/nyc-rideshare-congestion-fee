@@ -16,8 +16,10 @@ from pyspark.sql import SparkSession, functions as F
 
 URL = "https://d37ci6vzurychx.cloudfront.net/trip-data/{}_tripdata_{}.parquet"
 FILES = ["fhvhv", "yellow", "green"]  # fhvhv is Uber and Lyft
+LOOKUP_URL = "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
 RAW = Path("data/raw")
 OUT = Path("data/summary")
+LOOKUP = Path("data/taxi_zone_lookup.csv")
 
 # Pickup zones where at least 95% of trips paid the congestion fee. export.py checks this list against the data.
 # The next busy zone (Lincoln Square East) is near 70% because the 60th Street boundary cuts through it.
@@ -183,6 +185,7 @@ def get_spark():
 
 def main(start, end):
     assert all(re.fullmatch(r"\d{4}-\d{2}", m) for m in (start, end)), "months must look like 2025-01"
+    assert start <= end, "the first month must come before the last"
     RAW.mkdir(parents=True, exist_ok=True)
     # Two runs would overwrite each other's files. The system releases this lock even after a crash.
     with open(RAW / ".lock", "w") as lock:
@@ -190,6 +193,11 @@ def main(start, end):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             sys.exit("another run is already in progress")
+        # export.py needs the zone names, so get them before spending time on trips.
+        if not LOOKUP.exists():
+            part = LOOKUP.with_suffix(".part")
+            subprocess.run(["curl", "-fsS", "--retry", "3", "-o", str(part), LOOKUP_URL], check=True)
+            part.rename(LOOKUP)
         run_months(start, end)
 
 

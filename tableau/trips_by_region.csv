@@ -9863,3 +9863,2739 @@ trip_date,service,region,trips,app_fare_trips
 2025-12-31,Uber,Fee zone,122000,0
 2025-12-31,Uber,Outside Manhattan,352634,0
 2025-12-31,Uber,Rest of Manhattan,64744,0
+2026-01-01,Lyft,Fee zone,61892,0
+2026-01-01,Lyft,Outside Manhattan,119899,0
+2026-01-01,Lyft,Rest of Manhattan,26887,0
+2026-01-01,Taxi,Fee zone,78076,31018
+2026-01-01,Taxi,Outside Manhattan,13513,7945
+2026-01-01,Taxi,Rest of Manhattan,22309,8519
+2026-01-01,Uber,Fee zone,136899,0
+2026-01-01,Uber,Outside Manhattan,320720,0
+2026-01-01,Uber,Rest of Manhattan,63865,0
+2026-01-02,Lyft,Fee zone,48286,0
+2026-01-02,Lyft,Outside Manhattan,99952,0
+2026-01-02,Lyft,Rest of Manhattan,22189,0
+2026-01-02,Taxi,Fee zone,68176,17308
+2026-01-02,Taxi,Outside Manhattan,9461,2874
+2026-01-02,Taxi,Rest of Manhattan,22106,4091
+2026-01-02,Uber,Fee zone,115143,0
+2026-01-02,Uber,Outside Manhattan,261893,0
+2026-01-02,Uber,Rest of Manhattan,53385,0
+2026-01-03,Lyft,Fee zone,50927,0
+2026-01-03,Lyft,Outside Manhattan,91135,0
+2026-01-03,Lyft,Rest of Manhattan,20829,0
+2026-01-03,Taxi,Fee zone,76118,20974
+2026-01-03,Taxi,Outside Manhattan,9871,3297
+2026-01-03,Taxi,Rest of Manhattan,22057,4594
+2026-01-03,Uber,Fee zone,138152,0
+2026-01-03,Uber,Outside Manhattan,278282,0
+2026-01-03,Uber,Rest of Manhattan,60836,0
+2026-01-04,Lyft,Fee zone,42588,0
+2026-01-04,Lyft,Outside Manhattan,82873,0
+2026-01-04,Lyft,Rest of Manhattan,18753,0
+2026-01-04,Taxi,Fee zone,62461,18775
+2026-01-04,Taxi,Outside Manhattan,10696,3344
+2026-01-04,Taxi,Rest of Manhattan,20076,4314
+2026-01-04,Uber,Fee zone,115275,0
+2026-01-04,Uber,Outside Manhattan,256790,0
+2026-01-04,Uber,Rest of Manhattan,55708,0
+2026-01-05,Lyft,Fee zone,39791,0
+2026-01-05,Lyft,Outside Manhattan,85995,0
+2026-01-05,Lyft,Rest of Manhattan,19539,0
+2026-01-05,Taxi,Fee zone,61292,13715
+2026-01-05,Taxi,Outside Manhattan,9978,2434
+2026-01-05,Taxi,Rest of Manhattan,25795,4204
+2026-01-05,Uber,Fee zone,104339,0
+2026-01-05,Uber,Outside Manhattan,249637,0
+2026-01-05,Uber,Rest of Manhattan,53268,0
+2026-01-06,Lyft,Fee zone,43645,0
+2026-01-06,Lyft,Outside Manhattan,86202,0
+2026-01-06,Lyft,Rest of Manhattan,19836,0
+2026-01-06,Taxi,Fee zone,70027,15080
+2026-01-06,Taxi,Outside Manhattan,9562,2614
+2026-01-06,Taxi,Rest of Manhattan,28022,4384
+2026-01-06,Uber,Fee zone,112697,0
+2026-01-06,Uber,Outside Manhattan,248484,0
+2026-01-06,Uber,Rest of Manhattan,54127,0
+2026-01-07,Lyft,Fee zone,46734,0
+2026-01-07,Lyft,Outside Manhattan,87179,0
+2026-01-07,Lyft,Rest of Manhattan,20164,0
+2026-01-07,Taxi,Fee zone,75121,16406
+2026-01-07,Taxi,Outside Manhattan,9004,2700
+2026-01-07,Taxi,Rest of Manhattan,29024,4692
+2026-01-07,Uber,Fee zone,122553,0
+2026-01-07,Uber,Outside Manhattan,249698,0
+2026-01-07,Uber,Rest of Manhattan,54214,0
+2026-01-08,Lyft,Fee zone,54412,0
+2026-01-08,Lyft,Outside Manhattan,97178,0
+2026-01-08,Lyft,Rest of Manhattan,22829,0
+2026-01-08,Taxi,Fee zone,81235,17858
+2026-01-08,Taxi,Outside Manhattan,8900,2577
+2026-01-08,Taxi,Rest of Manhattan,29452,4649
+2026-01-08,Uber,Fee zone,131531,0
+2026-01-08,Uber,Outside Manhattan,255500,0
+2026-01-08,Uber,Rest of Manhattan,55712,0
+2026-01-09,Lyft,Fee zone,60254,0
+2026-01-09,Lyft,Outside Manhattan,106967,0
+2026-01-09,Lyft,Rest of Manhattan,25250,0
+2026-01-09,Taxi,Fee zone,84195,20854
+2026-01-09,Taxi,Outside Manhattan,9102,2812
+2026-01-09,Taxi,Rest of Manhattan,30741,5404
+2026-01-09,Uber,Fee zone,148652,0
+2026-01-09,Uber,Outside Manhattan,293244,0
+2026-01-09,Uber,Rest of Manhattan,65061,0
+2026-01-10,Lyft,Fee zone,80362,0
+2026-01-10,Lyft,Outside Manhattan,114534,0
+2026-01-10,Lyft,Rest of Manhattan,26575,0
+2026-01-10,Taxi,Fee zone,106163,35231
+2026-01-10,Taxi,Outside Manhattan,9630,4513
+2026-01-10,Taxi,Rest of Manhattan,29331,6897
+2026-01-10,Uber,Fee zone,209752,0
+2026-01-10,Uber,Outside Manhattan,327883,0
+2026-01-10,Uber,Rest of Manhattan,74698,0
+2026-01-11,Lyft,Fee zone,57736,0
+2026-01-11,Lyft,Outside Manhattan,90914,0
+2026-01-11,Lyft,Rest of Manhattan,20865,0
+2026-01-11,Taxi,Fee zone,81504,25731
+2026-01-11,Taxi,Outside Manhattan,10240,3937
+2026-01-11,Taxi,Rest of Manhattan,23909,5499
+2026-01-11,Uber,Fee zone,161953,0
+2026-01-11,Uber,Outside Manhattan,278836,0
+2026-01-11,Uber,Rest of Manhattan,62388,0
+2026-01-12,Lyft,Fee zone,46167,0
+2026-01-12,Lyft,Outside Manhattan,81633,0
+2026-01-12,Lyft,Rest of Manhattan,19107,0
+2026-01-12,Taxi,Fee zone,76906,17981
+2026-01-12,Taxi,Outside Manhattan,8796,2710
+2026-01-12,Taxi,Rest of Manhattan,27514,4799
+2026-01-12,Uber,Fee zone,143302,0
+2026-01-12,Uber,Outside Manhattan,253502,0
+2026-01-12,Uber,Rest of Manhattan,56348,0
+2026-01-13,Lyft,Fee zone,50884,0
+2026-01-13,Lyft,Outside Manhattan,82580,0
+2026-01-13,Lyft,Rest of Manhattan,19508,0
+2026-01-13,Taxi,Fee zone,86269,20660
+2026-01-13,Taxi,Outside Manhattan,8253,2579
+2026-01-13,Taxi,Rest of Manhattan,28990,4731
+2026-01-13,Uber,Fee zone,151747,0
+2026-01-13,Uber,Outside Manhattan,246755,0
+2026-01-13,Uber,Rest of Manhattan,54234,0
+2026-01-14,Lyft,Fee zone,52414,0
+2026-01-14,Lyft,Outside Manhattan,88100,0
+2026-01-14,Lyft,Rest of Manhattan,20303,0
+2026-01-14,Taxi,Fee zone,91345,21479
+2026-01-14,Taxi,Outside Manhattan,8641,2595
+2026-01-14,Taxi,Rest of Manhattan,30170,5032
+2026-01-14,Uber,Fee zone,147994,0
+2026-01-14,Uber,Outside Manhattan,256047,0
+2026-01-14,Uber,Rest of Manhattan,55273,0
+2026-01-15,Lyft,Fee zone,61287,0
+2026-01-15,Lyft,Outside Manhattan,100215,0
+2026-01-15,Lyft,Rest of Manhattan,23691,0
+2026-01-15,Taxi,Fee zone,98917,25230
+2026-01-15,Taxi,Outside Manhattan,9389,2781
+2026-01-15,Taxi,Rest of Manhattan,33051,5816
+2026-01-15,Uber,Fee zone,164471,0
+2026-01-15,Uber,Outside Manhattan,291245,0
+2026-01-15,Uber,Rest of Manhattan,63207,0
+2026-01-16,Lyft,Fee zone,67495,0
+2026-01-16,Lyft,Outside Manhattan,122906,0
+2026-01-16,Lyft,Rest of Manhattan,27860,0
+2026-01-16,Taxi,Fee zone,91714,26268
+2026-01-16,Taxi,Outside Manhattan,9965,3512
+2026-01-16,Taxi,Rest of Manhattan,32853,6837
+2026-01-16,Uber,Fee zone,166594,0
+2026-01-16,Uber,Outside Manhattan,327283,0
+2026-01-16,Uber,Rest of Manhattan,71834,0
+2026-01-17,Lyft,Fee zone,79378,0
+2026-01-17,Lyft,Outside Manhattan,124033,0
+2026-01-17,Lyft,Rest of Manhattan,27509,0
+2026-01-17,Taxi,Fee zone,94028,31620
+2026-01-17,Taxi,Outside Manhattan,9521,4752
+2026-01-17,Taxi,Rest of Manhattan,24127,6042
+2026-01-17,Uber,Fee zone,186793,0
+2026-01-17,Uber,Outside Manhattan,318220,0
+2026-01-17,Uber,Rest of Manhattan,70303,0
+2026-01-18,Lyft,Fee zone,73048,0
+2026-01-18,Lyft,Outside Manhattan,112939,0
+2026-01-18,Lyft,Rest of Manhattan,25606,0
+2026-01-18,Taxi,Fee zone,85559,32629
+2026-01-18,Taxi,Outside Manhattan,11121,5546
+2026-01-18,Taxi,Rest of Manhattan,22182,6432
+2026-01-18,Uber,Fee zone,157731,0
+2026-01-18,Uber,Outside Manhattan,288657,0
+2026-01-18,Uber,Rest of Manhattan,63594,0
+2026-01-19,Lyft,Fee zone,52846,0
+2026-01-19,Lyft,Outside Manhattan,93885,0
+2026-01-19,Lyft,Rest of Manhattan,21895,0
+2026-01-19,Taxi,Fee zone,66591,20385
+2026-01-19,Taxi,Outside Manhattan,9930,3721
+2026-01-19,Taxi,Rest of Manhattan,23830,5207
+2026-01-19,Uber,Fee zone,120072,0
+2026-01-19,Uber,Outside Manhattan,261412,0
+2026-01-19,Uber,Rest of Manhattan,56613,0
+2026-01-20,Lyft,Fee zone,56827,0
+2026-01-20,Lyft,Outside Manhattan,101862,0
+2026-01-20,Lyft,Rest of Manhattan,24057,0
+2026-01-20,Taxi,Fee zone,88663,24134
+2026-01-20,Taxi,Outside Manhattan,9681,3159
+2026-01-20,Taxi,Rest of Manhattan,32227,6176
+2026-01-20,Uber,Fee zone,154196,0
+2026-01-20,Uber,Outside Manhattan,283089,0
+2026-01-20,Uber,Rest of Manhattan,63293,0
+2026-01-21,Lyft,Fee zone,57419,0
+2026-01-21,Lyft,Outside Manhattan,97862,0
+2026-01-21,Lyft,Rest of Manhattan,23046,0
+2026-01-21,Taxi,Fee zone,90218,23067
+2026-01-21,Taxi,Outside Manhattan,8863,2941
+2026-01-21,Taxi,Rest of Manhattan,31085,5763
+2026-01-21,Uber,Fee zone,165671,0
+2026-01-21,Uber,Outside Manhattan,272690,0
+2026-01-21,Uber,Rest of Manhattan,61975,0
+2026-01-22,Lyft,Fee zone,58894,0
+2026-01-22,Lyft,Outside Manhattan,101835,0
+2026-01-22,Lyft,Rest of Manhattan,24187,0
+2026-01-22,Taxi,Fee zone,95402,24332
+2026-01-22,Taxi,Outside Manhattan,8658,2709
+2026-01-22,Taxi,Rest of Manhattan,32304,5757
+2026-01-22,Uber,Fee zone,165644,0
+2026-01-22,Uber,Outside Manhattan,272914,0
+2026-01-22,Uber,Rest of Manhattan,62530,0
+2026-01-23,Lyft,Fee zone,69645,0
+2026-01-23,Lyft,Outside Manhattan,127964,0
+2026-01-23,Lyft,Rest of Manhattan,28738,0
+2026-01-23,Taxi,Fee zone,98662,29506
+2026-01-23,Taxi,Outside Manhattan,9705,3391
+2026-01-23,Taxi,Rest of Manhattan,35331,6868
+2026-01-23,Uber,Fee zone,176846,0
+2026-01-23,Uber,Outside Manhattan,328174,0
+2026-01-23,Uber,Rest of Manhattan,73094,0
+2026-01-24,Lyft,Fee zone,86154,0
+2026-01-24,Lyft,Outside Manhattan,130396,0
+2026-01-24,Lyft,Rest of Manhattan,30170,0
+2026-01-24,Taxi,Fee zone,104650,41402
+2026-01-24,Taxi,Outside Manhattan,9378,4444
+2026-01-24,Taxi,Rest of Manhattan,30968,8131
+2026-01-24,Uber,Fee zone,213344,0
+2026-01-24,Uber,Outside Manhattan,339366,0
+2026-01-24,Uber,Rest of Manhattan,80721,0
+2026-01-25,Lyft,Fee zone,27374,0
+2026-01-25,Lyft,Outside Manhattan,49861,0
+2026-01-25,Lyft,Rest of Manhattan,9903,0
+2026-01-25,Taxi,Fee zone,31196,17154
+2026-01-25,Taxi,Outside Manhattan,6299,4913
+2026-01-25,Taxi,Rest of Manhattan,7123,4030
+2026-01-25,Uber,Fee zone,55688,0
+2026-01-25,Uber,Outside Manhattan,107798,0
+2026-01-25,Uber,Rest of Manhattan,20370,0
+2026-01-26,Lyft,Fee zone,30695,0
+2026-01-26,Lyft,Outside Manhattan,69308,0
+2026-01-26,Lyft,Rest of Manhattan,14937,0
+2026-01-26,Taxi,Fee zone,42129,17430
+2026-01-26,Taxi,Outside Manhattan,9616,5253
+2026-01-26,Taxi,Rest of Manhattan,17329,5517
+2026-01-26,Uber,Fee zone,76085,0
+2026-01-26,Uber,Outside Manhattan,210739,0
+2026-01-26,Uber,Rest of Manhattan,37634,0
+2026-01-27,Lyft,Fee zone,45670,0
+2026-01-27,Lyft,Outside Manhattan,106463,0
+2026-01-27,Lyft,Rest of Manhattan,21483,0
+2026-01-27,Taxi,Fee zone,77104,26611
+2026-01-27,Taxi,Outside Manhattan,13678,7398
+2026-01-27,Taxi,Rest of Manhattan,31696,8220
+2026-01-27,Uber,Fee zone,125893,0
+2026-01-27,Uber,Outside Manhattan,325491,0
+2026-01-27,Uber,Rest of Manhattan,57314,0
+2026-01-28,Lyft,Fee zone,52748,0
+2026-01-28,Lyft,Outside Manhattan,118801,0
+2026-01-28,Lyft,Rest of Manhattan,24472,0
+2026-01-28,Taxi,Fee zone,87151,28286
+2026-01-28,Taxi,Outside Manhattan,12317,5738
+2026-01-28,Taxi,Rest of Manhattan,33305,8231
+2026-01-28,Uber,Fee zone,139185,0
+2026-01-28,Uber,Outside Manhattan,332554,0
+2026-01-28,Uber,Rest of Manhattan,59273,0
+2026-01-29,Lyft,Fee zone,60352,0
+2026-01-29,Lyft,Outside Manhattan,128926,0
+2026-01-29,Lyft,Rest of Manhattan,26762,0
+2026-01-29,Taxi,Fee zone,94696,31772
+2026-01-29,Taxi,Outside Manhattan,13645,5949
+2026-01-29,Taxi,Rest of Manhattan,35869,8919
+2026-01-29,Uber,Fee zone,147887,0
+2026-01-29,Uber,Outside Manhattan,344930,0
+2026-01-29,Uber,Rest of Manhattan,62004,0
+2026-01-30,Lyft,Fee zone,68925,0
+2026-01-30,Lyft,Outside Manhattan,148107,0
+2026-01-30,Lyft,Rest of Manhattan,30556,0
+2026-01-30,Taxi,Fee zone,100612,38497
+2026-01-30,Taxi,Outside Manhattan,14496,7159
+2026-01-30,Taxi,Rest of Manhattan,38043,10933
+2026-01-30,Uber,Fee zone,162674,0
+2026-01-30,Uber,Outside Manhattan,383088,0
+2026-01-30,Uber,Rest of Manhattan,71280,0
+2026-01-31,Lyft,Fee zone,90801,0
+2026-01-31,Lyft,Outside Manhattan,146975,0
+2026-01-31,Lyft,Rest of Manhattan,32380,0
+2026-01-31,Taxi,Fee zone,103903,41079
+2026-01-31,Taxi,Outside Manhattan,11276,6161
+2026-01-31,Taxi,Rest of Manhattan,29418,8440
+2026-01-31,Uber,Fee zone,187030,0
+2026-01-31,Uber,Outside Manhattan,354543,0
+2026-01-31,Uber,Rest of Manhattan,72989,0
+2026-02-01,Lyft,Fee zone,76653,0
+2026-02-01,Lyft,Outside Manhattan,134856,0
+2026-02-01,Lyft,Rest of Manhattan,28782,0
+2026-02-01,Taxi,Fee zone,84985,34070
+2026-02-01,Taxi,Outside Manhattan,11646,5797
+2026-02-01,Taxi,Rest of Manhattan,26183,7912
+2026-02-01,Uber,Fee zone,151477,0
+2026-02-01,Uber,Outside Manhattan,308361,0
+2026-02-01,Uber,Rest of Manhattan,64750,0
+2026-02-02,Lyft,Fee zone,50789,0
+2026-02-02,Lyft,Outside Manhattan,115667,0
+2026-02-02,Lyft,Rest of Manhattan,24234,0
+2026-02-02,Taxi,Fee zone,74063,21883
+2026-02-02,Taxi,Outside Manhattan,11462,3841
+2026-02-02,Taxi,Rest of Manhattan,28650,6448
+2026-02-02,Uber,Fee zone,122519,0
+2026-02-02,Uber,Outside Manhattan,284630,0
+2026-02-02,Uber,Rest of Manhattan,54534,0
+2026-02-03,Lyft,Fee zone,54712,0
+2026-02-03,Lyft,Outside Manhattan,112700,0
+2026-02-03,Lyft,Rest of Manhattan,24290,0
+2026-02-03,Taxi,Fee zone,85471,23933
+2026-02-03,Taxi,Outside Manhattan,9560,3749
+2026-02-03,Taxi,Rest of Manhattan,30402,6214
+2026-02-03,Uber,Fee zone,137996,0
+2026-02-03,Uber,Outside Manhattan,282288,0
+2026-02-03,Uber,Rest of Manhattan,55293,0
+2026-02-04,Lyft,Fee zone,54974,0
+2026-02-04,Lyft,Outside Manhattan,117874,0
+2026-02-04,Lyft,Rest of Manhattan,25661,0
+2026-02-04,Taxi,Fee zone,90001,25712
+2026-02-04,Taxi,Outside Manhattan,9280,3372
+2026-02-04,Taxi,Rest of Manhattan,32440,6697
+2026-02-04,Uber,Fee zone,145561,0
+2026-02-04,Uber,Outside Manhattan,286873,0
+2026-02-04,Uber,Rest of Manhattan,57421,0
+2026-02-05,Lyft,Fee zone,60935,0
+2026-02-05,Lyft,Outside Manhattan,121816,0
+2026-02-05,Lyft,Rest of Manhattan,26725,0
+2026-02-05,Taxi,Fee zone,93409,26921
+2026-02-05,Taxi,Outside Manhattan,9504,3309
+2026-02-05,Taxi,Rest of Manhattan,33694,6886
+2026-02-05,Uber,Fee zone,152289,0
+2026-02-05,Uber,Outside Manhattan,297950,0
+2026-02-05,Uber,Rest of Manhattan,59593,0
+2026-02-06,Lyft,Fee zone,68819,0
+2026-02-06,Lyft,Outside Manhattan,140243,0
+2026-02-06,Lyft,Rest of Manhattan,30369,0
+2026-02-06,Taxi,Fee zone,91733,29944
+2026-02-06,Taxi,Outside Manhattan,9782,3914
+2026-02-06,Taxi,Rest of Manhattan,34352,7922
+2026-02-06,Uber,Fee zone,161716,0
+2026-02-06,Uber,Outside Manhattan,331357,0
+2026-02-06,Uber,Rest of Manhattan,67589,0
+2026-02-07,Lyft,Fee zone,94743,0
+2026-02-07,Lyft,Outside Manhattan,155542,0
+2026-02-07,Lyft,Rest of Manhattan,32772,0
+2026-02-07,Taxi,Fee zone,111944,49664
+2026-02-07,Taxi,Outside Manhattan,11598,6735
+2026-02-07,Taxi,Rest of Manhattan,30873,10514
+2026-02-07,Uber,Fee zone,216177,0
+2026-02-07,Uber,Outside Manhattan,370097,0
+2026-02-07,Uber,Rest of Manhattan,82452,0
+2026-02-08,Lyft,Fee zone,77845,0
+2026-02-08,Lyft,Outside Manhattan,140543,0
+2026-02-08,Lyft,Rest of Manhattan,31232,0
+2026-02-08,Taxi,Fee zone,88121,42772
+2026-02-08,Taxi,Outside Manhattan,13907,7638
+2026-02-08,Taxi,Rest of Manhattan,28197,10992
+2026-02-08,Uber,Fee zone,175393,0
+2026-02-08,Uber,Outside Manhattan,339284,0
+2026-02-08,Uber,Rest of Manhattan,77469,0
+2026-02-09,Lyft,Fee zone,44467,0
+2026-02-09,Lyft,Outside Manhattan,104368,0
+2026-02-09,Lyft,Rest of Manhattan,22618,0
+2026-02-09,Taxi,Fee zone,72353,21620
+2026-02-09,Taxi,Outside Manhattan,10753,4163
+2026-02-09,Taxi,Rest of Manhattan,29926,6807
+2026-02-09,Uber,Fee zone,147369,0
+2026-02-09,Uber,Outside Manhattan,297361,0
+2026-02-09,Uber,Rest of Manhattan,63971,0
+2026-02-10,Lyft,Fee zone,50435,0
+2026-02-10,Lyft,Outside Manhattan,107259,0
+2026-02-10,Lyft,Rest of Manhattan,23810,0
+2026-02-10,Taxi,Fee zone,81243,20244
+2026-02-10,Taxi,Outside Manhattan,8390,2850
+2026-02-10,Taxi,Rest of Manhattan,29834,5189
+2026-02-10,Uber,Fee zone,157758,0
+2026-02-10,Uber,Outside Manhattan,267036,0
+2026-02-10,Uber,Rest of Manhattan,57411,0
+2026-02-11,Lyft,Fee zone,54043,0
+2026-02-11,Lyft,Outside Manhattan,113717,0
+2026-02-11,Lyft,Rest of Manhattan,23768,0
+2026-02-11,Taxi,Fee zone,90829,23335
+2026-02-11,Taxi,Outside Manhattan,8843,3011
+2026-02-11,Taxi,Rest of Manhattan,30856,5563
+2026-02-11,Uber,Fee zone,167219,0
+2026-02-11,Uber,Outside Manhattan,278139,0
+2026-02-11,Uber,Rest of Manhattan,59057,0
+2026-02-12,Lyft,Fee zone,60388,0
+2026-02-12,Lyft,Outside Manhattan,121140,0
+2026-02-12,Lyft,Rest of Manhattan,26680,0
+2026-02-12,Taxi,Fee zone,100486,28668
+2026-02-12,Taxi,Outside Manhattan,9747,3408
+2026-02-12,Taxi,Rest of Manhattan,34292,6873
+2026-02-12,Uber,Fee zone,178742,0
+2026-02-12,Uber,Outside Manhattan,303989,0
+2026-02-12,Uber,Rest of Manhattan,63053,0
+2026-02-13,Lyft,Fee zone,63454,0
+2026-02-13,Lyft,Outside Manhattan,141316,0
+2026-02-13,Lyft,Rest of Manhattan,28956,0
+2026-02-13,Taxi,Fee zone,98973,31839
+2026-02-13,Taxi,Outside Manhattan,11161,4751
+2026-02-13,Taxi,Rest of Manhattan,32243,7607
+2026-02-13,Uber,Fee zone,183106,0
+2026-02-13,Uber,Outside Manhattan,341187,0
+2026-02-13,Uber,Rest of Manhattan,67900,0
+2026-02-14,Lyft,Fee zone,73967,0
+2026-02-14,Lyft,Outside Manhattan,139843,0
+2026-02-14,Lyft,Rest of Manhattan,27767,0
+2026-02-14,Taxi,Fee zone,99050,33800
+2026-02-14,Taxi,Outside Manhattan,10826,5769
+2026-02-14,Taxi,Rest of Manhattan,23700,6217
+2026-02-14,Uber,Fee zone,202896,0
+2026-02-14,Uber,Outside Manhattan,338920,0
+2026-02-14,Uber,Rest of Manhattan,69603,0
+2026-02-15,Lyft,Fee zone,66663,0
+2026-02-15,Lyft,Outside Manhattan,123984,0
+2026-02-15,Lyft,Rest of Manhattan,24668,0
+2026-02-15,Taxi,Fee zone,82977,28000
+2026-02-15,Taxi,Outside Manhattan,10996,5273
+2026-02-15,Taxi,Rest of Manhattan,19835,5378
+2026-02-15,Uber,Fee zone,161763,0
+2026-02-15,Uber,Outside Manhattan,281934,0
+2026-02-15,Uber,Rest of Manhattan,59561,0
+2026-02-16,Lyft,Fee zone,50996,0
+2026-02-16,Lyft,Outside Manhattan,106584,0
+2026-02-16,Lyft,Rest of Manhattan,22136,0
+2026-02-16,Taxi,Fee zone,58852,14326
+2026-02-16,Taxi,Outside Manhattan,9412,3316
+2026-02-16,Taxi,Rest of Manhattan,18573,3570
+2026-02-16,Uber,Fee zone,124847,0
+2026-02-16,Uber,Outside Manhattan,234161,0
+2026-02-16,Uber,Rest of Manhattan,49513,0
+2026-02-17,Lyft,Fee zone,50393,0
+2026-02-17,Lyft,Outside Manhattan,106397,0
+2026-02-17,Lyft,Rest of Manhattan,22693,0
+2026-02-17,Taxi,Fee zone,73224,15884
+2026-02-17,Taxi,Outside Manhattan,9091,2367
+2026-02-17,Taxi,Rest of Manhattan,24177,3508
+2026-02-17,Uber,Fee zone,133706,0
+2026-02-17,Uber,Outside Manhattan,225322,0
+2026-02-17,Uber,Rest of Manhattan,50099,0
+2026-02-18,Lyft,Fee zone,52391,0
+2026-02-18,Lyft,Outside Manhattan,108500,0
+2026-02-18,Lyft,Rest of Manhattan,23765,0
+2026-02-18,Taxi,Fee zone,84130,20956
+2026-02-18,Taxi,Outside Manhattan,9035,2840
+2026-02-18,Taxi,Rest of Manhattan,28815,4832
+2026-02-18,Uber,Fee zone,151621,0
+2026-02-18,Uber,Outside Manhattan,248736,0
+2026-02-18,Uber,Rest of Manhattan,55568,0
+2026-02-19,Lyft,Fee zone,54465,0
+2026-02-19,Lyft,Outside Manhattan,109189,0
+2026-02-19,Lyft,Rest of Manhattan,24410,0
+2026-02-19,Taxi,Fee zone,88144,20251
+2026-02-19,Taxi,Outside Manhattan,9168,2540
+2026-02-19,Taxi,Rest of Manhattan,29055,4483
+2026-02-19,Uber,Fee zone,166533,0
+2026-02-19,Uber,Outside Manhattan,263167,0
+2026-02-19,Uber,Rest of Manhattan,60867,0
+2026-02-20,Lyft,Fee zone,66625,0
+2026-02-20,Lyft,Outside Manhattan,133417,0
+2026-02-20,Lyft,Rest of Manhattan,30014,0
+2026-02-20,Taxi,Fee zone,88342,23460
+2026-02-20,Taxi,Outside Manhattan,9862,3431
+2026-02-20,Taxi,Rest of Manhattan,31869,6265
+2026-02-20,Uber,Fee zone,193545,0
+2026-02-20,Uber,Outside Manhattan,311748,0
+2026-02-20,Uber,Rest of Manhattan,72911,0
+2026-02-21,Lyft,Fee zone,71994,0
+2026-02-21,Lyft,Outside Manhattan,129786,0
+2026-02-21,Lyft,Rest of Manhattan,27522,0
+2026-02-21,Taxi,Fee zone,98599,30217
+2026-02-21,Taxi,Outside Manhattan,10698,4619
+2026-02-21,Taxi,Rest of Manhattan,26976,5750
+2026-02-21,Uber,Fee zone,189061,0
+2026-02-21,Uber,Outside Manhattan,322118,0
+2026-02-21,Uber,Rest of Manhattan,71799,0
+2026-02-22,Lyft,Fee zone,51138,0
+2026-02-22,Lyft,Outside Manhattan,102138,0
+2026-02-22,Lyft,Rest of Manhattan,20245,0
+2026-02-22,Taxi,Fee zone,59199,21746
+2026-02-22,Taxi,Outside Manhattan,9597,5204
+2026-02-22,Taxi,Rest of Manhattan,16997,5028
+2026-02-22,Uber,Fee zone,125489,0
+2026-02-22,Uber,Outside Manhattan,232653,0
+2026-02-22,Uber,Rest of Manhattan,51450,0
+2026-02-23,Lyft,Fee zone,14425,0
+2026-02-23,Lyft,Outside Manhattan,43544,0
+2026-02-23,Lyft,Rest of Manhattan,9001,0
+2026-02-23,Taxi,Fee zone,16127,9703
+2026-02-23,Taxi,Outside Manhattan,4584,4265
+2026-02-23,Taxi,Rest of Manhattan,5343,2803
+2026-02-23,Uber,Fee zone,22856,0
+2026-02-23,Uber,Outside Manhattan,59929,0
+2026-02-23,Uber,Rest of Manhattan,11042,0
+2026-02-24,Lyft,Fee zone,42192,0
+2026-02-24,Lyft,Outside Manhattan,112600,0
+2026-02-24,Lyft,Rest of Manhattan,23577,0
+2026-02-24,Taxi,Fee zone,65925,19188
+2026-02-24,Taxi,Outside Manhattan,10736,6003
+2026-02-24,Taxi,Rest of Manhattan,27957,5970
+2026-02-24,Uber,Fee zone,124145,0
+2026-02-24,Uber,Outside Manhattan,306851,0
+2026-02-24,Uber,Rest of Manhattan,59144,0
+2026-02-25,Lyft,Fee zone,53268,0
+2026-02-25,Lyft,Outside Manhattan,127751,0
+2026-02-25,Lyft,Rest of Manhattan,27544,0
+2026-02-25,Taxi,Fee zone,78818,22172
+2026-02-25,Taxi,Outside Manhattan,13593,5221
+2026-02-25,Taxi,Rest of Manhattan,31161,6865
+2026-02-25,Uber,Fee zone,133823,0
+2026-02-25,Uber,Outside Manhattan,309780,0
+2026-02-25,Uber,Rest of Manhattan,60018,0
+2026-02-26,Lyft,Fee zone,56215,0
+2026-02-26,Lyft,Outside Manhattan,122083,0
+2026-02-26,Lyft,Rest of Manhattan,26907,0
+2026-02-26,Taxi,Fee zone,88919,23952
+2026-02-26,Taxi,Outside Manhattan,12589,4177
+2026-02-26,Taxi,Rest of Manhattan,32312,6456
+2026-02-26,Uber,Fee zone,149180,0
+2026-02-26,Uber,Outside Manhattan,317930,0
+2026-02-26,Uber,Rest of Manhattan,64040,0
+2026-02-27,Lyft,Fee zone,57884,0
+2026-02-27,Lyft,Outside Manhattan,124459,0
+2026-02-27,Lyft,Rest of Manhattan,26833,0
+2026-02-27,Taxi,Fee zone,91886,27349
+2026-02-27,Taxi,Outside Manhattan,13396,5610
+2026-02-27,Taxi,Rest of Manhattan,34327,7855
+2026-02-27,Uber,Fee zone,161831,0
+2026-02-27,Uber,Outside Manhattan,359873,0
+2026-02-27,Uber,Rest of Manhattan,72385,0
+2026-02-28,Lyft,Fee zone,72505,0
+2026-02-28,Lyft,Outside Manhattan,128397,0
+2026-02-28,Lyft,Rest of Manhattan,26707,0
+2026-02-28,Taxi,Fee zone,99088,30863
+2026-02-28,Taxi,Outside Manhattan,11930,6382
+2026-02-28,Taxi,Rest of Manhattan,27142,6686
+2026-02-28,Uber,Fee zone,172068,0
+2026-02-28,Uber,Outside Manhattan,341423,0
+2026-02-28,Uber,Rest of Manhattan,72652,0
+2026-03-01,Lyft,Fee zone,61737,0
+2026-03-01,Lyft,Outside Manhattan,113724,0
+2026-03-01,Lyft,Rest of Manhattan,24759,0
+2026-03-01,Taxi,Fee zone,76385,22967
+2026-03-01,Taxi,Outside Manhattan,12129,5375
+2026-03-01,Taxi,Rest of Manhattan,23857,5714
+2026-03-01,Uber,Fee zone,139884,0
+2026-03-01,Uber,Outside Manhattan,294265,0
+2026-03-01,Uber,Rest of Manhattan,65892,0
+2026-03-02,Lyft,Fee zone,49577,0
+2026-03-02,Lyft,Outside Manhattan,109216,0
+2026-03-02,Lyft,Rest of Manhattan,24245,0
+2026-03-02,Taxi,Fee zone,74333,16176
+2026-03-02,Taxi,Outside Manhattan,9477,2789
+2026-03-02,Taxi,Rest of Manhattan,30245,4880
+2026-03-02,Uber,Fee zone,133214,0
+2026-03-02,Uber,Outside Manhattan,272334,0
+2026-03-02,Uber,Rest of Manhattan,60320,0
+2026-03-03,Lyft,Fee zone,60339,0
+2026-03-03,Lyft,Outside Manhattan,117237,0
+2026-03-03,Lyft,Rest of Manhattan,26689,0
+2026-03-03,Taxi,Fee zone,92686,22905
+2026-03-03,Taxi,Outside Manhattan,9453,3429
+2026-03-03,Taxi,Rest of Manhattan,33786,6079
+2026-03-03,Uber,Fee zone,157874,0
+2026-03-03,Uber,Outside Manhattan,289799,0
+2026-03-03,Uber,Rest of Manhattan,63700,0
+2026-03-04,Lyft,Fee zone,55648,0
+2026-03-04,Lyft,Outside Manhattan,107530,0
+2026-03-04,Lyft,Rest of Manhattan,24028,0
+2026-03-04,Taxi,Fee zone,88247,18656
+2026-03-04,Taxi,Outside Manhattan,8497,2585
+2026-03-04,Taxi,Rest of Manhattan,29915,4658
+2026-03-04,Uber,Fee zone,153598,0
+2026-03-04,Uber,Outside Manhattan,270148,0
+2026-03-04,Uber,Rest of Manhattan,60813,0
+2026-03-05,Lyft,Fee zone,66113,0
+2026-03-05,Lyft,Outside Manhattan,124999,0
+2026-03-05,Lyft,Rest of Manhattan,27723,0
+2026-03-05,Taxi,Fee zone,106255,31178
+2026-03-05,Taxi,Outside Manhattan,10709,4261
+2026-03-05,Taxi,Rest of Manhattan,36269,7972
+2026-03-05,Uber,Fee zone,181879,0
+2026-03-05,Uber,Outside Manhattan,317734,0
+2026-03-05,Uber,Rest of Manhattan,70563,0
+2026-03-06,Lyft,Fee zone,65509,0
+2026-03-06,Lyft,Outside Manhattan,129849,0
+2026-03-06,Lyft,Rest of Manhattan,29621,0
+2026-03-06,Taxi,Fee zone,91488,22333
+2026-03-06,Taxi,Outside Manhattan,10070,3547
+2026-03-06,Taxi,Rest of Manhattan,33026,5958
+2026-03-06,Uber,Fee zone,166503,0
+2026-03-06,Uber,Outside Manhattan,318752,0
+2026-03-06,Uber,Rest of Manhattan,68395,0
+2026-03-07,Lyft,Fee zone,77003,0
+2026-03-07,Lyft,Outside Manhattan,129358,0
+2026-03-07,Lyft,Rest of Manhattan,27975,0
+2026-03-07,Taxi,Fee zone,96211,26644
+2026-03-07,Taxi,Outside Manhattan,10059,4901
+2026-03-07,Taxi,Rest of Manhattan,25856,5411
+2026-03-07,Uber,Fee zone,183613,0
+2026-03-07,Uber,Outside Manhattan,323499,0
+2026-03-07,Uber,Rest of Manhattan,70626,0
+2026-03-08,Lyft,Fee zone,64751,0
+2026-03-08,Lyft,Outside Manhattan,114545,0
+2026-03-08,Lyft,Rest of Manhattan,25799,0
+2026-03-08,Taxi,Fee zone,79892,22302
+2026-03-08,Taxi,Outside Manhattan,12506,5570
+2026-03-08,Taxi,Rest of Manhattan,22831,5317
+2026-03-08,Uber,Fee zone,138407,0
+2026-03-08,Uber,Outside Manhattan,272597,0
+2026-03-08,Uber,Rest of Manhattan,60433,0
+2026-03-09,Lyft,Fee zone,48368,0
+2026-03-09,Lyft,Outside Manhattan,103619,0
+2026-03-09,Lyft,Rest of Manhattan,22938,0
+2026-03-09,Taxi,Fee zone,72107,14256
+2026-03-09,Taxi,Outside Manhattan,9701,2809
+2026-03-09,Taxi,Rest of Manhattan,26664,4203
+2026-03-09,Uber,Fee zone,127402,0
+2026-03-09,Uber,Outside Manhattan,254537,0
+2026-03-09,Uber,Rest of Manhattan,54994,0
+2026-03-10,Lyft,Fee zone,54199,0
+2026-03-10,Lyft,Outside Manhattan,109540,0
+2026-03-10,Lyft,Rest of Manhattan,24163,0
+2026-03-10,Taxi,Fee zone,90041,18839
+2026-03-10,Taxi,Outside Manhattan,9930,3502
+2026-03-10,Taxi,Rest of Manhattan,29808,4827
+2026-03-10,Uber,Fee zone,140836,0
+2026-03-10,Uber,Outside Manhattan,256490,0
+2026-03-10,Uber,Rest of Manhattan,55436,0
+2026-03-11,Lyft,Fee zone,57789,0
+2026-03-11,Lyft,Outside Manhattan,108261,0
+2026-03-11,Lyft,Rest of Manhattan,25327,0
+2026-03-11,Taxi,Fee zone,93525,19099
+2026-03-11,Taxi,Outside Manhattan,8604,2585
+2026-03-11,Taxi,Rest of Manhattan,30504,4573
+2026-03-11,Uber,Fee zone,154571,0
+2026-03-11,Uber,Outside Manhattan,268525,0
+2026-03-11,Uber,Rest of Manhattan,60192,0
+2026-03-12,Lyft,Fee zone,67595,0
+2026-03-12,Lyft,Outside Manhattan,127099,0
+2026-03-12,Lyft,Rest of Manhattan,28248,0
+2026-03-12,Taxi,Fee zone,113843,30347
+2026-03-12,Taxi,Outside Manhattan,10844,3572
+2026-03-12,Taxi,Rest of Manhattan,36968,7894
+2026-03-12,Uber,Fee zone,175177,0
+2026-03-12,Uber,Outside Manhattan,310889,0
+2026-03-12,Uber,Rest of Manhattan,66397,0
+2026-03-13,Lyft,Fee zone,71798,0
+2026-03-13,Lyft,Outside Manhattan,142203,0
+2026-03-13,Lyft,Rest of Manhattan,32881,0
+2026-03-13,Taxi,Fee zone,100497,25490
+2026-03-13,Taxi,Outside Manhattan,11360,4164
+2026-03-13,Taxi,Rest of Manhattan,35472,6917
+2026-03-13,Uber,Fee zone,165862,0
+2026-03-13,Uber,Outside Manhattan,327854,0
+2026-03-13,Uber,Rest of Manhattan,67998,0
+2026-03-14,Lyft,Fee zone,79470,0
+2026-03-14,Lyft,Outside Manhattan,134581,0
+2026-03-14,Lyft,Rest of Manhattan,30237,0
+2026-03-14,Taxi,Fee zone,105266,29350
+2026-03-14,Taxi,Outside Manhattan,10590,5239
+2026-03-14,Taxi,Rest of Manhattan,27811,5932
+2026-03-14,Uber,Fee zone,191227,0
+2026-03-14,Uber,Outside Manhattan,332446,0
+2026-03-14,Uber,Rest of Manhattan,72774,0
+2026-03-15,Lyft,Fee zone,61946,0
+2026-03-15,Lyft,Outside Manhattan,122365,0
+2026-03-15,Lyft,Rest of Manhattan,28079,0
+2026-03-15,Taxi,Fee zone,81040,23343
+2026-03-15,Taxi,Outside Manhattan,12630,5979
+2026-03-15,Taxi,Rest of Manhattan,26031,6125
+2026-03-15,Uber,Fee zone,142916,0
+2026-03-15,Uber,Outside Manhattan,290739,0
+2026-03-15,Uber,Rest of Manhattan,65032,0
+2026-03-16,Lyft,Fee zone,49557,0
+2026-03-16,Lyft,Outside Manhattan,105689,0
+2026-03-16,Lyft,Rest of Manhattan,23188,0
+2026-03-16,Taxi,Fee zone,76839,18366
+2026-03-16,Taxi,Outside Manhattan,10235,3488
+2026-03-16,Taxi,Rest of Manhattan,28585,5254
+2026-03-16,Uber,Fee zone,140231,0
+2026-03-16,Uber,Outside Manhattan,288928,0
+2026-03-16,Uber,Rest of Manhattan,61136,0
+2026-03-17,Lyft,Fee zone,54915,0
+2026-03-17,Lyft,Outside Manhattan,113393,0
+2026-03-17,Lyft,Rest of Manhattan,25593,0
+2026-03-17,Taxi,Fee zone,85867,18095
+2026-03-17,Taxi,Outside Manhattan,9759,2625
+2026-03-17,Taxi,Rest of Manhattan,33055,4870
+2026-03-17,Uber,Fee zone,139376,0
+2026-03-17,Uber,Outside Manhattan,280130,0
+2026-03-17,Uber,Rest of Manhattan,58529,0
+2026-03-18,Lyft,Fee zone,59646,0
+2026-03-18,Lyft,Outside Manhattan,111934,0
+2026-03-18,Lyft,Rest of Manhattan,25372,0
+2026-03-18,Taxi,Fee zone,101703,22302
+2026-03-18,Taxi,Outside Manhattan,10427,3162
+2026-03-18,Taxi,Rest of Manhattan,33485,5511
+2026-03-18,Uber,Fee zone,165812,0
+2026-03-18,Uber,Outside Manhattan,295435,0
+2026-03-18,Uber,Rest of Manhattan,64572,0
+2026-03-19,Lyft,Fee zone,61952,0
+2026-03-19,Lyft,Outside Manhattan,113414,0
+2026-03-19,Lyft,Rest of Manhattan,26061,0
+2026-03-19,Taxi,Fee zone,105090,24972
+2026-03-19,Taxi,Outside Manhattan,10690,3629
+2026-03-19,Taxi,Rest of Manhattan,34619,6366
+2026-03-19,Uber,Fee zone,163253,0
+2026-03-19,Uber,Outside Manhattan,306507,0
+2026-03-19,Uber,Rest of Manhattan,64912,0
+2026-03-20,Lyft,Fee zone,60213,0
+2026-03-20,Lyft,Outside Manhattan,113723,0
+2026-03-20,Lyft,Rest of Manhattan,25412,0
+2026-03-20,Taxi,Fee zone,99877,30158
+2026-03-20,Taxi,Outside Manhattan,11955,5155
+2026-03-20,Taxi,Rest of Manhattan,30925,6881
+2026-03-20,Uber,Fee zone,160802,0
+2026-03-20,Uber,Outside Manhattan,312962,0
+2026-03-20,Uber,Rest of Manhattan,64905,0
+2026-03-21,Lyft,Fee zone,64835,0
+2026-03-21,Lyft,Outside Manhattan,115548,0
+2026-03-21,Lyft,Rest of Manhattan,24680,0
+2026-03-21,Taxi,Fee zone,98729,27819
+2026-03-21,Taxi,Outside Manhattan,12339,6886
+2026-03-21,Taxi,Rest of Manhattan,25116,5954
+2026-03-21,Uber,Fee zone,179770,0
+2026-03-21,Uber,Outside Manhattan,331487,0
+2026-03-21,Uber,Rest of Manhattan,70645,0
+2026-03-22,Lyft,Fee zone,60206,0
+2026-03-22,Lyft,Outside Manhattan,111096,0
+2026-03-22,Lyft,Rest of Manhattan,23503,0
+2026-03-22,Taxi,Fee zone,81810,24320
+2026-03-22,Taxi,Outside Manhattan,13126,6016
+2026-03-22,Taxi,Rest of Manhattan,21738,5222
+2026-03-22,Uber,Fee zone,139718,0
+2026-03-22,Uber,Outside Manhattan,289791,0
+2026-03-22,Uber,Rest of Manhattan,63282,0
+2026-03-23,Lyft,Fee zone,41330,0
+2026-03-23,Lyft,Outside Manhattan,88088,0
+2026-03-23,Lyft,Rest of Manhattan,19276,0
+2026-03-23,Taxi,Fee zone,71569,12927
+2026-03-23,Taxi,Outside Manhattan,10081,3053
+2026-03-23,Taxi,Rest of Manhattan,25569,3865
+2026-03-23,Uber,Fee zone,147782,0
+2026-03-23,Uber,Outside Manhattan,290330,0
+2026-03-23,Uber,Rest of Manhattan,61000,0
+2026-03-24,Lyft,Fee zone,51367,0
+2026-03-24,Lyft,Outside Manhattan,95452,0
+2026-03-24,Lyft,Rest of Manhattan,21502,0
+2026-03-24,Taxi,Fee zone,83705,16521
+2026-03-24,Taxi,Outside Manhattan,9739,2424
+2026-03-24,Taxi,Rest of Manhattan,26414,4114
+2026-03-24,Uber,Fee zone,145357,0
+2026-03-24,Uber,Outside Manhattan,265349,0
+2026-03-24,Uber,Rest of Manhattan,55155,0
+2026-03-25,Lyft,Fee zone,52211,0
+2026-03-25,Lyft,Outside Manhattan,96332,0
+2026-03-25,Lyft,Rest of Manhattan,21346,0
+2026-03-25,Taxi,Fee zone,86691,16629
+2026-03-25,Taxi,Outside Manhattan,9353,2204
+2026-03-25,Taxi,Rest of Manhattan,26661,3776
+2026-03-25,Uber,Fee zone,161308,0
+2026-03-25,Uber,Outside Manhattan,279028,0
+2026-03-25,Uber,Rest of Manhattan,58764,0
+2026-03-26,Lyft,Fee zone,56520,0
+2026-03-26,Lyft,Outside Manhattan,103738,0
+2026-03-26,Lyft,Rest of Manhattan,23350,0
+2026-03-26,Taxi,Fee zone,92787,19014
+2026-03-26,Taxi,Outside Manhattan,9581,2506
+2026-03-26,Taxi,Rest of Manhattan,27442,4401
+2026-03-26,Uber,Fee zone,167524,0
+2026-03-26,Uber,Outside Manhattan,300041,0
+2026-03-26,Uber,Rest of Manhattan,62796,0
+2026-03-27,Lyft,Fee zone,63082,0
+2026-03-27,Lyft,Outside Manhattan,124863,0
+2026-03-27,Lyft,Rest of Manhattan,27333,0
+2026-03-27,Taxi,Fee zone,89171,19437
+2026-03-27,Taxi,Outside Manhattan,10474,3000
+2026-03-27,Taxi,Rest of Manhattan,28010,4824
+2026-03-27,Uber,Fee zone,168904,0
+2026-03-27,Uber,Outside Manhattan,327649,0
+2026-03-27,Uber,Rest of Manhattan,67897,0
+2026-03-28,Lyft,Fee zone,69170,0
+2026-03-28,Lyft,Outside Manhattan,123840,0
+2026-03-28,Lyft,Rest of Manhattan,26717,0
+2026-03-28,Taxi,Fee zone,99861,25533
+2026-03-28,Taxi,Outside Manhattan,9879,4255
+2026-03-28,Taxi,Rest of Manhattan,25051,4682
+2026-03-28,Uber,Fee zone,197435,0
+2026-03-28,Uber,Outside Manhattan,345360,0
+2026-03-28,Uber,Rest of Manhattan,73581,0
+2026-03-29,Lyft,Fee zone,55811,0
+2026-03-29,Lyft,Outside Manhattan,106896,0
+2026-03-29,Lyft,Rest of Manhattan,23449,0
+2026-03-29,Taxi,Fee zone,78094,20762
+2026-03-29,Taxi,Outside Manhattan,11169,4170
+2026-03-29,Taxi,Rest of Manhattan,21021,3894
+2026-03-29,Uber,Fee zone,148650,0
+2026-03-29,Uber,Outside Manhattan,297324,0
+2026-03-29,Uber,Rest of Manhattan,64256,0
+2026-03-30,Lyft,Fee zone,39156,0
+2026-03-30,Lyft,Outside Manhattan,84218,0
+2026-03-30,Lyft,Rest of Manhattan,19780,0
+2026-03-30,Taxi,Fee zone,68248,10927
+2026-03-30,Taxi,Outside Manhattan,9332,2133
+2026-03-30,Taxi,Rest of Manhattan,24594,3171
+2026-03-30,Uber,Fee zone,131553,0
+2026-03-30,Uber,Outside Manhattan,270406,0
+2026-03-30,Uber,Rest of Manhattan,57995,0
+2026-03-31,Lyft,Fee zone,44924,0
+2026-03-31,Lyft,Outside Manhattan,90288,0
+2026-03-31,Lyft,Rest of Manhattan,21281,0
+2026-03-31,Taxi,Fee zone,79615,14045
+2026-03-31,Taxi,Outside Manhattan,8785,1927
+2026-03-31,Taxi,Rest of Manhattan,27073,3851
+2026-03-31,Uber,Fee zone,135707,0
+2026-03-31,Uber,Outside Manhattan,258916,0
+2026-03-31,Uber,Rest of Manhattan,54201,0
+2026-04-01,Lyft,Fee zone,46215,0
+2026-04-01,Lyft,Outside Manhattan,95790,0
+2026-04-01,Lyft,Rest of Manhattan,23329,0
+2026-04-01,Taxi,Fee zone,81882,15867
+2026-04-01,Taxi,Outside Manhattan,9043,2131
+2026-04-01,Taxi,Rest of Manhattan,28203,4636
+2026-04-01,Uber,Fee zone,139049,0
+2026-04-01,Uber,Outside Manhattan,275167,0
+2026-04-01,Uber,Rest of Manhattan,60497,0
+2026-04-02,Lyft,Fee zone,50776,0
+2026-04-02,Lyft,Outside Manhattan,91692,0
+2026-04-02,Lyft,Rest of Manhattan,22812,0
+2026-04-02,Taxi,Fee zone,87212,15574
+2026-04-02,Taxi,Outside Manhattan,8737,1972
+2026-04-02,Taxi,Rest of Manhattan,28143,4132
+2026-04-02,Uber,Fee zone,163775,0
+2026-04-02,Uber,Outside Manhattan,285564,0
+2026-04-02,Uber,Rest of Manhattan,66030,0
+2026-04-03,Lyft,Fee zone,51072,0
+2026-04-03,Lyft,Outside Manhattan,100480,0
+2026-04-03,Lyft,Rest of Manhattan,23609,0
+2026-04-03,Taxi,Fee zone,77873,15582
+2026-04-03,Taxi,Outside Manhattan,9944,2378
+2026-04-03,Taxi,Rest of Manhattan,23852,4083
+2026-04-03,Uber,Fee zone,156295,0
+2026-04-03,Uber,Outside Manhattan,293654,0
+2026-04-03,Uber,Rest of Manhattan,62916,0
+2026-04-04,Lyft,Fee zone,59818,0
+2026-04-04,Lyft,Outside Manhattan,111470,0
+2026-04-04,Lyft,Rest of Manhattan,24136,0
+2026-04-04,Taxi,Fee zone,92326,22726
+2026-04-04,Taxi,Outside Manhattan,8963,3711
+2026-04-04,Taxi,Rest of Manhattan,23244,4570
+2026-04-04,Uber,Fee zone,183422,0
+2026-04-04,Uber,Outside Manhattan,335624,0
+2026-04-04,Uber,Rest of Manhattan,70328,0
+2026-04-05,Lyft,Fee zone,48504,0
+2026-04-05,Lyft,Outside Manhattan,93801,0
+2026-04-05,Lyft,Rest of Manhattan,22653,0
+2026-04-05,Taxi,Fee zone,74592,20575
+2026-04-05,Taxi,Outside Manhattan,10799,4064
+2026-04-05,Taxi,Rest of Manhattan,21946,4757
+2026-04-05,Uber,Fee zone,151268,0
+2026-04-05,Uber,Outside Manhattan,301934,0
+2026-04-05,Uber,Rest of Manhattan,69083,0
+2026-04-06,Lyft,Fee zone,36428,0
+2026-04-06,Lyft,Outside Manhattan,72662,0
+2026-04-06,Lyft,Rest of Manhattan,17870,0
+2026-04-06,Taxi,Fee zone,67411,10972
+2026-04-06,Taxi,Outside Manhattan,8913,1639
+2026-04-06,Taxi,Rest of Manhattan,24353,3148
+2026-04-06,Uber,Fee zone,129565,0
+2026-04-06,Uber,Outside Manhattan,246815,0
+2026-04-06,Uber,Rest of Manhattan,56213,0
+2026-04-07,Lyft,Fee zone,45600,0
+2026-04-07,Lyft,Outside Manhattan,79527,0
+2026-04-07,Lyft,Rest of Manhattan,19249,0
+2026-04-07,Taxi,Fee zone,84435,14171
+2026-04-07,Taxi,Outside Manhattan,8828,1475
+2026-04-07,Taxi,Rest of Manhattan,28328,3529
+2026-04-07,Uber,Fee zone,149361,0
+2026-04-07,Uber,Outside Manhattan,252071,0
+2026-04-07,Uber,Rest of Manhattan,57708,0
+2026-04-08,Lyft,Fee zone,50440,0
+2026-04-08,Lyft,Outside Manhattan,82708,0
+2026-04-08,Lyft,Rest of Manhattan,21062,0
+2026-04-08,Taxi,Fee zone,89941,16058
+2026-04-08,Taxi,Outside Manhattan,8625,1569
+2026-04-08,Taxi,Rest of Manhattan,28193,3819
+2026-04-08,Uber,Fee zone,163694,0
+2026-04-08,Uber,Outside Manhattan,255451,0
+2026-04-08,Uber,Rest of Manhattan,59978,0
+2026-04-09,Lyft,Fee zone,53815,0
+2026-04-09,Lyft,Outside Manhattan,89605,0
+2026-04-09,Lyft,Rest of Manhattan,22272,0
+2026-04-09,Taxi,Fee zone,95019,17761
+2026-04-09,Taxi,Outside Manhattan,9124,1685
+2026-04-09,Taxi,Rest of Manhattan,30209,4117
+2026-04-09,Uber,Fee zone,176217,0
+2026-04-09,Uber,Outside Manhattan,269724,0
+2026-04-09,Uber,Rest of Manhattan,63141,0
+2026-04-10,Lyft,Fee zone,58982,0
+2026-04-10,Lyft,Outside Manhattan,107968,0
+2026-04-10,Lyft,Rest of Manhattan,25764,0
+2026-04-10,Taxi,Fee zone,91477,19337
+2026-04-10,Taxi,Outside Manhattan,10397,2207
+2026-04-10,Taxi,Rest of Manhattan,30350,4575
+2026-04-10,Uber,Fee zone,177773,0
+2026-04-10,Uber,Outside Manhattan,304957,0
+2026-04-10,Uber,Rest of Manhattan,69958,0
+2026-04-11,Lyft,Fee zone,71543,0
+2026-04-11,Lyft,Outside Manhattan,118721,0
+2026-04-11,Lyft,Rest of Manhattan,26481,0
+2026-04-11,Taxi,Fee zone,106809,29542
+2026-04-11,Taxi,Outside Manhattan,10478,3659
+2026-04-11,Taxi,Rest of Manhattan,26371,5258
+2026-04-11,Uber,Fee zone,195383,0
+2026-04-11,Uber,Outside Manhattan,322740,0
+2026-04-11,Uber,Rest of Manhattan,72372,0
+2026-04-12,Lyft,Fee zone,54537,0
+2026-04-12,Lyft,Outside Manhattan,97490,0
+2026-04-12,Lyft,Rest of Manhattan,22133,0
+2026-04-12,Taxi,Fee zone,84454,23527
+2026-04-12,Taxi,Outside Manhattan,12046,3918
+2026-04-12,Taxi,Rest of Manhattan,23642,4512
+2026-04-12,Uber,Fee zone,160803,0
+2026-04-12,Uber,Outside Manhattan,299311,0
+2026-04-12,Uber,Rest of Manhattan,67705,0
+2026-04-13,Lyft,Fee zone,38244,0
+2026-04-13,Lyft,Outside Manhattan,77831,0
+2026-04-13,Lyft,Rest of Manhattan,18729,0
+2026-04-13,Taxi,Fee zone,72180,11709
+2026-04-13,Taxi,Outside Manhattan,10431,2205
+2026-04-13,Taxi,Rest of Manhattan,27347,3581
+2026-04-13,Uber,Fee zone,143416,0
+2026-04-13,Uber,Outside Manhattan,275263,0
+2026-04-13,Uber,Rest of Manhattan,62566,0
+2026-04-14,Lyft,Fee zone,48964,0
+2026-04-14,Lyft,Outside Manhattan,93645,0
+2026-04-14,Lyft,Rest of Manhattan,23040,0
+2026-04-14,Taxi,Fee zone,87069,16152
+2026-04-14,Taxi,Outside Manhattan,9284,2019
+2026-04-14,Taxi,Rest of Manhattan,30728,4326
+2026-04-14,Uber,Fee zone,149796,0
+2026-04-14,Uber,Outside Manhattan,261765,0
+2026-04-14,Uber,Rest of Manhattan,59281,0
+2026-04-15,Lyft,Fee zone,55757,0
+2026-04-15,Lyft,Outside Manhattan,106353,0
+2026-04-15,Lyft,Rest of Manhattan,25500,0
+2026-04-15,Taxi,Fee zone,95422,18603
+2026-04-15,Taxi,Outside Manhattan,9381,2223
+2026-04-15,Taxi,Rest of Manhattan,33038,4981
+2026-04-15,Uber,Fee zone,160982,0
+2026-04-15,Uber,Outside Manhattan,272368,0
+2026-04-15,Uber,Rest of Manhattan,61149,0
+2026-04-16,Lyft,Fee zone,57682,0
+2026-04-16,Lyft,Outside Manhattan,110295,0
+2026-04-16,Lyft,Rest of Manhattan,26322,0
+2026-04-16,Taxi,Fee zone,100582,20685
+2026-04-16,Taxi,Outside Manhattan,9623,2234
+2026-04-16,Taxi,Rest of Manhattan,34637,5413
+2026-04-16,Uber,Fee zone,174016,0
+2026-04-16,Uber,Outside Manhattan,285417,0
+2026-04-16,Uber,Rest of Manhattan,65031,0
+2026-04-17,Lyft,Fee zone,72350,0
+2026-04-17,Lyft,Outside Manhattan,146716,0
+2026-04-17,Lyft,Rest of Manhattan,32998,0
+2026-04-17,Taxi,Fee zone,97753,23103
+2026-04-17,Taxi,Outside Manhattan,9797,2754
+2026-04-17,Taxi,Rest of Manhattan,34579,6085
+2026-04-17,Uber,Fee zone,164680,0
+2026-04-17,Uber,Outside Manhattan,297905,0
+2026-04-17,Uber,Rest of Manhattan,65375,0
+2026-04-18,Lyft,Fee zone,84687,0
+2026-04-18,Lyft,Outside Manhattan,152867,0
+2026-04-18,Lyft,Rest of Manhattan,33593,0
+2026-04-18,Taxi,Fee zone,111117,29729
+2026-04-18,Taxi,Outside Manhattan,9921,4352
+2026-04-18,Taxi,Rest of Manhattan,28886,6081
+2026-04-18,Uber,Fee zone,190005,0
+2026-04-18,Uber,Outside Manhattan,320021,0
+2026-04-18,Uber,Rest of Manhattan,69644,0
+2026-04-19,Lyft,Fee zone,65885,0
+2026-04-19,Lyft,Outside Manhattan,124289,0
+2026-04-19,Lyft,Rest of Manhattan,28715,0
+2026-04-19,Taxi,Fee zone,86019,23308
+2026-04-19,Taxi,Outside Manhattan,11013,3913
+2026-04-19,Taxi,Rest of Manhattan,25832,5223
+2026-04-19,Uber,Fee zone,165700,0
+2026-04-19,Uber,Outside Manhattan,284350,0
+2026-04-19,Uber,Rest of Manhattan,65440,0
+2026-04-20,Lyft,Fee zone,52142,0
+2026-04-20,Lyft,Outside Manhattan,108429,0
+2026-04-20,Lyft,Rest of Manhattan,25910,0
+2026-04-20,Taxi,Fee zone,80014,14628
+2026-04-20,Taxi,Outside Manhattan,9647,2243
+2026-04-20,Taxi,Rest of Manhattan,30465,4285
+2026-04-20,Uber,Fee zone,140191,0
+2026-04-20,Uber,Outside Manhattan,250905,0
+2026-04-20,Uber,Rest of Manhattan,57454,0
+2026-04-21,Lyft,Fee zone,54942,0
+2026-04-21,Lyft,Outside Manhattan,107632,0
+2026-04-21,Lyft,Rest of Manhattan,25746,0
+2026-04-21,Taxi,Fee zone,90392,16010
+2026-04-21,Taxi,Outside Manhattan,8532,2178
+2026-04-21,Taxi,Rest of Manhattan,31832,4267
+2026-04-21,Uber,Fee zone,157508,0
+2026-04-21,Uber,Outside Manhattan,251083,0
+2026-04-21,Uber,Rest of Manhattan,57810,0
+2026-04-22,Lyft,Fee zone,56275,0
+2026-04-22,Lyft,Outside Manhattan,106102,0
+2026-04-22,Lyft,Rest of Manhattan,25987,0
+2026-04-22,Taxi,Fee zone,94849,17238
+2026-04-22,Taxi,Outside Manhattan,8462,2132
+2026-04-22,Taxi,Rest of Manhattan,32644,4464
+2026-04-22,Uber,Fee zone,171593,0
+2026-04-22,Uber,Outside Manhattan,268250,0
+2026-04-22,Uber,Rest of Manhattan,61462,0
+2026-04-23,Lyft,Fee zone,57729,0
+2026-04-23,Lyft,Outside Manhattan,111956,0
+2026-04-23,Lyft,Rest of Manhattan,26483,0
+2026-04-23,Taxi,Fee zone,101072,19806
+2026-04-23,Taxi,Outside Manhattan,9892,2209
+2026-04-23,Taxi,Rest of Manhattan,33206,4882
+2026-04-23,Uber,Fee zone,171144,0
+2026-04-23,Uber,Outside Manhattan,277209,0
+2026-04-23,Uber,Rest of Manhattan,63375,0
+2026-04-24,Lyft,Fee zone,65557,0
+2026-04-24,Lyft,Outside Manhattan,133226,0
+2026-04-24,Lyft,Rest of Manhattan,30048,0
+2026-04-24,Taxi,Fee zone,95294,19338
+2026-04-24,Taxi,Outside Manhattan,10472,2701
+2026-04-24,Taxi,Rest of Manhattan,33395,5515
+2026-04-24,Uber,Fee zone,178401,0
+2026-04-24,Uber,Outside Manhattan,312427,0
+2026-04-24,Uber,Rest of Manhattan,70654,0
+2026-04-25,Lyft,Fee zone,80383,0
+2026-04-25,Lyft,Outside Manhattan,146830,0
+2026-04-25,Lyft,Rest of Manhattan,33967,0
+2026-04-25,Taxi,Fee zone,116734,40765
+2026-04-25,Taxi,Outside Manhattan,10829,5415
+2026-04-25,Taxi,Rest of Manhattan,34285,8933
+2026-04-25,Uber,Fee zone,229032,0
+2026-04-25,Uber,Outside Manhattan,364694,0
+2026-04-25,Uber,Rest of Manhattan,84425,0
+2026-04-26,Lyft,Fee zone,57680,0
+2026-04-26,Lyft,Outside Manhattan,113235,0
+2026-04-26,Lyft,Rest of Manhattan,25983,0
+2026-04-26,Taxi,Fee zone,78834,23024
+2026-04-26,Taxi,Outside Manhattan,11573,4624
+2026-04-26,Taxi,Rest of Manhattan,25039,5053
+2026-04-26,Uber,Fee zone,157179,0
+2026-04-26,Uber,Outside Manhattan,284259,0
+2026-04-26,Uber,Rest of Manhattan,65706,0
+2026-04-27,Lyft,Fee zone,45341,0
+2026-04-27,Lyft,Outside Manhattan,96361,0
+2026-04-27,Lyft,Rest of Manhattan,23057,0
+2026-04-27,Taxi,Fee zone,71831,12265
+2026-04-27,Taxi,Outside Manhattan,9872,2158
+2026-04-27,Taxi,Rest of Manhattan,27789,3846
+2026-04-27,Uber,Fee zone,134581,0
+2026-04-27,Uber,Outside Manhattan,249004,0
+2026-04-27,Uber,Rest of Manhattan,55947,0
+2026-04-28,Lyft,Fee zone,49073,0
+2026-04-28,Lyft,Outside Manhattan,95568,0
+2026-04-28,Lyft,Rest of Manhattan,23518,0
+2026-04-28,Taxi,Fee zone,83743,13376
+2026-04-28,Taxi,Outside Manhattan,8713,1800
+2026-04-28,Taxi,Rest of Manhattan,30027,3539
+2026-04-28,Uber,Fee zone,154129,0
+2026-04-28,Uber,Outside Manhattan,248692,0
+2026-04-28,Uber,Rest of Manhattan,57481,0
+2026-04-29,Lyft,Fee zone,51461,0
+2026-04-29,Lyft,Outside Manhattan,101114,0
+2026-04-29,Lyft,Rest of Manhattan,23983,0
+2026-04-29,Taxi,Fee zone,95460,18827
+2026-04-29,Taxi,Outside Manhattan,9097,2061
+2026-04-29,Taxi,Rest of Manhattan,32813,4466
+2026-04-29,Uber,Fee zone,173244,0
+2026-04-29,Uber,Outside Manhattan,274917,0
+2026-04-29,Uber,Rest of Manhattan,63172,0
+2026-04-30,Lyft,Fee zone,58000,0
+2026-04-30,Lyft,Outside Manhattan,109412,0
+2026-04-30,Lyft,Rest of Manhattan,26374,0
+2026-04-30,Taxi,Fee zone,98400,18820
+2026-04-30,Taxi,Outside Manhattan,9719,2150
+2026-04-30,Taxi,Rest of Manhattan,33021,4853
+2026-04-30,Uber,Fee zone,181422,0
+2026-04-30,Uber,Outside Manhattan,284595,0
+2026-04-30,Uber,Rest of Manhattan,65332,0
+2026-05-01,Lyft,Fee zone,66653,0
+2026-05-01,Lyft,Outside Manhattan,134810,0
+2026-05-01,Lyft,Rest of Manhattan,30999,0
+2026-05-01,Taxi,Fee zone,94898,20249
+2026-05-01,Taxi,Outside Manhattan,10072,2599
+2026-05-01,Taxi,Rest of Manhattan,34697,5651
+2026-05-01,Uber,Fee zone,174699,0
+2026-05-01,Uber,Outside Manhattan,305342,0
+2026-05-01,Uber,Rest of Manhattan,68246,0
+2026-05-02,Lyft,Fee zone,78347,0
+2026-05-02,Lyft,Outside Manhattan,137656,0
+2026-05-02,Lyft,Rest of Manhattan,31806,0
+2026-05-02,Taxi,Fee zone,99784,22345
+2026-05-02,Taxi,Outside Manhattan,8629,3385
+2026-05-02,Taxi,Rest of Manhattan,27998,4658
+2026-05-02,Uber,Fee zone,195489,0
+2026-05-02,Uber,Outside Manhattan,311204,0
+2026-05-02,Uber,Rest of Manhattan,71401,0
+2026-05-03,Lyft,Fee zone,58749,0
+2026-05-03,Lyft,Outside Manhattan,119941,0
+2026-05-03,Lyft,Rest of Manhattan,26231,0
+2026-05-03,Taxi,Fee zone,84932,23481
+2026-05-03,Taxi,Outside Manhattan,11077,3816
+2026-05-03,Taxi,Rest of Manhattan,26346,5626
+2026-05-03,Uber,Fee zone,143824,0
+2026-05-03,Uber,Outside Manhattan,268495,0
+2026-05-03,Uber,Rest of Manhattan,58789,0
+2026-05-04,Lyft,Fee zone,44687,0
+2026-05-04,Lyft,Outside Manhattan,96211,0
+2026-05-04,Lyft,Rest of Manhattan,22509,0
+2026-05-04,Taxi,Fee zone,70090,10111
+2026-05-04,Taxi,Outside Manhattan,9525,1828
+2026-05-04,Taxi,Rest of Manhattan,27717,3177
+2026-05-04,Uber,Fee zone,141730,0
+2026-05-04,Uber,Outside Manhattan,254404,0
+2026-05-04,Uber,Rest of Manhattan,58558,0
+2026-05-05,Lyft,Fee zone,54740,0
+2026-05-05,Lyft,Outside Manhattan,112087,0
+2026-05-05,Lyft,Rest of Manhattan,26668,0
+2026-05-05,Taxi,Fee zone,89261,15890
+2026-05-05,Taxi,Outside Manhattan,9130,2002
+2026-05-05,Taxi,Rest of Manhattan,31911,4292
+2026-05-05,Uber,Fee zone,155595,0
+2026-05-05,Uber,Outside Manhattan,262693,0
+2026-05-05,Uber,Rest of Manhattan,60366,0
+2026-05-06,Lyft,Fee zone,60559,0
+2026-05-06,Lyft,Outside Manhattan,117693,0
+2026-05-06,Lyft,Rest of Manhattan,27207,0
+2026-05-06,Taxi,Fee zone,96665,19718
+2026-05-06,Taxi,Outside Manhattan,9252,2009
+2026-05-06,Taxi,Rest of Manhattan,34132,5206
+2026-05-06,Uber,Fee zone,172168,0
+2026-05-06,Uber,Outside Manhattan,269862,0
+2026-05-06,Uber,Rest of Manhattan,62430,0
+2026-05-07,Lyft,Fee zone,60004,0
+2026-05-07,Lyft,Outside Manhattan,117564,0
+2026-05-07,Lyft,Rest of Manhattan,26527,0
+2026-05-07,Taxi,Fee zone,96311,17263
+2026-05-07,Taxi,Outside Manhattan,9451,1971
+2026-05-07,Taxi,Rest of Manhattan,33415,4716
+2026-05-07,Uber,Fee zone,171938,0
+2026-05-07,Uber,Outside Manhattan,271731,0
+2026-05-07,Uber,Rest of Manhattan,61760,0
+2026-05-08,Lyft,Fee zone,63592,0
+2026-05-08,Lyft,Outside Manhattan,135738,0
+2026-05-08,Lyft,Rest of Manhattan,29844,0
+2026-05-08,Taxi,Fee zone,92305,17945
+2026-05-08,Taxi,Outside Manhattan,10006,2390
+2026-05-08,Taxi,Rest of Manhattan,33905,5423
+2026-05-08,Uber,Fee zone,177494,0
+2026-05-08,Uber,Outside Manhattan,312959,0
+2026-05-08,Uber,Rest of Manhattan,69600,0
+2026-05-09,Lyft,Fee zone,74003,0
+2026-05-09,Lyft,Outside Manhattan,136931,0
+2026-05-09,Lyft,Rest of Manhattan,30629,0
+2026-05-09,Taxi,Fee zone,96706,22242
+2026-05-09,Taxi,Outside Manhattan,8895,3680
+2026-05-09,Taxi,Rest of Manhattan,28667,5431
+2026-05-09,Uber,Fee zone,201306,0
+2026-05-09,Uber,Outside Manhattan,335711,0
+2026-05-09,Uber,Rest of Manhattan,74404,0
+2026-05-10,Lyft,Fee zone,59838,0
+2026-05-10,Lyft,Outside Manhattan,124177,0
+2026-05-10,Lyft,Rest of Manhattan,28767,0
+2026-05-10,Taxi,Fee zone,83144,21750
+2026-05-10,Taxi,Outside Manhattan,12546,5351
+2026-05-10,Taxi,Rest of Manhattan,26970,6164
+2026-05-10,Uber,Fee zone,153922,0
+2026-05-10,Uber,Outside Manhattan,299750,0
+2026-05-10,Uber,Rest of Manhattan,65958,0
+2026-05-11,Lyft,Fee zone,52175,0
+2026-05-11,Lyft,Outside Manhattan,107453,0
+2026-05-11,Lyft,Rest of Manhattan,25017,0
+2026-05-11,Taxi,Fee zone,84255,17627
+2026-05-11,Taxi,Outside Manhattan,9712,2134
+2026-05-11,Taxi,Rest of Manhattan,30528,4960
+2026-05-11,Uber,Fee zone,140301,0
+2026-05-11,Uber,Outside Manhattan,234678,0
+2026-05-11,Uber,Rest of Manhattan,53873,0
+2026-05-12,Lyft,Fee zone,57931,0
+2026-05-12,Lyft,Outside Manhattan,112532,0
+2026-05-12,Lyft,Rest of Manhattan,26025,0
+2026-05-12,Taxi,Fee zone,99647,21528
+2026-05-12,Taxi,Outside Manhattan,9233,2012
+2026-05-12,Taxi,Rest of Manhattan,33585,5179
+2026-05-12,Uber,Fee zone,161025,0
+2026-05-12,Uber,Outside Manhattan,234676,0
+2026-05-12,Uber,Rest of Manhattan,54394,0
+2026-05-13,Lyft,Fee zone,61478,0
+2026-05-13,Lyft,Outside Manhattan,119896,0
+2026-05-13,Lyft,Rest of Manhattan,26798,0
+2026-05-13,Taxi,Fee zone,105944,24073
+2026-05-13,Taxi,Outside Manhattan,9373,2148
+2026-05-13,Taxi,Rest of Manhattan,34928,6131
+2026-05-13,Uber,Fee zone,175839,0
+2026-05-13,Uber,Outside Manhattan,243878,0
+2026-05-13,Uber,Rest of Manhattan,56010,0
+2026-05-14,Lyft,Fee zone,64971,0
+2026-05-14,Lyft,Outside Manhattan,124658,0
+2026-05-14,Lyft,Rest of Manhattan,27515,0
+2026-05-14,Taxi,Fee zone,117262,29582
+2026-05-14,Taxi,Outside Manhattan,10245,2315
+2026-05-14,Taxi,Rest of Manhattan,37123,7039
+2026-05-14,Uber,Fee zone,187789,0
+2026-05-14,Uber,Outside Manhattan,269187,0
+2026-05-14,Uber,Rest of Manhattan,62681,0
+2026-05-15,Lyft,Fee zone,67505,0
+2026-05-15,Lyft,Outside Manhattan,142576,0
+2026-05-15,Lyft,Rest of Manhattan,30267,0
+2026-05-15,Taxi,Fee zone,109640,30859
+2026-05-15,Taxi,Outside Manhattan,10527,2710
+2026-05-15,Taxi,Rest of Manhattan,36733,8007
+2026-05-15,Uber,Fee zone,178475,0
+2026-05-15,Uber,Outside Manhattan,294631,0
+2026-05-15,Uber,Rest of Manhattan,66120,0
+2026-05-16,Lyft,Fee zone,75088,0
+2026-05-16,Lyft,Outside Manhattan,148504,0
+2026-05-16,Lyft,Rest of Manhattan,32156,0
+2026-05-16,Taxi,Fee zone,112854,34560
+2026-05-16,Taxi,Outside Manhattan,10771,5069
+2026-05-16,Taxi,Rest of Manhattan,32454,8473
+2026-05-16,Uber,Fee zone,178613,0
+2026-05-16,Uber,Outside Manhattan,310186,0
+2026-05-16,Uber,Rest of Manhattan,68530,0
+2026-05-17,Lyft,Fee zone,70138,0
+2026-05-17,Lyft,Outside Manhattan,144593,0
+2026-05-17,Lyft,Rest of Manhattan,33053,0
+2026-05-17,Taxi,Fee zone,91599,27555
+2026-05-17,Taxi,Outside Manhattan,12354,4861
+2026-05-17,Taxi,Rest of Manhattan,29082,7209
+2026-05-17,Uber,Fee zone,149926,0
+2026-05-17,Uber,Outside Manhattan,261711,0
+2026-05-17,Uber,Rest of Manhattan,59053,0
+2026-05-18,Lyft,Fee zone,58703,0
+2026-05-18,Lyft,Outside Manhattan,126360,0
+2026-05-18,Lyft,Rest of Manhattan,29760,0
+2026-05-18,Taxi,Fee zone,83118,17925
+2026-05-18,Taxi,Outside Manhattan,10263,2083
+2026-05-18,Taxi,Rest of Manhattan,32601,5653
+2026-05-18,Uber,Fee zone,133495,0
+2026-05-18,Uber,Outside Manhattan,226704,0
+2026-05-18,Uber,Rest of Manhattan,53517,0
+2026-05-19,Lyft,Fee zone,62646,0
+2026-05-19,Lyft,Outside Manhattan,125485,0
+2026-05-19,Lyft,Rest of Manhattan,29961,0
+2026-05-19,Taxi,Fee zone,99441,22811
+2026-05-19,Taxi,Outside Manhattan,9668,2190
+2026-05-19,Taxi,Rest of Manhattan,36840,6693
+2026-05-19,Uber,Fee zone,157518,0
+2026-05-19,Uber,Outside Manhattan,245075,0
+2026-05-19,Uber,Rest of Manhattan,57056,0
+2026-05-20,Lyft,Fee zone,62075,0
+2026-05-20,Lyft,Outside Manhattan,134261,0
+2026-05-20,Lyft,Rest of Manhattan,28461,0
+2026-05-20,Taxi,Fee zone,106943,25352
+2026-05-20,Taxi,Outside Manhattan,11113,3471
+2026-05-20,Taxi,Rest of Manhattan,38391,7616
+2026-05-20,Uber,Fee zone,173148,0
+2026-05-20,Uber,Outside Manhattan,282792,0
+2026-05-20,Uber,Rest of Manhattan,63858,0
+2026-05-21,Lyft,Fee zone,63534,0
+2026-05-21,Lyft,Outside Manhattan,133767,0
+2026-05-21,Lyft,Rest of Manhattan,29756,0
+2026-05-21,Taxi,Fee zone,99751,21856
+2026-05-21,Taxi,Outside Manhattan,11091,2191
+2026-05-21,Taxi,Rest of Manhattan,36411,6527
+2026-05-21,Uber,Fee zone,162083,0
+2026-05-21,Uber,Outside Manhattan,274469,0
+2026-05-21,Uber,Rest of Manhattan,63181,0
+2026-05-22,Lyft,Fee zone,66405,0
+2026-05-22,Lyft,Outside Manhattan,138500,0
+2026-05-22,Lyft,Rest of Manhattan,31076,0
+2026-05-22,Taxi,Fee zone,82425,19051
+2026-05-22,Taxi,Outside Manhattan,9843,2113
+2026-05-22,Taxi,Rest of Manhattan,27948,5360
+2026-05-22,Uber,Fee zone,145212,0
+2026-05-22,Uber,Outside Manhattan,293890,0
+2026-05-22,Uber,Rest of Manhattan,62231,0
+2026-05-23,Lyft,Fee zone,81448,0
+2026-05-23,Lyft,Outside Manhattan,144839,0
+2026-05-23,Lyft,Rest of Manhattan,30524,0
+2026-05-23,Taxi,Fee zone,85891,25156
+2026-05-23,Taxi,Outside Manhattan,8629,3272
+2026-05-23,Taxi,Rest of Manhattan,22589,5718
+2026-05-23,Uber,Fee zone,164404,0
+2026-05-23,Uber,Outside Manhattan,310964,0
+2026-05-23,Uber,Rest of Manhattan,63227,0
+2026-05-24,Lyft,Fee zone,67479,0
+2026-05-24,Lyft,Outside Manhattan,129645,0
+2026-05-24,Lyft,Rest of Manhattan,27605,0
+2026-05-24,Taxi,Fee zone,68238,20526
+2026-05-24,Taxi,Outside Manhattan,9603,3420
+2026-05-24,Taxi,Rest of Manhattan,18596,4949
+2026-05-24,Uber,Fee zone,137640,0
+2026-05-24,Uber,Outside Manhattan,272441,0
+2026-05-24,Uber,Rest of Manhattan,54498,0
+2026-05-25,Lyft,Fee zone,53341,0
+2026-05-25,Lyft,Outside Manhattan,110056,0
+2026-05-25,Lyft,Rest of Manhattan,24869,0
+2026-05-25,Taxi,Fee zone,54276,12891
+2026-05-25,Taxi,Outside Manhattan,8468,2392
+2026-05-25,Taxi,Rest of Manhattan,16530,3306
+2026-05-25,Uber,Fee zone,101002,0
+2026-05-25,Uber,Outside Manhattan,212717,0
+2026-05-25,Uber,Rest of Manhattan,43756,0
+2026-05-26,Lyft,Fee zone,52957,0
+2026-05-26,Lyft,Outside Manhattan,118909,0
+2026-05-26,Lyft,Rest of Manhattan,26644,0
+2026-05-26,Taxi,Fee zone,78052,15605
+2026-05-26,Taxi,Outside Manhattan,9138,1642
+2026-05-26,Taxi,Rest of Manhattan,29237,4253
+2026-05-26,Uber,Fee zone,121718,0
+2026-05-26,Uber,Outside Manhattan,235911,0
+2026-05-26,Uber,Rest of Manhattan,50917,0
+2026-05-27,Lyft,Fee zone,54432,0
+2026-05-27,Lyft,Outside Manhattan,110498,0
+2026-05-27,Lyft,Rest of Manhattan,25280,0
+2026-05-27,Taxi,Fee zone,89315,21789
+2026-05-27,Taxi,Outside Manhattan,9492,2633
+2026-05-27,Taxi,Rest of Manhattan,31412,5767
+2026-05-27,Uber,Fee zone,141427,0
+2026-05-27,Uber,Outside Manhattan,242847,0
+2026-05-27,Uber,Rest of Manhattan,53950,0
+2026-05-28,Lyft,Fee zone,62519,0
+2026-05-28,Lyft,Outside Manhattan,125426,0
+2026-05-28,Lyft,Rest of Manhattan,27808,0
+2026-05-28,Taxi,Fee zone,99141,23889
+2026-05-28,Taxi,Outside Manhattan,9494,2110
+2026-05-28,Taxi,Rest of Manhattan,34709,6088
+2026-05-28,Uber,Fee zone,150796,0
+2026-05-28,Uber,Outside Manhattan,264150,0
+2026-05-28,Uber,Rest of Manhattan,59256,0
+2026-05-29,Lyft,Fee zone,65009,0
+2026-05-29,Lyft,Outside Manhattan,133921,0
+2026-05-29,Lyft,Rest of Manhattan,29101,0
+2026-05-29,Taxi,Fee zone,95996,25828
+2026-05-29,Taxi,Outside Manhattan,10059,2439
+2026-05-29,Taxi,Rest of Manhattan,33786,6904
+2026-05-29,Uber,Fee zone,161090,0
+2026-05-29,Uber,Outside Manhattan,309285,0
+2026-05-29,Uber,Rest of Manhattan,66142,0
+2026-05-30,Lyft,Fee zone,78757,0
+2026-05-30,Lyft,Outside Manhattan,137028,0
+2026-05-30,Lyft,Rest of Manhattan,30679,0
+2026-05-30,Taxi,Fee zone,104776,31539
+2026-05-30,Taxi,Outside Manhattan,9492,3896
+2026-05-30,Taxi,Rest of Manhattan,28752,6478
+2026-05-30,Uber,Fee zone,185325,0
+2026-05-30,Uber,Outside Manhattan,325956,0
+2026-05-30,Uber,Rest of Manhattan,71782,0
+2026-05-31,Lyft,Fee zone,62004,0
+2026-05-31,Lyft,Outside Manhattan,124153,0
+2026-05-31,Lyft,Rest of Manhattan,27431,0
+2026-05-31,Taxi,Fee zone,83928,26616
+2026-05-31,Taxi,Outside Manhattan,11504,4267
+2026-05-31,Taxi,Rest of Manhattan,25678,6706
+2026-05-31,Uber,Fee zone,142251,0
+2026-05-31,Uber,Outside Manhattan,280483,0
+2026-05-31,Uber,Rest of Manhattan,61057,0
+2026-06-01,Lyft,Fee zone,50111,0
+2026-06-01,Lyft,Outside Manhattan,103734,0
+2026-06-01,Lyft,Rest of Manhattan,23164,0
+2026-06-01,Taxi,Fee zone,77333,17203
+2026-06-01,Taxi,Outside Manhattan,7243,2038
+2026-06-01,Taxi,Rest of Manhattan,27968,5176
+2026-06-01,Uber,Fee zone,132658,0
+2026-06-01,Uber,Outside Manhattan,249364,0
+2026-06-01,Uber,Rest of Manhattan,53096,0
+2026-06-02,Lyft,Fee zone,50934,0
+2026-06-02,Lyft,Outside Manhattan,92817,0
+2026-06-02,Lyft,Rest of Manhattan,21774,0
+2026-06-02,Taxi,Fee zone,89948,19498
+2026-06-02,Taxi,Outside Manhattan,6425,1764
+2026-06-02,Taxi,Rest of Manhattan,30862,5085
+2026-06-02,Uber,Fee zone,151245,0
+2026-06-02,Uber,Outside Manhattan,263800,0
+2026-06-02,Uber,Rest of Manhattan,57358,0
+2026-06-03,Lyft,Fee zone,54286,0
+2026-06-03,Lyft,Outside Manhattan,99558,0
+2026-06-03,Lyft,Rest of Manhattan,22993,0
+2026-06-03,Taxi,Fee zone,101049,24609
+2026-06-03,Taxi,Outside Manhattan,6951,2289
+2026-06-03,Taxi,Rest of Manhattan,33306,6204
+2026-06-03,Uber,Fee zone,169790,0
+2026-06-03,Uber,Outside Manhattan,295093,0
+2026-06-03,Uber,Rest of Manhattan,62990,0
+2026-06-04,Lyft,Fee zone,59858,0
+2026-06-04,Lyft,Outside Manhattan,101040,0
+2026-06-04,Lyft,Rest of Manhattan,23597,0
+2026-06-04,Taxi,Fee zone,107283,27039
+2026-06-04,Taxi,Outside Manhattan,6997,2237
+2026-06-04,Taxi,Rest of Manhattan,33503,6457
+2026-06-04,Uber,Fee zone,177029,0
+2026-06-04,Uber,Outside Manhattan,302797,0
+2026-06-04,Uber,Rest of Manhattan,65436,0
+2026-06-05,Lyft,Fee zone,60994,0
+2026-06-05,Lyft,Outside Manhattan,119765,0
+2026-06-05,Lyft,Rest of Manhattan,26315,0
+2026-06-05,Taxi,Fee zone,103157,29425
+2026-06-05,Taxi,Outside Manhattan,7733,2915
+2026-06-05,Taxi,Rest of Manhattan,33997,7614
+2026-06-05,Uber,Fee zone,175860,0
+2026-06-05,Uber,Outside Manhattan,345412,0
+2026-06-05,Uber,Rest of Manhattan,69819,0
+2026-06-06,Lyft,Fee zone,66595,0
+2026-06-06,Lyft,Outside Manhattan,127286,0
+2026-06-06,Lyft,Rest of Manhattan,27538,0
+2026-06-06,Taxi,Fee zone,120104,43872
+2026-06-06,Taxi,Outside Manhattan,11256,6775
+2026-06-06,Taxi,Rest of Manhattan,32774,10263
+2026-06-06,Uber,Fee zone,213172,0
+2026-06-06,Uber,Outside Manhattan,387031,0
+2026-06-06,Uber,Rest of Manhattan,81010,0
+2026-06-07,Lyft,Fee zone,58463,0
+2026-06-07,Lyft,Outside Manhattan,114764,0
+2026-06-07,Lyft,Rest of Manhattan,24839,0
+2026-06-07,Taxi,Fee zone,86184,27561
+2026-06-07,Taxi,Outside Manhattan,10571,4746
+2026-06-07,Taxi,Rest of Manhattan,25498,6966
+2026-06-07,Uber,Fee zone,151282,0
+2026-06-07,Uber,Outside Manhattan,296616,0
+2026-06-07,Uber,Rest of Manhattan,61778,0
+2026-06-08,Lyft,Fee zone,32000,0
+2026-06-08,Lyft,Outside Manhattan,69806,0
+2026-06-08,Lyft,Rest of Manhattan,15350,0
+2026-06-08,Taxi,Fee zone,77308,17791
+2026-06-08,Taxi,Outside Manhattan,8055,2485
+2026-06-08,Taxi,Rest of Manhattan,29888,5485
+2026-06-08,Uber,Fee zone,138861,0
+2026-06-08,Uber,Outside Manhattan,266987,0
+2026-06-08,Uber,Rest of Manhattan,58187,0
+2026-06-09,Lyft,Fee zone,34894,0
+2026-06-09,Lyft,Outside Manhattan,63897,0
+2026-06-09,Lyft,Rest of Manhattan,14701,0
+2026-06-09,Taxi,Fee zone,93523,21186
+2026-06-09,Taxi,Outside Manhattan,6714,2092
+2026-06-09,Taxi,Rest of Manhattan,32086,5458
+2026-06-09,Uber,Fee zone,160830,0
+2026-06-09,Uber,Outside Manhattan,266098,0
+2026-06-09,Uber,Rest of Manhattan,59630,0
+2026-06-10,Lyft,Fee zone,34212,0
+2026-06-10,Lyft,Outside Manhattan,64718,0
+2026-06-10,Lyft,Rest of Manhattan,14552,0
+2026-06-10,Taxi,Fee zone,97951,21671
+2026-06-10,Taxi,Outside Manhattan,6720,1967
+2026-06-10,Taxi,Rest of Manhattan,34293,5538
+2026-06-10,Uber,Fee zone,172713,0
+2026-06-10,Uber,Outside Manhattan,290688,0
+2026-06-10,Uber,Rest of Manhattan,64005,0
+2026-06-11,Lyft,Fee zone,41861,0
+2026-06-11,Lyft,Outside Manhattan,77691,0
+2026-06-11,Lyft,Rest of Manhattan,17008,0
+2026-06-11,Taxi,Fee zone,118160,33129
+2026-06-11,Taxi,Outside Manhattan,8234,2918
+2026-06-11,Taxi,Rest of Manhattan,36888,7758
+2026-06-11,Uber,Fee zone,190404,0
+2026-06-11,Uber,Outside Manhattan,330572,0
+2026-06-11,Uber,Rest of Manhattan,68753,0
+2026-06-12,Lyft,Fee zone,37363,0
+2026-06-12,Lyft,Outside Manhattan,80631,0
+2026-06-12,Lyft,Rest of Manhattan,16204,0
+2026-06-12,Taxi,Fee zone,105943,32378
+2026-06-12,Taxi,Outside Manhattan,8335,3025
+2026-06-12,Taxi,Rest of Manhattan,34482,8447
+2026-06-12,Uber,Fee zone,179011,0
+2026-06-12,Uber,Outside Manhattan,347943,0
+2026-06-12,Uber,Rest of Manhattan,70945,0
+2026-06-13,Lyft,Fee zone,50896,0
+2026-06-13,Lyft,Outside Manhattan,100575,0
+2026-06-13,Lyft,Rest of Manhattan,21087,0
+2026-06-13,Taxi,Fee zone,100823,30416
+2026-06-13,Taxi,Outside Manhattan,9915,4440
+2026-06-13,Taxi,Rest of Manhattan,27356,7226
+2026-06-13,Uber,Fee zone,171467,0
+2026-06-13,Uber,Outside Manhattan,338694,0
+2026-06-13,Uber,Rest of Manhattan,68552,0
+2026-06-14,Lyft,Fee zone,39753,0
+2026-06-14,Lyft,Outside Manhattan,88273,0
+2026-06-14,Lyft,Rest of Manhattan,18617,0
+2026-06-14,Taxi,Fee zone,88682,30394
+2026-06-14,Taxi,Outside Manhattan,12490,6915
+2026-06-14,Taxi,Rest of Manhattan,26621,7970
+2026-06-14,Uber,Fee zone,151473,0
+2026-06-14,Uber,Outside Manhattan,316332,0
+2026-06-14,Uber,Rest of Manhattan,64672,0
+2026-06-15,Lyft,Fee zone,48441,0
+2026-06-15,Lyft,Outside Manhattan,107646,0
+2026-06-15,Lyft,Rest of Manhattan,22324,0
+2026-06-15,Taxi,Fee zone,76676,17518
+2026-06-15,Taxi,Outside Manhattan,7870,2333
+2026-06-15,Taxi,Rest of Manhattan,26002,4573
+2026-06-15,Uber,Fee zone,131620,0
+2026-06-15,Uber,Outside Manhattan,255360,0
+2026-06-15,Uber,Rest of Manhattan,53088,0
+2026-06-16,Lyft,Fee zone,52307,0
+2026-06-16,Lyft,Outside Manhattan,110954,0
+2026-06-16,Lyft,Rest of Manhattan,23981,0
+2026-06-16,Taxi,Fee zone,83506,18662
+2026-06-16,Taxi,Outside Manhattan,6953,2064
+2026-06-16,Taxi,Rest of Manhattan,28463,4676
+2026-06-16,Uber,Fee zone,140457,0
+2026-06-16,Uber,Outside Manhattan,251328,0
+2026-06-16,Uber,Rest of Manhattan,52446,0
+2026-06-17,Lyft,Fee zone,55092,0
+2026-06-17,Lyft,Outside Manhattan,109524,0
+2026-06-17,Lyft,Rest of Manhattan,23367,0
+2026-06-17,Taxi,Fee zone,98878,23778
+2026-06-17,Taxi,Outside Manhattan,6774,1996
+2026-06-17,Taxi,Rest of Manhattan,29716,5377
+2026-06-17,Uber,Fee zone,160360,0
+2026-06-17,Uber,Outside Manhattan,281628,0
+2026-06-17,Uber,Rest of Manhattan,58855,0
+2026-06-18,Lyft,Fee zone,54992,0
+2026-06-18,Lyft,Outside Manhattan,125563,0
+2026-06-18,Lyft,Rest of Manhattan,24918,0
+2026-06-18,Taxi,Fee zone,107772,31291
+2026-06-18,Taxi,Outside Manhattan,8359,3006
+2026-06-18,Taxi,Rest of Manhattan,32640,7962
+2026-06-18,Uber,Fee zone,156075,0
+2026-06-18,Uber,Outside Manhattan,323804,0
+2026-06-18,Uber,Rest of Manhattan,63878,0
+2026-06-19,Lyft,Fee zone,60798,0
+2026-06-19,Lyft,Outside Manhattan,127200,0
+2026-06-19,Lyft,Rest of Manhattan,25871,0
+2026-06-19,Taxi,Fee zone,89636,25376
+2026-06-19,Taxi,Outside Manhattan,7742,3011
+2026-06-19,Taxi,Rest of Manhattan,24327,6215
+2026-06-19,Uber,Fee zone,149658,0
+2026-06-19,Uber,Outside Manhattan,304672,0
+2026-06-19,Uber,Rest of Manhattan,60186,0
+2026-06-20,Lyft,Fee zone,66058,0
+2026-06-20,Lyft,Outside Manhattan,143495,0
+2026-06-20,Lyft,Rest of Manhattan,27838,0
+2026-06-20,Taxi,Fee zone,90852,27125
+2026-06-20,Taxi,Outside Manhattan,8906,4330
+2026-06-20,Taxi,Rest of Manhattan,22275,6154
+2026-06-20,Uber,Fee zone,152740,0
+2026-06-20,Uber,Outside Manhattan,330007,0
+2026-06-20,Uber,Rest of Manhattan,64995,0
+2026-06-21,Lyft,Fee zone,59454,0
+2026-06-21,Lyft,Outside Manhattan,127138,0
+2026-06-21,Lyft,Rest of Manhattan,26084,0
+2026-06-21,Taxi,Fee zone,78769,22995
+2026-06-21,Taxi,Outside Manhattan,10420,4317
+2026-06-21,Taxi,Rest of Manhattan,21490,5959
+2026-06-21,Uber,Fee zone,130223,0
+2026-06-21,Uber,Outside Manhattan,286296,0
+2026-06-21,Uber,Rest of Manhattan,58359,0
+2026-06-22,Lyft,Fee zone,49093,0
+2026-06-22,Lyft,Outside Manhattan,116565,0
+2026-06-22,Lyft,Rest of Manhattan,23281,0
+2026-06-22,Taxi,Fee zone,76357,18848
+2026-06-22,Taxi,Outside Manhattan,6953,1832
+2026-06-22,Taxi,Rest of Manhattan,26170,5156
+2026-06-22,Uber,Fee zone,131694,0
+2026-06-22,Uber,Outside Manhattan,259549,0
+2026-06-22,Uber,Rest of Manhattan,54767,0
+2026-06-23,Lyft,Fee zone,55084,0
+2026-06-23,Lyft,Outside Manhattan,115143,0
+2026-06-23,Lyft,Rest of Manhattan,23402,0
+2026-06-23,Taxi,Fee zone,90626,20724
+2026-06-23,Taxi,Outside Manhattan,7339,1787
+2026-06-23,Taxi,Rest of Manhattan,27913,4635
+2026-06-23,Uber,Fee zone,150999,0
+2026-06-23,Uber,Outside Manhattan,257101,0
+2026-06-23,Uber,Rest of Manhattan,54330,0
+2026-06-24,Lyft,Fee zone,53381,0
+2026-06-24,Lyft,Outside Manhattan,117717,0
+2026-06-24,Lyft,Rest of Manhattan,23270,0
+2026-06-24,Taxi,Fee zone,93736,22103
+2026-06-24,Taxi,Outside Manhattan,6773,1875
+2026-06-24,Taxi,Rest of Manhattan,27931,4800
+2026-06-24,Uber,Fee zone,150103,0
+2026-06-24,Uber,Outside Manhattan,262867,0
+2026-06-24,Uber,Rest of Manhattan,55169,0
+2026-06-25,Lyft,Fee zone,58616,0
+2026-06-25,Lyft,Outside Manhattan,124685,0
+2026-06-25,Lyft,Rest of Manhattan,25337,0
+2026-06-25,Taxi,Fee zone,94457,22865
+2026-06-25,Taxi,Outside Manhattan,7131,1958
+2026-06-25,Taxi,Rest of Manhattan,28352,5407
+2026-06-25,Uber,Fee zone,156021,0
+2026-06-25,Uber,Outside Manhattan,277650,0
+2026-06-25,Uber,Rest of Manhattan,59167,0
+2026-06-26,Lyft,Fee zone,63018,0
+2026-06-26,Lyft,Outside Manhattan,136165,0
+2026-06-26,Lyft,Rest of Manhattan,26513,0
+2026-06-26,Taxi,Fee zone,96236,26313
+2026-06-26,Taxi,Outside Manhattan,7463,2530
+2026-06-26,Taxi,Rest of Manhattan,26413,5823
+2026-06-26,Uber,Fee zone,164397,0
+2026-06-26,Uber,Outside Manhattan,312180,0
+2026-06-26,Uber,Rest of Manhattan,62454,0
+2026-06-27,Lyft,Fee zone,68761,0
+2026-06-27,Lyft,Outside Manhattan,141158,0
+2026-06-27,Lyft,Rest of Manhattan,27349,0
+2026-06-27,Taxi,Fee zone,96620,31071
+2026-06-27,Taxi,Outside Manhattan,8014,3283
+2026-06-27,Taxi,Rest of Manhattan,23190,6122
+2026-06-27,Uber,Fee zone,172732,0
+2026-06-27,Uber,Outside Manhattan,305913,0
+2026-06-27,Uber,Rest of Manhattan,61678,0
+2026-06-28,Lyft,Fee zone,59190,0
+2026-06-28,Lyft,Outside Manhattan,127815,0
+2026-06-28,Lyft,Rest of Manhattan,25087,0
+2026-06-28,Taxi,Fee zone,80055,24570
+2026-06-28,Taxi,Outside Manhattan,9788,3778
+2026-06-28,Taxi,Rest of Manhattan,19875,5215
+2026-06-28,Uber,Fee zone,142595,0
+2026-06-28,Uber,Outside Manhattan,272251,0
+2026-06-28,Uber,Rest of Manhattan,56234,0
+2026-06-29,Lyft,Fee zone,50313,0
+2026-06-29,Lyft,Outside Manhattan,111377,0
+2026-06-29,Lyft,Rest of Manhattan,22806,0
+2026-06-29,Taxi,Fee zone,73208,16416
+2026-06-29,Taxi,Outside Manhattan,6456,1625
+2026-06-29,Taxi,Rest of Manhattan,22367,3922
+2026-06-29,Uber,Fee zone,128520,0
+2026-06-29,Uber,Outside Manhattan,226955,0
+2026-06-29,Uber,Rest of Manhattan,48927,0
+2026-06-30,Lyft,Fee zone,50858,0
+2026-06-30,Lyft,Outside Manhattan,109656,0
+2026-06-30,Lyft,Rest of Manhattan,22633,0
+2026-06-30,Taxi,Fee zone,78360,18153
+2026-06-30,Taxi,Outside Manhattan,5899,1427
+2026-06-30,Taxi,Rest of Manhattan,24634,4119
+2026-06-30,Uber,Fee zone,131934,0
+2026-06-30,Uber,Outside Manhattan,240306,0
+2026-06-30,Uber,Rest of Manhattan,50983,0
+2026-07-01,Lyft,Fee zone,58132,0
+2026-07-01,Lyft,Outside Manhattan,118666,0
+2026-07-01,Lyft,Rest of Manhattan,24989,0
+2026-07-01,Taxi,Fee zone,82619,19759
+2026-07-01,Taxi,Outside Manhattan,6294,1901
+2026-07-01,Taxi,Rest of Manhattan,24767,4519
+2026-07-01,Uber,Fee zone,142171,0
+2026-07-01,Uber,Outside Manhattan,268649,0
+2026-07-01,Uber,Rest of Manhattan,56296,0
+2026-07-02,Lyft,Fee zone,59677,0
+2026-07-02,Lyft,Outside Manhattan,131415,0
+2026-07-02,Lyft,Rest of Manhattan,27391,0
+2026-07-02,Taxi,Fee zone,78841,23286
+2026-07-02,Taxi,Outside Manhattan,6312,1991
+2026-07-02,Taxi,Rest of Manhattan,24615,5996
+2026-07-02,Uber,Fee zone,137079,0
+2026-07-02,Uber,Outside Manhattan,291811,0
+2026-07-02,Uber,Rest of Manhattan,59761,0
+2026-07-03,Lyft,Fee zone,61086,0
+2026-07-03,Lyft,Outside Manhattan,133557,0
+2026-07-03,Lyft,Rest of Manhattan,26570,0
+2026-07-03,Taxi,Fee zone,64707,19568
+2026-07-03,Taxi,Outside Manhattan,6487,2509
+2026-07-03,Taxi,Rest of Manhattan,17570,4825
+2026-07-03,Uber,Fee zone,138650,0
+2026-07-03,Uber,Outside Manhattan,304184,0
+2026-07-03,Uber,Rest of Manhattan,57751,0
+2026-07-04,Lyft,Fee zone,49841,0
+2026-07-04,Lyft,Outside Manhattan,121474,0
+2026-07-04,Lyft,Rest of Manhattan,21629,0
+2026-07-04,Taxi,Fee zone,61372,21267
+2026-07-04,Taxi,Outside Manhattan,8162,4091
+2026-07-04,Taxi,Rest of Manhattan,14648,5705
+2026-07-04,Uber,Fee zone,122855,0
+2026-07-04,Uber,Outside Manhattan,296560,0
+2026-07-04,Uber,Rest of Manhattan,51914,0
+2026-07-05,Lyft,Fee zone,50716,0
+2026-07-05,Lyft,Outside Manhattan,113278,0
+2026-07-05,Lyft,Rest of Manhattan,23228,0
+2026-07-05,Taxi,Fee zone,60222,17600
+2026-07-05,Taxi,Outside Manhattan,9547,3614
+2026-07-05,Taxi,Rest of Manhattan,14359,3888
+2026-07-05,Uber,Fee zone,115570,0
+2026-07-05,Uber,Outside Manhattan,255937,0
+2026-07-05,Uber,Rest of Manhattan,49553,0
+2026-07-06,Lyft,Fee zone,51907,0
+2026-07-06,Lyft,Outside Manhattan,109279,0
+2026-07-06,Lyft,Rest of Manhattan,22787,0
+2026-07-06,Taxi,Fee zone,71738,17940
+2026-07-06,Taxi,Outside Manhattan,8019,2057
+2026-07-06,Taxi,Rest of Manhattan,21504,4142
+2026-07-06,Uber,Fee zone,134739,0
+2026-07-06,Uber,Outside Manhattan,264132,0
+2026-07-06,Uber,Rest of Manhattan,54397,0
+2026-07-07,Lyft,Fee zone,46553,0
+2026-07-07,Lyft,Outside Manhattan,95477,0
+2026-07-07,Lyft,Rest of Manhattan,20491,0
+2026-07-07,Taxi,Fee zone,73310,15236
+2026-07-07,Taxi,Outside Manhattan,6724,1267
+2026-07-07,Taxi,Rest of Manhattan,22859,3590
+2026-07-07,Uber,Fee zone,129619,0
+2026-07-07,Uber,Outside Manhattan,238046,0
+2026-07-07,Uber,Rest of Manhattan,49760,0
+2026-07-08,Lyft,Fee zone,49192,0
+2026-07-08,Lyft,Outside Manhattan,98728,0
+2026-07-08,Lyft,Rest of Manhattan,20691,0
+2026-07-08,Taxi,Fee zone,79583,16474
+2026-07-08,Taxi,Outside Manhattan,5905,1220
+2026-07-08,Taxi,Rest of Manhattan,23241,3572
+2026-07-08,Uber,Fee zone,140792,0
+2026-07-08,Uber,Outside Manhattan,246303,0
+2026-07-08,Uber,Rest of Manhattan,53964,0
+2026-07-09,Lyft,Fee zone,54044,0
+2026-07-09,Lyft,Outside Manhattan,104479,0
+2026-07-09,Lyft,Rest of Manhattan,21536,0
+2026-07-09,Taxi,Fee zone,87237,21664
+2026-07-09,Taxi,Outside Manhattan,5940,1445
+2026-07-09,Taxi,Rest of Manhattan,23864,4415
+2026-07-09,Uber,Fee zone,159246,0
+2026-07-09,Uber,Outside Manhattan,273528,0
+2026-07-09,Uber,Rest of Manhattan,58624,0
+2026-07-10,Lyft,Fee zone,57425,0
+2026-07-10,Lyft,Outside Manhattan,117942,0
+2026-07-10,Lyft,Rest of Manhattan,23806,0
+2026-07-10,Taxi,Fee zone,85037,23929
+2026-07-10,Taxi,Outside Manhattan,7180,1941
+2026-07-10,Taxi,Rest of Manhattan,22711,4936
+2026-07-10,Uber,Fee zone,167097,0
+2026-07-10,Uber,Outside Manhattan,298611,0
+2026-07-10,Uber,Rest of Manhattan,64973,0
+2026-07-11,Lyft,Fee zone,64814,0
+2026-07-11,Lyft,Outside Manhattan,127008,0
+2026-07-11,Lyft,Rest of Manhattan,24592,0
+2026-07-11,Taxi,Fee zone,93632,32141
+2026-07-11,Taxi,Outside Manhattan,8588,3793
+2026-07-11,Taxi,Rest of Manhattan,20165,5893
+2026-07-11,Uber,Fee zone,185774,0
+2026-07-11,Uber,Outside Manhattan,314843,0
+2026-07-11,Uber,Rest of Manhattan,64620,0
+2026-07-12,Lyft,Fee zone,55765,0
+2026-07-12,Lyft,Outside Manhattan,122754,0
+2026-07-12,Lyft,Rest of Manhattan,24059,0
+2026-07-12,Taxi,Fee zone,80799,28270
+2026-07-12,Taxi,Outside Manhattan,9678,3811
+2026-07-12,Taxi,Rest of Manhattan,19374,5581
+2026-07-12,Uber,Fee zone,153738,0
+2026-07-12,Uber,Outside Manhattan,268372,0
+2026-07-12,Uber,Rest of Manhattan,58389,0
+2026-07-13,Lyft,Fee zone,41325,0
+2026-07-13,Lyft,Outside Manhattan,89553,0
+2026-07-13,Lyft,Rest of Manhattan,18547,0
+2026-07-13,Taxi,Fee zone,71059,15383
+2026-07-13,Taxi,Outside Manhattan,7204,1701
+2026-07-13,Taxi,Rest of Manhattan,21684,3779
+2026-07-13,Uber,Fee zone,137611,0
+2026-07-13,Uber,Outside Manhattan,243321,0
+2026-07-13,Uber,Rest of Manhattan,52460,0
+2026-07-14,Lyft,Fee zone,45463,0
+2026-07-14,Lyft,Outside Manhattan,89729,0
+2026-07-14,Lyft,Rest of Manhattan,19363,0
+2026-07-14,Taxi,Fee zone,89283,21074
+2026-07-14,Taxi,Outside Manhattan,6333,1648
+2026-07-14,Taxi,Rest of Manhattan,24839,4130
+2026-07-14,Uber,Fee zone,159908,0
+2026-07-14,Uber,Outside Manhattan,252459,0
+2026-07-14,Uber,Rest of Manhattan,55172,0
+2026-07-15,Lyft,Fee zone,50066,0
+2026-07-15,Lyft,Outside Manhattan,99190,0
+2026-07-15,Lyft,Rest of Manhattan,21003,0
+2026-07-15,Taxi,Fee zone,102073,25891
+2026-07-15,Taxi,Outside Manhattan,6837,1987
+2026-07-15,Taxi,Rest of Manhattan,27889,5098
+2026-07-15,Uber,Fee zone,181462,0
+2026-07-15,Uber,Outside Manhattan,274054,0
+2026-07-15,Uber,Rest of Manhattan,59616,0
+2026-07-16,Lyft,Fee zone,49755,0
+2026-07-16,Lyft,Outside Manhattan,104709,0
+2026-07-16,Lyft,Rest of Manhattan,21599,0
+2026-07-16,Taxi,Fee zone,99548,27408
+2026-07-16,Taxi,Outside Manhattan,6833,1948
+2026-07-16,Taxi,Rest of Manhattan,26389,5138
+2026-07-16,Uber,Fee zone,193072,0
+2026-07-16,Uber,Outside Manhattan,276716,0
+2026-07-16,Uber,Rest of Manhattan,62813,0
+2026-07-17,Lyft,Fee zone,47435,0
+2026-07-17,Lyft,Outside Manhattan,122015,0
+2026-07-17,Lyft,Rest of Manhattan,23864,0
+2026-07-17,Taxi,Fee zone,90186,28617
+2026-07-17,Taxi,Outside Manhattan,7411,2462
+2026-07-17,Taxi,Rest of Manhattan,25468,6483
+2026-07-17,Uber,Fee zone,186943,0
+2026-07-17,Uber,Outside Manhattan,303450,0
+2026-07-17,Uber,Rest of Manhattan,66978,0
+2026-07-18,Lyft,Fee zone,57681,0
+2026-07-18,Lyft,Outside Manhattan,121479,0
+2026-07-18,Lyft,Rest of Manhattan,23516,0
+2026-07-18,Taxi,Fee zone,101824,38755
+2026-07-18,Taxi,Outside Manhattan,8865,4012
+2026-07-18,Taxi,Rest of Manhattan,21197,7131
+2026-07-18,Uber,Fee zone,225590,0
+2026-07-18,Uber,Outside Manhattan,316044,0
+2026-07-18,Uber,Rest of Manhattan,67564,0
+2026-07-19,Lyft,Fee zone,45256,0
+2026-07-19,Lyft,Outside Manhattan,107053,0
+2026-07-19,Lyft,Rest of Manhattan,20244,0
+2026-07-19,Taxi,Fee zone,87587,34751
+2026-07-19,Taxi,Outside Manhattan,12860,5624
+2026-07-19,Taxi,Rest of Manhattan,21001,7075
+2026-07-19,Uber,Fee zone,164224,0
+2026-07-19,Uber,Outside Manhattan,289432,0
+2026-07-19,Uber,Rest of Manhattan,58401,0
+2026-07-20,Lyft,Fee zone,37280,0
+2026-07-20,Lyft,Outside Manhattan,92999,0
+2026-07-20,Lyft,Rest of Manhattan,18627,0
+2026-07-20,Taxi,Fee zone,80703,23472
+2026-07-20,Taxi,Outside Manhattan,8692,2395
+2026-07-20,Taxi,Rest of Manhattan,22667,4921
+2026-07-20,Uber,Fee zone,154260,0
+2026-07-20,Uber,Outside Manhattan,250933,0
+2026-07-20,Uber,Rest of Manhattan,54682,0
+2026-07-21,Lyft,Fee zone,43625,0
+2026-07-21,Lyft,Outside Manhattan,90258,0
+2026-07-21,Lyft,Rest of Manhattan,19351,0
+2026-07-21,Taxi,Fee zone,87690,23957
+2026-07-21,Taxi,Outside Manhattan,6405,1761
+2026-07-21,Taxi,Rest of Manhattan,23511,4690
+2026-07-21,Uber,Fee zone,167306,0
+2026-07-21,Uber,Outside Manhattan,242526,0
+2026-07-21,Uber,Rest of Manhattan,54660,0
+2026-07-22,Lyft,Fee zone,46191,0
+2026-07-22,Lyft,Outside Manhattan,99696,0
+2026-07-22,Lyft,Rest of Manhattan,20673,0
+2026-07-22,Taxi,Fee zone,95131,25123
+2026-07-22,Taxi,Outside Manhattan,7229,1875
+2026-07-22,Taxi,Rest of Manhattan,25185,4798
+2026-07-22,Uber,Fee zone,165271,0
+2026-07-22,Uber,Outside Manhattan,251908,0
+2026-07-22,Uber,Rest of Manhattan,55087,0
+2026-07-23,Lyft,Fee zone,52164,0
+2026-07-23,Lyft,Outside Manhattan,107033,0
+2026-07-23,Lyft,Rest of Manhattan,22717,0
+2026-07-23,Taxi,Fee zone,94905,24826
+2026-07-23,Taxi,Outside Manhattan,7026,1779
+2026-07-23,Taxi,Rest of Manhattan,23853,4693
+2026-07-23,Uber,Fee zone,168157,0
+2026-07-23,Uber,Outside Manhattan,259753,0
+2026-07-23,Uber,Rest of Manhattan,58464,0
+2026-07-24,Lyft,Fee zone,53490,0
+2026-07-24,Lyft,Outside Manhattan,122650,0
+2026-07-24,Lyft,Rest of Manhattan,25129,0
+2026-07-24,Taxi,Fee zone,87948,24526
+2026-07-24,Taxi,Outside Manhattan,7333,2335
+2026-07-24,Taxi,Rest of Manhattan,22914,5306
+2026-07-24,Uber,Fee zone,169191,0
+2026-07-24,Uber,Outside Manhattan,294077,0
+2026-07-24,Uber,Rest of Manhattan,62905,0
+2026-07-25,Lyft,Fee zone,58546,0
+2026-07-25,Lyft,Outside Manhattan,125486,0
+2026-07-25,Lyft,Rest of Manhattan,25410,0
+2026-07-25,Taxi,Fee zone,94484,29689
+2026-07-25,Taxi,Outside Manhattan,8355,3419
+2026-07-25,Taxi,Rest of Manhattan,19903,5767
+2026-07-25,Uber,Fee zone,177822,0
+2026-07-25,Uber,Outside Manhattan,309714,0
+2026-07-25,Uber,Rest of Manhattan,65070,0
+2026-07-26,Lyft,Fee zone,51476,0
+2026-07-26,Lyft,Outside Manhattan,109544,0
+2026-07-26,Lyft,Rest of Manhattan,23082,0
+2026-07-26,Taxi,Fee zone,84825,28127
+2026-07-26,Taxi,Outside Manhattan,10279,4093
+2026-07-26,Taxi,Rest of Manhattan,19476,5960
+2026-07-26,Uber,Fee zone,151942,0
+2026-07-26,Uber,Outside Manhattan,277884,0
+2026-07-26,Uber,Rest of Manhattan,59945,0
+2026-07-27,Lyft,Fee zone,39403,0
+2026-07-27,Lyft,Outside Manhattan,87359,0
+2026-07-27,Lyft,Rest of Manhattan,19582,0
+2026-07-27,Taxi,Fee zone,75052,17040
+2026-07-27,Taxi,Outside Manhattan,7022,1711
+2026-07-27,Taxi,Rest of Manhattan,21639,3902
+2026-07-27,Uber,Fee zone,147404,0
+2026-07-27,Uber,Outside Manhattan,252668,0
+2026-07-27,Uber,Rest of Manhattan,55461,0
+2026-07-28,Lyft,Fee zone,49034,0
+2026-07-28,Lyft,Outside Manhattan,93735,0
+2026-07-28,Lyft,Rest of Manhattan,20154,0
+2026-07-28,Taxi,Fee zone,86320,20657
+2026-07-28,Taxi,Outside Manhattan,5898,1221
+2026-07-28,Taxi,Rest of Manhattan,23008,3745
+2026-07-28,Uber,Fee zone,162744,0
+2026-07-28,Uber,Outside Manhattan,238447,0
+2026-07-28,Uber,Rest of Manhattan,53949,0
+2026-07-29,Lyft,Fee zone,51960,0
+2026-07-29,Lyft,Outside Manhattan,103028,0
+2026-07-29,Lyft,Rest of Manhattan,22397,0
+2026-07-29,Taxi,Fee zone,90008,21625
+2026-07-29,Taxi,Outside Manhattan,6787,1275
+2026-07-29,Taxi,Rest of Manhattan,23755,3868
+2026-07-29,Uber,Fee zone,164429,0
+2026-07-29,Uber,Outside Manhattan,252329,0
+2026-07-29,Uber,Rest of Manhattan,56044,0
+2026-07-30,Lyft,Fee zone,58538,0
+2026-07-30,Lyft,Outside Manhattan,117739,0
+2026-07-30,Lyft,Rest of Manhattan,25038,0
+2026-07-30,Taxi,Fee zone,98579,25978
+2026-07-30,Taxi,Outside Manhattan,6916,1519
+2026-07-30,Taxi,Rest of Manhattan,25425,5158
+2026-07-30,Uber,Fee zone,168515,0
+2026-07-30,Uber,Outside Manhattan,270393,0
+2026-07-30,Uber,Rest of Manhattan,58939,0
+2026-07-31,Lyft,Fee zone,57378,0
+2026-07-31,Lyft,Outside Manhattan,131708,0
+2026-07-31,Lyft,Rest of Manhattan,26844,0
+2026-07-31,Taxi,Fee zone,90368,26759
+2026-07-31,Taxi,Outside Manhattan,7338,1965
+2026-07-31,Taxi,Rest of Manhattan,24080,5861
+2026-07-31,Uber,Fee zone,163667,0
+2026-07-31,Uber,Outside Manhattan,297082,0
+2026-07-31,Uber,Rest of Manhattan,63806,0
+2026-08-01,Lyft,Fee zone,63093,0
+2026-08-01,Lyft,Outside Manhattan,140890,0
+2026-08-01,Lyft,Rest of Manhattan,27373,0
+2026-08-01,Taxi,Fee zone,95935,31781
+2026-08-01,Taxi,Outside Manhattan,8302,3282
+2026-08-01,Taxi,Rest of Manhattan,21529,6491
+2026-08-01,Uber,Fee zone,162252,0
+2026-08-01,Uber,Outside Manhattan,306653,0
+2026-08-01,Uber,Rest of Manhattan,61350,0
+2026-08-02,Lyft,Fee zone,56973,0
+2026-08-02,Lyft,Outside Manhattan,118900,0
+2026-08-02,Lyft,Rest of Manhattan,24905,0
+2026-08-02,Taxi,Fee zone,79308,24516
+2026-08-02,Taxi,Outside Manhattan,8666,2958
+2026-08-02,Taxi,Rest of Manhattan,18012,4884
+2026-08-02,Uber,Fee zone,146339,0
+2026-08-02,Uber,Outside Manhattan,270601,0
+2026-08-02,Uber,Rest of Manhattan,57539,0
+2026-08-03,Lyft,Fee zone,45761,0
+2026-08-03,Lyft,Outside Manhattan,100877,0
+2026-08-03,Lyft,Rest of Manhattan,21136,0
+2026-08-03,Taxi,Fee zone,72771,17640
+2026-08-03,Taxi,Outside Manhattan,7370,1978
+2026-08-03,Taxi,Rest of Manhattan,20893,4050
+2026-08-03,Uber,Fee zone,143487,0
+2026-08-03,Uber,Outside Manhattan,258903,0
+2026-08-03,Uber,Rest of Manhattan,55203,0
+2026-08-04,Lyft,Fee zone,48339,0
+2026-08-04,Lyft,Outside Manhattan,100653,0
+2026-08-04,Lyft,Rest of Manhattan,21446,0
+2026-08-04,Taxi,Fee zone,83479,18459
+2026-08-04,Taxi,Outside Manhattan,6111,1197
+2026-08-04,Taxi,Rest of Manhattan,22767,3859
+2026-08-04,Uber,Fee zone,143237,0
+2026-08-04,Uber,Outside Manhattan,240477,0
+2026-08-04,Uber,Rest of Manhattan,52287,0
+2026-08-05,Lyft,Fee zone,54152,0
+2026-08-05,Lyft,Outside Manhattan,107397,0
+2026-08-05,Lyft,Rest of Manhattan,23549,0
+2026-08-05,Taxi,Fee zone,90891,20968
+2026-08-05,Taxi,Outside Manhattan,5885,1172
+2026-08-05,Taxi,Rest of Manhattan,24209,3876
+2026-08-05,Uber,Fee zone,159689,0
+2026-08-05,Uber,Outside Manhattan,252433,0
+2026-08-05,Uber,Rest of Manhattan,56975,0
+2026-08-06,Lyft,Fee zone,58581,0
+2026-08-06,Lyft,Outside Manhattan,115559,0
+2026-08-06,Lyft,Rest of Manhattan,25300,0
+2026-08-06,Taxi,Fee zone,94434,22582
+2026-08-06,Taxi,Outside Manhattan,6280,1260
+2026-08-06,Taxi,Rest of Manhattan,25889,4728
+2026-08-06,Uber,Fee zone,167693,0
+2026-08-06,Uber,Outside Manhattan,269155,0
+2026-08-06,Uber,Rest of Manhattan,61270,0
+2026-08-07,Lyft,Fee zone,58700,0
+2026-08-07,Lyft,Outside Manhattan,133506,0
+2026-08-07,Lyft,Rest of Manhattan,25535,0
+2026-08-07,Taxi,Fee zone,95381,30609
+2026-08-07,Taxi,Outside Manhattan,8192,2380
+2026-08-07,Taxi,Rest of Manhattan,25815,6937
+2026-08-07,Uber,Fee zone,174054,0
+2026-08-07,Uber,Outside Manhattan,320874,0
+2026-08-07,Uber,Rest of Manhattan,64698,0
+2026-08-08,Lyft,Fee zone,55779,0
+2026-08-08,Lyft,Outside Manhattan,132195,0
+2026-08-08,Lyft,Rest of Manhattan,24316,0
+2026-08-08,Taxi,Fee zone,92248,33110
+2026-08-08,Taxi,Outside Manhattan,8517,3133
+2026-08-08,Taxi,Rest of Manhattan,20731,6292
+2026-08-08,Uber,Fee zone,167861,0
+2026-08-08,Uber,Outside Manhattan,317832,0
+2026-08-08,Uber,Rest of Manhattan,62596,0
+2026-08-09,Lyft,Fee zone,44999,0
+2026-08-09,Lyft,Outside Manhattan,105229,0
+2026-08-09,Lyft,Rest of Manhattan,20752,0
+2026-08-09,Taxi,Fee zone,78498,28087
+2026-08-09,Taxi,Outside Manhattan,9831,3544
+2026-08-09,Taxi,Rest of Manhattan,19937,6046
+2026-08-09,Uber,Fee zone,145427,0
+2026-08-09,Uber,Outside Manhattan,303456,0
+2026-08-09,Uber,Rest of Manhattan,62688,0
+2026-08-10,Lyft,Fee zone,38562,0
+2026-08-10,Lyft,Outside Manhattan,95447,0
+2026-08-10,Lyft,Rest of Manhattan,19773,0
+2026-08-10,Taxi,Fee zone,68688,17431
+2026-08-10,Taxi,Outside Manhattan,6976,1620
+2026-08-10,Taxi,Rest of Manhattan,21114,4008
+2026-08-10,Uber,Fee zone,129105,0
+2026-08-10,Uber,Outside Manhattan,255187,0
+2026-08-10,Uber,Rest of Manhattan,54577,0
+2026-08-11,Lyft,Fee zone,44666,0
+2026-08-11,Lyft,Outside Manhattan,99404,0
+2026-08-11,Lyft,Rest of Manhattan,20878,0
+2026-08-11,Taxi,Fee zone,77548,18311
+2026-08-11,Taxi,Outside Manhattan,5884,1049
+2026-08-11,Taxi,Rest of Manhattan,21881,3626
+2026-08-11,Uber,Fee zone,135172,0
+2026-08-11,Uber,Outside Manhattan,232991,0
+2026-08-11,Uber,Rest of Manhattan,49606,0
+2026-08-12,Lyft,Fee zone,46872,0
+2026-08-12,Lyft,Outside Manhattan,105100,0
+2026-08-12,Lyft,Rest of Manhattan,22047,0
+2026-08-12,Taxi,Fee zone,82768,20089
+2026-08-12,Taxi,Outside Manhattan,6193,1244
+2026-08-12,Taxi,Rest of Manhattan,22858,3923
+2026-08-12,Uber,Fee zone,144747,0
+2026-08-12,Uber,Outside Manhattan,243609,0
+2026-08-12,Uber,Rest of Manhattan,52863,0
+2026-08-13,Lyft,Fee zone,50796,0
+2026-08-13,Lyft,Outside Manhattan,112970,0
+2026-08-13,Lyft,Rest of Manhattan,24033,0
+2026-08-13,Taxi,Fee zone,84163,21560
+2026-08-13,Taxi,Outside Manhattan,6121,1248
+2026-08-13,Taxi,Rest of Manhattan,22127,4034
+2026-08-13,Uber,Fee zone,152030,0
+2026-08-13,Uber,Outside Manhattan,260722,0
+2026-08-13,Uber,Rest of Manhattan,57296,0
+2026-08-14,Lyft,Fee zone,52933,0
+2026-08-14,Lyft,Outside Manhattan,125565,0
+2026-08-14,Lyft,Rest of Manhattan,26324,0
+2026-08-14,Taxi,Fee zone,78933,23162
+2026-08-14,Taxi,Outside Manhattan,6791,1715
+2026-08-14,Taxi,Rest of Manhattan,21319,4701
+2026-08-14,Uber,Fee zone,153581,0
+2026-08-14,Uber,Outside Manhattan,298442,0
+2026-08-14,Uber,Rest of Manhattan,64141,0
+2026-08-15,Lyft,Fee zone,54159,0
+2026-08-15,Lyft,Outside Manhattan,128187,0
+2026-08-15,Lyft,Rest of Manhattan,25821,0
+2026-08-15,Taxi,Fee zone,85761,30264
+2026-08-15,Taxi,Outside Manhattan,8336,3064
+2026-08-15,Taxi,Rest of Manhattan,19401,5822
+2026-08-15,Uber,Fee zone,159392,0
+2026-08-15,Uber,Outside Manhattan,321745,0
+2026-08-15,Uber,Rest of Manhattan,65718,0
+2026-08-16,Lyft,Fee zone,51133,0
+2026-08-16,Lyft,Outside Manhattan,116253,0
+2026-08-16,Lyft,Rest of Manhattan,24383,0
+2026-08-16,Taxi,Fee zone,74999,26660
+2026-08-16,Taxi,Outside Manhattan,9096,3069
+2026-08-16,Taxi,Rest of Manhattan,17672,4941
+2026-08-16,Uber,Fee zone,135178,0
+2026-08-16,Uber,Outside Manhattan,277563,0
+2026-08-16,Uber,Rest of Manhattan,57787,0
+2026-08-17,Lyft,Fee zone,38511,0
+2026-08-17,Lyft,Outside Manhattan,95989,0
+2026-08-17,Lyft,Rest of Manhattan,19981,0
+2026-08-17,Taxi,Fee zone,64054,15242
+2026-08-17,Taxi,Outside Manhattan,7122,1388
+2026-08-17,Taxi,Rest of Manhattan,19526,3659
+2026-08-17,Uber,Fee zone,120614,0
+2026-08-17,Uber,Outside Manhattan,237225,0
+2026-08-17,Uber,Rest of Manhattan,50656,0
+2026-08-18,Lyft,Fee zone,43139,0
+2026-08-18,Lyft,Outside Manhattan,99431,0
+2026-08-18,Lyft,Rest of Manhattan,20820,0
+2026-08-18,Taxi,Fee zone,76006,17917
+2026-08-18,Taxi,Outside Manhattan,6538,1401
+2026-08-18,Taxi,Rest of Manhattan,21631,3555
+2026-08-18,Uber,Fee zone,136245,0
+2026-08-18,Uber,Outside Manhattan,234311,0
+2026-08-18,Uber,Rest of Manhattan,50936,0
+2026-08-19,Lyft,Fee zone,45206,0
+2026-08-19,Lyft,Outside Manhattan,103643,0
+2026-08-19,Lyft,Rest of Manhattan,21150,0
+2026-08-19,Taxi,Fee zone,78292,18495
+2026-08-19,Taxi,Outside Manhattan,6106,1299
+2026-08-19,Taxi,Rest of Manhattan,21488,3630
+2026-08-19,Uber,Fee zone,143072,0
+2026-08-19,Uber,Outside Manhattan,243150,0
+2026-08-19,Uber,Rest of Manhattan,52142,0
+2026-08-20,Lyft,Fee zone,47782,0
+2026-08-20,Lyft,Outside Manhattan,117821,0
+2026-08-20,Lyft,Rest of Manhattan,22661,0
+2026-08-20,Taxi,Fee zone,102016,34822
+2026-08-20,Taxi,Outside Manhattan,8443,3241
+2026-08-20,Taxi,Rest of Manhattan,26910,6999
+2026-08-20,Uber,Fee zone,170253,0
+2026-08-20,Uber,Outside Manhattan,296184,0
+2026-08-20,Uber,Rest of Manhattan,62490,0
+2026-08-21,Lyft,Fee zone,49537,0
+2026-08-21,Lyft,Outside Manhattan,123294,0
+2026-08-21,Lyft,Rest of Manhattan,24044,0
+2026-08-21,Taxi,Fee zone,73801,21427
+2026-08-21,Taxi,Outside Manhattan,7675,1936
+2026-08-21,Taxi,Rest of Manhattan,20133,4597
+2026-08-21,Uber,Fee zone,147699,0
+2026-08-21,Uber,Outside Manhattan,287029,0
+2026-08-21,Uber,Rest of Manhattan,58965,0
+2026-08-22,Lyft,Fee zone,56326,0
+2026-08-22,Lyft,Outside Manhattan,126664,0
+2026-08-22,Lyft,Rest of Manhattan,24040,0
+2026-08-22,Taxi,Fee zone,80091,26492
+2026-08-22,Taxi,Outside Manhattan,7818,2835
+2026-08-22,Taxi,Rest of Manhattan,17827,4973
+2026-08-22,Uber,Fee zone,162052,0
+2026-08-22,Uber,Outside Manhattan,300527,0
+2026-08-22,Uber,Rest of Manhattan,60702,0
+2026-08-23,Lyft,Fee zone,48342,0
+2026-08-23,Lyft,Outside Manhattan,117720,0
+2026-08-23,Lyft,Rest of Manhattan,22594,0
+2026-08-23,Taxi,Fee zone,67898,23347
+2026-08-23,Taxi,Outside Manhattan,9269,3151
+2026-08-23,Taxi,Rest of Manhattan,16342,4659
+2026-08-23,Uber,Fee zone,134060,0
+2026-08-23,Uber,Outside Manhattan,265148,0
+2026-08-23,Uber,Rest of Manhattan,54356,0
+2026-08-24,Lyft,Fee zone,34779,0
+2026-08-24,Lyft,Outside Manhattan,89245,0
+2026-08-24,Lyft,Rest of Manhattan,17991,0
+2026-08-24,Taxi,Fee zone,58721,13502
+2026-08-24,Taxi,Outside Manhattan,6760,1339
+2026-08-24,Taxi,Rest of Manhattan,18123,3155
+2026-08-24,Uber,Fee zone,118680,0
+2026-08-24,Uber,Outside Manhattan,239928,0
+2026-08-24,Uber,Rest of Manhattan,51179,0
+2026-08-25,Lyft,Fee zone,37417,0
+2026-08-25,Lyft,Outside Manhattan,92073,0
+2026-08-25,Lyft,Rest of Manhattan,19192,0
+2026-08-25,Taxi,Fee zone,68426,15532
+2026-08-25,Taxi,Outside Manhattan,6321,1307
+2026-08-25,Taxi,Rest of Manhattan,20375,3362
+2026-08-25,Uber,Fee zone,127817,0
+2026-08-25,Uber,Outside Manhattan,230801,0
+2026-08-25,Uber,Rest of Manhattan,50455,0
+2026-08-26,Lyft,Fee zone,41203,0
+2026-08-26,Lyft,Outside Manhattan,99578,0
+2026-08-26,Lyft,Rest of Manhattan,20468,0
+2026-08-26,Taxi,Fee zone,73958,16955
+2026-08-26,Taxi,Outside Manhattan,6303,1350
+2026-08-26,Taxi,Rest of Manhattan,20558,3475
+2026-08-26,Uber,Fee zone,139534,0
+2026-08-26,Uber,Outside Manhattan,243236,0
+2026-08-26,Uber,Rest of Manhattan,52285,0
+2026-08-27,Lyft,Fee zone,48198,0
+2026-08-27,Lyft,Outside Manhattan,109209,0
+2026-08-27,Lyft,Rest of Manhattan,22496,0
+2026-08-27,Taxi,Fee zone,82937,22993
+2026-08-27,Taxi,Outside Manhattan,6901,1758
+2026-08-27,Taxi,Rest of Manhattan,22160,4765
+2026-08-27,Uber,Fee zone,164625,0
+2026-08-27,Uber,Outside Manhattan,276812,0
+2026-08-27,Uber,Rest of Manhattan,60862,0
+2026-08-28,Lyft,Fee zone,50023,0
+2026-08-28,Lyft,Outside Manhattan,121430,0
+2026-08-28,Lyft,Rest of Manhattan,24347,0
+2026-08-28,Taxi,Fee zone,78937,22658
+2026-08-28,Taxi,Outside Manhattan,7775,2092
+2026-08-28,Taxi,Rest of Manhattan,21320,4879
+2026-08-28,Uber,Fee zone,160109,0
+2026-08-28,Uber,Outside Manhattan,297322,0
+2026-08-28,Uber,Rest of Manhattan,61784,0
+2026-08-29,Lyft,Fee zone,56319,0
+2026-08-29,Lyft,Outside Manhattan,127922,0
+2026-08-29,Lyft,Rest of Manhattan,24696,0
+2026-08-29,Taxi,Fee zone,91379,31430
+2026-08-29,Taxi,Outside Manhattan,9426,3824
+2026-08-29,Taxi,Rest of Manhattan,19583,6101
+2026-08-29,Uber,Fee zone,175760,0
+2026-08-29,Uber,Outside Manhattan,314574,0
+2026-08-29,Uber,Rest of Manhattan,63742,0
+2026-08-30,Lyft,Fee zone,50509,0
+2026-08-30,Lyft,Outside Manhattan,117835,0
+2026-08-30,Lyft,Rest of Manhattan,23915,0
+2026-08-30,Taxi,Fee zone,77715,27223
+2026-08-30,Taxi,Outside Manhattan,10409,3612
+2026-08-30,Taxi,Rest of Manhattan,18325,5482
+2026-08-30,Uber,Fee zone,146778,0
+2026-08-30,Uber,Outside Manhattan,272478,0
+2026-08-30,Uber,Rest of Manhattan,58268,0
+2026-08-31,Lyft,Fee zone,37589,0
+2026-08-31,Lyft,Outside Manhattan,93644,0
+2026-08-31,Lyft,Rest of Manhattan,20361,0
+2026-08-31,Taxi,Fee zone,65396,16075
+2026-08-31,Taxi,Outside Manhattan,8135,1798
+2026-08-31,Taxi,Rest of Manhattan,20962,4089
+2026-08-31,Uber,Fee zone,129841,0
+2026-08-31,Uber,Outside Manhattan,248999,0
+2026-08-31,Uber,Rest of Manhattan,56789,0
+2026-09-01,Lyft,Fee zone,44862,0
+2026-09-01,Lyft,Outside Manhattan,106837,0
+2026-09-01,Lyft,Rest of Manhattan,22407,0
+2026-09-01,Taxi,Fee zone,83695,24467
+2026-09-01,Taxi,Outside Manhattan,7571,1916
+2026-09-01,Taxi,Rest of Manhattan,23944,4992
+2026-09-01,Uber,Fee zone,151069,0
+2026-09-01,Uber,Outside Manhattan,250802,0
+2026-09-01,Uber,Rest of Manhattan,55787,0
+2026-09-02,Lyft,Fee zone,44638,0
+2026-09-02,Lyft,Outside Manhattan,106983,0
+2026-09-02,Lyft,Rest of Manhattan,22714,0
+2026-09-02,Taxi,Fee zone,81836,22936
+2026-09-02,Taxi,Outside Manhattan,7364,1658
+2026-09-02,Taxi,Rest of Manhattan,24719,5216
+2026-09-02,Uber,Fee zone,149294,0
+2026-09-02,Uber,Outside Manhattan,248262,0
+2026-09-02,Uber,Rest of Manhattan,55286,0
+2026-09-03,Lyft,Fee zone,45473,0
+2026-09-03,Lyft,Outside Manhattan,109833,0
+2026-09-03,Lyft,Rest of Manhattan,22550,0
+2026-09-03,Taxi,Fee zone,85100,23865
+2026-09-03,Taxi,Outside Manhattan,7462,1663
+2026-09-03,Taxi,Rest of Manhattan,23274,4741
+2026-09-03,Uber,Fee zone,158550,0
+2026-09-03,Uber,Outside Manhattan,275276,0
+2026-09-03,Uber,Rest of Manhattan,59170,0
+2026-09-04,Lyft,Fee zone,48436,0
+2026-09-04,Lyft,Outside Manhattan,125884,0
+2026-09-04,Lyft,Rest of Manhattan,24701,0
+2026-09-04,Taxi,Fee zone,81763,25794
+2026-09-04,Taxi,Outside Manhattan,7839,2148
+2026-09-04,Taxi,Rest of Manhattan,21482,5302
+2026-09-04,Uber,Fee zone,160319,0
+2026-09-04,Uber,Outside Manhattan,303580,0
+2026-09-04,Uber,Rest of Manhattan,63139,0
+2026-09-05,Lyft,Fee zone,53686,0
+2026-09-05,Lyft,Outside Manhattan,128253,0
+2026-09-05,Lyft,Rest of Manhattan,25217,0
+2026-09-05,Taxi,Fee zone,82960,28021
+2026-09-05,Taxi,Outside Manhattan,8384,2872
+2026-09-05,Taxi,Rest of Manhattan,17341,4880
+2026-09-05,Uber,Fee zone,167728,0
+2026-09-05,Uber,Outside Manhattan,304286,0
+2026-09-05,Uber,Rest of Manhattan,62994,0
+2026-09-06,Lyft,Fee zone,50091,0
+2026-09-06,Lyft,Outside Manhattan,120038,0
+2026-09-06,Lyft,Rest of Manhattan,23642,0
+2026-09-06,Taxi,Fee zone,76840,28226
+2026-09-06,Taxi,Outside Manhattan,10614,4010
+2026-09-06,Taxi,Rest of Manhattan,17764,5583
+2026-09-06,Uber,Fee zone,148874,0
+2026-09-06,Uber,Outside Manhattan,289143,0
+2026-09-06,Uber,Rest of Manhattan,59520,0
+2026-09-07,Lyft,Fee zone,41056,0
+2026-09-07,Lyft,Outside Manhattan,95888,0
+2026-09-07,Lyft,Rest of Manhattan,19948,0
+2026-09-07,Taxi,Fee zone,68055,23812
+2026-09-07,Taxi,Outside Manhattan,11052,4396
+2026-09-07,Taxi,Rest of Manhattan,17948,4902
+2026-09-07,Uber,Fee zone,125689,0
+2026-09-07,Uber,Outside Manhattan,249701,0
+2026-09-07,Uber,Rest of Manhattan,52736,0
+2026-09-08,Lyft,Fee zone,42622,0
+2026-09-08,Lyft,Outside Manhattan,104329,0
+2026-09-08,Lyft,Rest of Manhattan,22006,0
+2026-09-08,Taxi,Fee zone,85533,23208
+2026-09-08,Taxi,Outside Manhattan,8348,1974
+2026-09-08,Taxi,Rest of Manhattan,26796,4693
+2026-09-08,Uber,Fee zone,154440,0
+2026-09-08,Uber,Outside Manhattan,246256,0
+2026-09-08,Uber,Rest of Manhattan,56529,0
+2026-09-09,Lyft,Fee zone,49550,0
+2026-09-09,Lyft,Outside Manhattan,108273,0
+2026-09-09,Lyft,Rest of Manhattan,22859,0
+2026-09-09,Taxi,Fee zone,101932,28948
+2026-09-09,Taxi,Outside Manhattan,7762,2127
+2026-09-09,Taxi,Rest of Manhattan,30356,5537
+2026-09-09,Uber,Fee zone,186840,0
+2026-09-09,Uber,Outside Manhattan,258892,0
+2026-09-09,Uber,Rest of Manhattan,59867,0
+2026-09-10,Lyft,Fee zone,51713,0
+2026-09-10,Lyft,Outside Manhattan,111653,0
+2026-09-10,Lyft,Rest of Manhattan,22833,0
+2026-09-10,Taxi,Fee zone,112755,34654
+2026-09-10,Taxi,Outside Manhattan,7641,2515
+2026-09-10,Taxi,Rest of Manhattan,32026,7243
+2026-09-10,Uber,Fee zone,196449,0
+2026-09-10,Uber,Outside Manhattan,281713,0
+2026-09-10,Uber,Rest of Manhattan,61819,0
+2026-09-11,Lyft,Fee zone,48604,0
+2026-09-11,Lyft,Outside Manhattan,124160,0
+2026-09-11,Lyft,Rest of Manhattan,24247,0
+2026-09-11,Taxi,Fee zone,103109,35005
+2026-09-11,Taxi,Outside Manhattan,7870,2970
+2026-09-11,Taxi,Rest of Manhattan,33475,8386
+2026-09-11,Uber,Fee zone,187667,0
+2026-09-11,Uber,Outside Manhattan,308499,0
+2026-09-11,Uber,Rest of Manhattan,66566,0
+2026-09-12,Lyft,Fee zone,61465,0
+2026-09-12,Lyft,Outside Manhattan,120959,0
+2026-09-12,Lyft,Rest of Manhattan,25710,0
+2026-09-12,Taxi,Fee zone,115045,43407
+2026-09-12,Taxi,Outside Manhattan,8415,3566
+2026-09-12,Taxi,Rest of Manhattan,28583,8020
+2026-09-12,Uber,Fee zone,224699,0
+2026-09-12,Uber,Outside Manhattan,331653,0
+2026-09-12,Uber,Rest of Manhattan,73534,0
+2026-09-13,Lyft,Fee zone,56236,0
+2026-09-13,Lyft,Outside Manhattan,107206,0
+2026-09-13,Lyft,Rest of Manhattan,23218,0
+2026-09-13,Taxi,Fee zone,95523,37228
+2026-09-13,Taxi,Outside Manhattan,9594,3799
+2026-09-13,Taxi,Rest of Manhattan,24399,7424
+2026-09-13,Uber,Fee zone,202181,0
+2026-09-13,Uber,Outside Manhattan,295505,0
+2026-09-13,Uber,Rest of Manhattan,68047,0
+2026-09-14,Lyft,Fee zone,43464,0
+2026-09-14,Lyft,Outside Manhattan,98251,0
+2026-09-14,Lyft,Rest of Manhattan,20617,0
+2026-09-14,Taxi,Fee zone,87432,25349
+2026-09-14,Taxi,Outside Manhattan,7581,2077
+2026-09-14,Taxi,Rest of Manhattan,28048,5492
+2026-09-14,Uber,Fee zone,163513,0
+2026-09-14,Uber,Outside Manhattan,253515,0
+2026-09-14,Uber,Rest of Manhattan,57226,0
+2026-09-15,Lyft,Fee zone,46070,0
+2026-09-15,Lyft,Outside Manhattan,103523,0
+2026-09-15,Lyft,Rest of Manhattan,22507,0
+2026-09-15,Taxi,Fee zone,98129,28350
+2026-09-15,Taxi,Outside Manhattan,6540,1932
+2026-09-15,Taxi,Rest of Manhattan,31089,6191
+2026-09-15,Uber,Fee zone,171740,0
+2026-09-15,Uber,Outside Manhattan,244075,0
+2026-09-15,Uber,Rest of Manhattan,57172,0
+2026-09-16,Lyft,Fee zone,48823,0
+2026-09-16,Lyft,Outside Manhattan,104119,0
+2026-09-16,Lyft,Rest of Manhattan,22531,0
+2026-09-16,Taxi,Fee zone,105346,30061
+2026-09-16,Taxi,Outside Manhattan,6409,1914
+2026-09-16,Taxi,Rest of Manhattan,32014,6309
+2026-09-16,Uber,Fee zone,184627,0
+2026-09-16,Uber,Outside Manhattan,262544,0
+2026-09-16,Uber,Rest of Manhattan,61267,0
+2026-09-17,Lyft,Fee zone,49853,0
+2026-09-17,Lyft,Outside Manhattan,108974,0
+2026-09-17,Lyft,Rest of Manhattan,23126,0
+2026-09-17,Taxi,Fee zone,113804,33884
+2026-09-17,Taxi,Outside Manhattan,7321,2167
+2026-09-17,Taxi,Rest of Manhattan,35288,7965
+2026-09-17,Uber,Fee zone,189457,0
+2026-09-17,Uber,Outside Manhattan,285307,0
+2026-09-17,Uber,Rest of Manhattan,65339,0
+2026-09-18,Lyft,Fee zone,51243,0
+2026-09-18,Lyft,Outside Manhattan,124949,0
+2026-09-18,Lyft,Rest of Manhattan,25455,0
+2026-09-18,Taxi,Fee zone,109341,36827
+2026-09-18,Taxi,Outside Manhattan,8011,2771
+2026-09-18,Taxi,Rest of Manhattan,33552,8875
+2026-09-18,Uber,Fee zone,187065,0
+2026-09-18,Uber,Outside Manhattan,316276,0
+2026-09-18,Uber,Rest of Manhattan,69079,0
+2026-09-19,Lyft,Fee zone,59207,0
+2026-09-19,Lyft,Outside Manhattan,123614,0
+2026-09-19,Lyft,Rest of Manhattan,27502,0
+2026-09-19,Taxi,Fee zone,116364,42340
+2026-09-19,Taxi,Outside Manhattan,9268,4277
+2026-09-19,Taxi,Rest of Manhattan,29558,8619
+2026-09-19,Uber,Fee zone,210959,0
+2026-09-19,Uber,Outside Manhattan,333337,0
+2026-09-19,Uber,Rest of Manhattan,77283,0
+2026-09-20,Lyft,Fee zone,54985,0
+2026-09-20,Lyft,Outside Manhattan,115224,0
+2026-09-20,Lyft,Rest of Manhattan,27107,0
+2026-09-20,Taxi,Fee zone,94989,36212
+2026-09-20,Taxi,Outside Manhattan,9681,3835
+2026-09-20,Taxi,Rest of Manhattan,29113,8392
+2026-09-20,Uber,Fee zone,182553,0
+2026-09-20,Uber,Outside Manhattan,287768,0
+2026-09-20,Uber,Rest of Manhattan,71286,0
+2026-09-21,Lyft,Fee zone,38201,0
+2026-09-21,Lyft,Outside Manhattan,89580,0
+2026-09-21,Lyft,Rest of Manhattan,20355,0
+2026-09-21,Taxi,Fee zone,72501,21674
+2026-09-21,Taxi,Outside Manhattan,6871,1743
+2026-09-21,Taxi,Rest of Manhattan,28280,5291
+2026-09-21,Uber,Fee zone,137319,0
+2026-09-21,Uber,Outside Manhattan,235325,0
+2026-09-21,Uber,Rest of Manhattan,56719,0
+2026-09-22,Lyft,Fee zone,40202,0
+2026-09-22,Lyft,Outside Manhattan,101406,0
+2026-09-22,Lyft,Rest of Manhattan,22120,0
+2026-09-22,Taxi,Fee zone,79911,23745
+2026-09-22,Taxi,Outside Manhattan,6558,1755
+2026-09-22,Taxi,Rest of Manhattan,32539,6524
+2026-09-22,Uber,Fee zone,143829,0
+2026-09-22,Uber,Outside Manhattan,250210,0
+2026-09-22,Uber,Rest of Manhattan,58015,0
+2026-09-23,Lyft,Fee zone,44670,0
+2026-09-23,Lyft,Outside Manhattan,104596,0
+2026-09-23,Lyft,Rest of Manhattan,22427,0
+2026-09-23,Taxi,Fee zone,92136,26462
+2026-09-23,Taxi,Outside Manhattan,6429,1961
+2026-09-23,Taxi,Rest of Manhattan,32011,6330
+2026-09-23,Uber,Fee zone,164541,0
+2026-09-23,Uber,Outside Manhattan,267855,0
+2026-09-23,Uber,Rest of Manhattan,61062,0
+2026-09-24,Lyft,Fee zone,49692,0
+2026-09-24,Lyft,Outside Manhattan,114731,0
+2026-09-24,Lyft,Rest of Manhattan,24434,0
+2026-09-24,Taxi,Fee zone,104759,31470
+2026-09-24,Taxi,Outside Manhattan,7230,2131
+2026-09-24,Taxi,Rest of Manhattan,35243,8406
+2026-09-24,Uber,Fee zone,172332,0
+2026-09-24,Uber,Outside Manhattan,285347,0
+2026-09-24,Uber,Rest of Manhattan,64795,0
+2026-09-25,Lyft,Fee zone,54523,0
+2026-09-25,Lyft,Outside Manhattan,138978,0
+2026-09-25,Lyft,Rest of Manhattan,28063,0
+2026-09-25,Taxi,Fee zone,109985,38449
+2026-09-25,Taxi,Outside Manhattan,8367,3468
+2026-09-25,Taxi,Rest of Manhattan,35548,9286
+2026-09-25,Uber,Fee zone,180200,0
+2026-09-25,Uber,Outside Manhattan,327365,0
+2026-09-25,Uber,Rest of Manhattan,70432,0
+2026-09-26,Lyft,Fee zone,71179,0
+2026-09-26,Lyft,Outside Manhattan,134691,0
+2026-09-26,Lyft,Rest of Manhattan,28672,0
+2026-09-26,Taxi,Fee zone,106521,42519
+2026-09-26,Taxi,Outside Manhattan,8200,3669
+2026-09-26,Taxi,Rest of Manhattan,25946,7738
+2026-09-26,Uber,Fee zone,225429,0
+2026-09-26,Uber,Outside Manhattan,297054,0
+2026-09-26,Uber,Rest of Manhattan,68962,0
+2026-09-27,Lyft,Fee zone,67076,0
+2026-09-27,Lyft,Outside Manhattan,133304,0
+2026-09-27,Lyft,Rest of Manhattan,28380,0
+2026-09-27,Taxi,Fee zone,89814,40298
+2026-09-27,Taxi,Outside Manhattan,9326,3929
+2026-09-27,Taxi,Rest of Manhattan,23663,7937
+2026-09-27,Uber,Fee zone,182891,0
+2026-09-27,Uber,Outside Manhattan,263781,0
+2026-09-27,Uber,Rest of Manhattan,62645,0
+2026-09-28,Lyft,Fee zone,43450,0
+2026-09-28,Lyft,Outside Manhattan,104665,0
+2026-09-28,Lyft,Rest of Manhattan,22114,0
+2026-09-28,Taxi,Fee zone,79757,23251
+2026-09-28,Taxi,Outside Manhattan,7249,1947
+2026-09-28,Taxi,Rest of Manhattan,28370,5832
+2026-09-28,Uber,Fee zone,153801,0
+2026-09-28,Uber,Outside Manhattan,257172,0
+2026-09-28,Uber,Rest of Manhattan,59643,0
+2026-09-29,Lyft,Fee zone,44159,0
+2026-09-29,Lyft,Outside Manhattan,94985,0
+2026-09-29,Lyft,Rest of Manhattan,20841,0
+2026-09-29,Taxi,Fee zone,91686,25948
+2026-09-29,Taxi,Outside Manhattan,6420,1879
+2026-09-29,Taxi,Rest of Manhattan,30709,5873
+2026-09-29,Uber,Fee zone,158791,0
+2026-09-29,Uber,Outside Manhattan,255153,0
+2026-09-29,Uber,Rest of Manhattan,60069,0
+2026-09-30,Lyft,Fee zone,47590,0
+2026-09-30,Lyft,Outside Manhattan,102568,0
+2026-09-30,Lyft,Rest of Manhattan,22480,0
+2026-09-30,Taxi,Fee zone,96318,26737
+2026-09-30,Taxi,Outside Manhattan,6796,2025
+2026-09-30,Taxi,Rest of Manhattan,32099,6193
+2026-09-30,Uber,Fee zone,167285,0
+2026-09-30,Uber,Outside Manhattan,273251,0
+2026-09-30,Uber,Rest of Manhattan,63673,0
+2026-10-01,Lyft,Fee zone,53377,0
+2026-10-01,Lyft,Outside Manhattan,115046,0
+2026-10-01,Lyft,Rest of Manhattan,25211,0
+2026-10-01,Taxi,Fee zone,105841,31239
+2026-10-01,Taxi,Outside Manhattan,7066,1952
+2026-10-01,Taxi,Rest of Manhattan,33950,6935
+2026-10-01,Uber,Fee zone,179840,0
+2026-10-01,Uber,Outside Manhattan,284904,0
+2026-10-01,Uber,Rest of Manhattan,66062,0
+2026-10-02,Lyft,Fee zone,55071,0
+2026-10-02,Lyft,Outside Manhattan,136530,0
+2026-10-02,Lyft,Rest of Manhattan,27297,0
+2026-10-02,Taxi,Fee zone,106903,34149
+2026-10-02,Taxi,Outside Manhattan,8553,3149
+2026-10-02,Taxi,Rest of Manhattan,34378,8343
+2026-10-02,Uber,Fee zone,183684,0
+2026-10-02,Uber,Outside Manhattan,321333,0
+2026-10-02,Uber,Rest of Manhattan,69240,0
+2026-10-03,Lyft,Fee zone,64135,0
+2026-10-03,Lyft,Outside Manhattan,138029,0
+2026-10-03,Lyft,Rest of Manhattan,28784,0
+2026-10-03,Taxi,Fee zone,115833,42438
+2026-10-03,Taxi,Outside Manhattan,8909,4251
+2026-10-03,Taxi,Rest of Manhattan,30107,8624
+2026-10-03,Uber,Fee zone,207603,0
+2026-10-03,Uber,Outside Manhattan,318654,0
+2026-10-03,Uber,Rest of Manhattan,73891,0
+2026-10-04,Lyft,Fee zone,61679,0
+2026-10-04,Lyft,Outside Manhattan,141496,0
+2026-10-04,Lyft,Rest of Manhattan,29978,0
+2026-10-04,Taxi,Fee zone,95142,36465
+2026-10-04,Taxi,Outside Manhattan,10211,4040
+2026-10-04,Taxi,Rest of Manhattan,27935,8116
+2026-10-04,Uber,Fee zone,170449,0
+2026-10-04,Uber,Outside Manhattan,264140,0
+2026-10-04,Uber,Rest of Manhattan,61991,0
+2026-10-05,Lyft,Fee zone,45028,0
+2026-10-05,Lyft,Outside Manhattan,112351,0
+2026-10-05,Lyft,Rest of Manhattan,23353,0
+2026-10-05,Taxi,Fee zone,79149,21207
+2026-10-05,Taxi,Outside Manhattan,7144,1813
+2026-10-05,Taxi,Rest of Manhattan,28659,5616
+2026-10-05,Uber,Fee zone,135041,0
+2026-10-05,Uber,Outside Manhattan,229625,0
+2026-10-05,Uber,Rest of Manhattan,52726,0
+2026-10-06,Lyft,Fee zone,49260,0
+2026-10-06,Lyft,Outside Manhattan,107686,0
+2026-10-06,Lyft,Rest of Manhattan,23769,0
+2026-10-06,Taxi,Fee zone,93422,25061
+2026-10-06,Taxi,Outside Manhattan,6253,1627
+2026-10-06,Taxi,Rest of Manhattan,31064,5818
+2026-10-06,Uber,Fee zone,156185,0
+2026-10-06,Uber,Outside Manhattan,238057,0
+2026-10-06,Uber,Rest of Manhattan,54159,0
+2026-10-07,Lyft,Fee zone,50256,0
+2026-10-07,Lyft,Outside Manhattan,108864,0
+2026-10-07,Lyft,Rest of Manhattan,23530,0
+2026-10-07,Taxi,Fee zone,98213,27057
+2026-10-07,Taxi,Outside Manhattan,6454,1704
+2026-10-07,Taxi,Rest of Manhattan,31631,6288
+2026-10-07,Uber,Fee zone,165312,0
+2026-10-07,Uber,Outside Manhattan,258093,0
+2026-10-07,Uber,Rest of Manhattan,57818,0
+2026-10-08,Lyft,Fee zone,52686,0
+2026-10-08,Lyft,Outside Manhattan,118735,0
+2026-10-08,Lyft,Rest of Manhattan,25444,0
+2026-10-08,Taxi,Fee zone,106099,29836
+2026-10-08,Taxi,Outside Manhattan,7140,2096
+2026-10-08,Taxi,Rest of Manhattan,33903,7312
+2026-10-08,Uber,Fee zone,177335,0
+2026-10-08,Uber,Outside Manhattan,269420,0
+2026-10-08,Uber,Rest of Manhattan,61085,0
+2026-10-09,Lyft,Fee zone,61688,0
+2026-10-09,Lyft,Outside Manhattan,147011,0
+2026-10-09,Lyft,Rest of Manhattan,29190,0
+2026-10-09,Taxi,Fee zone,103268,31713
+2026-10-09,Taxi,Outside Manhattan,7662,2515
+2026-10-09,Taxi,Rest of Manhattan,32945,8142
+2026-10-09,Uber,Fee zone,171986,0
+2026-10-09,Uber,Outside Manhattan,288497,0
+2026-10-09,Uber,Rest of Manhattan,63151,0
+2026-10-10,Lyft,Fee zone,75837,0
+2026-10-10,Lyft,Outside Manhattan,157863,0
+2026-10-10,Lyft,Rest of Manhattan,32119,0
+2026-10-10,Taxi,Fee zone,113542,39105
+2026-10-10,Taxi,Outside Manhattan,8681,4020
+2026-10-10,Taxi,Rest of Manhattan,28303,8753
+2026-10-10,Uber,Fee zone,196913,0
+2026-10-10,Uber,Outside Manhattan,284438,0
+2026-10-10,Uber,Rest of Manhattan,64464,0
+2026-10-11,Lyft,Fee zone,70196,0
+2026-10-11,Lyft,Outside Manhattan,150385,0
+2026-10-11,Lyft,Rest of Manhattan,29836,0
+2026-10-11,Taxi,Fee zone,102782,42553
+2026-10-11,Taxi,Outside Manhattan,11489,5144
+2026-10-11,Taxi,Rest of Manhattan,26965,9578
+2026-10-11,Uber,Fee zone,193018,0
+2026-10-11,Uber,Outside Manhattan,283843,0
+2026-10-11,Uber,Rest of Manhattan,64627,0
+2026-10-12,Lyft,Fee zone,40567,0
+2026-10-12,Lyft,Outside Manhattan,98143,0
+2026-10-12,Lyft,Rest of Manhattan,20728,0
+2026-10-12,Taxi,Fee zone,69309,19424
+2026-10-12,Taxi,Outside Manhattan,7496,1698
+2026-10-12,Taxi,Rest of Manhattan,24416,4918
+2026-10-12,Uber,Fee zone,135640,0
+2026-10-12,Uber,Outside Manhattan,228967,0
+2026-10-12,Uber,Rest of Manhattan,53226,0
+2026-10-13,Lyft,Fee zone,48288,0
+2026-10-13,Lyft,Outside Manhattan,113980,0
+2026-10-13,Lyft,Rest of Manhattan,23872,0
+2026-10-13,Taxi,Fee zone,89768,24356
+2026-10-13,Taxi,Outside Manhattan,6910,1819
+2026-10-13,Taxi,Rest of Manhattan,30908,6023
+2026-10-13,Uber,Fee zone,148305,0
+2026-10-13,Uber,Outside Manhattan,229084,0
+2026-10-13,Uber,Rest of Manhattan,53347,0
+2026-10-14,Lyft,Fee zone,52402,0
+2026-10-14,Lyft,Outside Manhattan,116542,0
+2026-10-14,Lyft,Rest of Manhattan,24868,0
+2026-10-14,Taxi,Fee zone,99181,27051
+2026-10-14,Taxi,Outside Manhattan,6169,1610
+2026-10-14,Taxi,Rest of Manhattan,32473,6227
+2026-10-14,Uber,Fee zone,170197,0
+2026-10-14,Uber,Outside Manhattan,250966,0
+2026-10-14,Uber,Rest of Manhattan,58444,0
+2026-10-15,Lyft,Fee zone,54175,0
+2026-10-15,Lyft,Outside Manhattan,124091,0
+2026-10-15,Lyft,Rest of Manhattan,25385,0
+2026-10-15,Taxi,Fee zone,108482,31659
+2026-10-15,Taxi,Outside Manhattan,6952,1916
+2026-10-15,Taxi,Rest of Manhattan,34810,7551
+2026-10-15,Uber,Fee zone,177218,0
+2026-10-15,Uber,Outside Manhattan,270891,0
+2026-10-15,Uber,Rest of Manhattan,61798,0
+2026-10-16,Lyft,Fee zone,61715,0
+2026-10-16,Lyft,Outside Manhattan,141294,0
+2026-10-16,Lyft,Rest of Manhattan,28510,0
+2026-10-16,Taxi,Fee zone,108171,35257
+2026-10-16,Taxi,Outside Manhattan,7801,2721
+2026-10-16,Taxi,Rest of Manhattan,34868,9067
+2026-10-16,Uber,Fee zone,191198,0
+2026-10-16,Uber,Outside Manhattan,315437,0
+2026-10-16,Uber,Rest of Manhattan,72684,0
+2026-10-17,Lyft,Fee zone,70034,0
+2026-10-17,Lyft,Outside Manhattan,139801,0
+2026-10-17,Lyft,Rest of Manhattan,29043,0
+2026-10-17,Taxi,Fee zone,121245,42851
+2026-10-17,Taxi,Outside Manhattan,8801,3932
+2026-10-17,Taxi,Rest of Manhattan,32715,9174
+2026-10-17,Uber,Fee zone,218697,0
+2026-10-17,Uber,Outside Manhattan,341487,0
+2026-10-17,Uber,Rest of Manhattan,77069,0
+2026-10-18,Lyft,Fee zone,56764,0
+2026-10-18,Lyft,Outside Manhattan,123654,0
+2026-10-18,Lyft,Rest of Manhattan,26566,0
+2026-10-18,Taxi,Fee zone,100221,38907
+2026-10-18,Taxi,Outside Manhattan,10423,4262
+2026-10-18,Taxi,Rest of Manhattan,30419,9769
+2026-10-18,Uber,Fee zone,170228,0
+2026-10-18,Uber,Outside Manhattan,287290,0
+2026-10-18,Uber,Rest of Manhattan,65970,0
+2026-10-19,Lyft,Fee zone,43231,0
+2026-10-19,Lyft,Outside Manhattan,102866,0
+2026-10-19,Lyft,Rest of Manhattan,21508,0
+2026-10-19,Taxi,Fee zone,83857,23554
+2026-10-19,Taxi,Outside Manhattan,7123,1937
+2026-10-19,Taxi,Rest of Manhattan,29086,6139
+2026-10-19,Uber,Fee zone,143793,0
+2026-10-19,Uber,Outside Manhattan,256010,0
+2026-10-19,Uber,Rest of Manhattan,57602,0
+2026-10-20,Lyft,Fee zone,46942,0
+2026-10-20,Lyft,Outside Manhattan,105727,0
+2026-10-20,Lyft,Rest of Manhattan,22406,0
+2026-10-20,Taxi,Fee zone,96172,26391
+2026-10-20,Taxi,Outside Manhattan,6466,1857
+2026-10-20,Taxi,Rest of Manhattan,31599,6318
+2026-10-20,Uber,Fee zone,158521,0
+2026-10-20,Uber,Outside Manhattan,253993,0
+2026-10-20,Uber,Rest of Manhattan,57587,0
+2026-10-21,Lyft,Fee zone,49708,0
+2026-10-21,Lyft,Outside Manhattan,104546,0
+2026-10-21,Lyft,Rest of Manhattan,22322,0
+2026-10-21,Taxi,Fee zone,104158,29587
+2026-10-21,Taxi,Outside Manhattan,6700,2025
+2026-10-21,Taxi,Rest of Manhattan,33276,6811
+2026-10-21,Uber,Fee zone,176616,0
+2026-10-21,Uber,Outside Manhattan,278591,0
+2026-10-21,Uber,Rest of Manhattan,63033,0
+2026-10-22,Lyft,Fee zone,53959,0
+2026-10-22,Lyft,Outside Manhattan,110331,0
+2026-10-22,Lyft,Rest of Manhattan,23813,0
+2026-10-22,Taxi,Fee zone,112102,32577
+2026-10-22,Taxi,Outside Manhattan,7249,2331
+2026-10-22,Taxi,Rest of Manhattan,35281,7931
+2026-10-22,Uber,Fee zone,183232,0
+2026-10-22,Uber,Outside Manhattan,299899,0
+2026-10-22,Uber,Rest of Manhattan,66681,0
+2026-10-23,Lyft,Fee zone,60343,0
+2026-10-23,Lyft,Outside Manhattan,137557,0
+2026-10-23,Lyft,Rest of Manhattan,28015,0
+2026-10-23,Taxi,Fee zone,109705,35130
+2026-10-23,Taxi,Outside Manhattan,7890,2797
+2026-10-23,Taxi,Rest of Manhattan,35839,9070
+2026-10-23,Uber,Fee zone,188584,0
+2026-10-23,Uber,Outside Manhattan,327782,0
+2026-10-23,Uber,Rest of Manhattan,71393,0
+2026-10-24,Lyft,Fee zone,71584,0
+2026-10-24,Lyft,Outside Manhattan,146518,0
+2026-10-24,Lyft,Rest of Manhattan,30328,0
+2026-10-24,Taxi,Fee zone,119041,42713
+2026-10-24,Taxi,Outside Manhattan,9143,4418
+2026-10-24,Taxi,Rest of Manhattan,33249,10046
+2026-10-24,Uber,Fee zone,207221,0
+2026-10-24,Uber,Outside Manhattan,332991,0
+2026-10-24,Uber,Rest of Manhattan,76124,0
+2026-10-25,Lyft,Fee zone,57782,0
+2026-10-25,Lyft,Outside Manhattan,144163,0
+2026-10-25,Lyft,Rest of Manhattan,29429,0
+2026-10-25,Taxi,Fee zone,95990,34220
+2026-10-25,Taxi,Outside Manhattan,10310,4399
+2026-10-25,Taxi,Rest of Manhattan,28652,8419
+2026-10-25,Uber,Fee zone,165228,0
+2026-10-25,Uber,Outside Manhattan,269028,0
+2026-10-25,Uber,Rest of Manhattan,61911,0
+2026-10-26,Lyft,Fee zone,43421,0
+2026-10-26,Lyft,Outside Manhattan,109303,0
+2026-10-26,Lyft,Rest of Manhattan,22632,0
+2026-10-26,Taxi,Fee zone,80054,21016
+2026-10-26,Taxi,Outside Manhattan,6788,1734
+2026-10-26,Taxi,Rest of Manhattan,29412,5643
+2026-10-26,Uber,Fee zone,142204,0
+2026-10-26,Uber,Outside Manhattan,244016,0
+2026-10-26,Uber,Rest of Manhattan,56235,0
+2026-10-27,Lyft,Fee zone,48349,0
+2026-10-27,Lyft,Outside Manhattan,109473,0
+2026-10-27,Lyft,Rest of Manhattan,23197,0
+2026-10-27,Taxi,Fee zone,95706,26281
+2026-10-27,Taxi,Outside Manhattan,5952,1721
+2026-10-27,Taxi,Rest of Manhattan,31680,6072
+2026-10-27,Uber,Fee zone,159972,0
+2026-10-27,Uber,Outside Manhattan,248906,0
+2026-10-27,Uber,Rest of Manhattan,57382,0
+2026-10-28,Lyft,Fee zone,52856,0
+2026-10-28,Lyft,Outside Manhattan,110856,0
+2026-10-28,Lyft,Rest of Manhattan,24097,0
+2026-10-28,Taxi,Fee zone,101190,28366
+2026-10-28,Taxi,Outside Manhattan,6278,1820
+2026-10-28,Taxi,Rest of Manhattan,33151,6780
+2026-10-28,Uber,Fee zone,175706,0
+2026-10-28,Uber,Outside Manhattan,272400,0
+2026-10-28,Uber,Rest of Manhattan,63179,0
+2026-10-29,Lyft,Fee zone,58323,0
+2026-10-29,Lyft,Outside Manhattan,120618,0
+2026-10-29,Lyft,Rest of Manhattan,25240,0
+2026-10-29,Taxi,Fee zone,110835,32426
+2026-10-29,Taxi,Outside Manhattan,6746,1964
+2026-10-29,Taxi,Rest of Manhattan,34914,7398
+2026-10-29,Uber,Fee zone,187966,0
+2026-10-29,Uber,Outside Manhattan,292581,0
+2026-10-29,Uber,Rest of Manhattan,66362,0
+2026-10-30,Lyft,Fee zone,63548,0
+2026-10-30,Lyft,Outside Manhattan,145226,0
+2026-10-30,Lyft,Rest of Manhattan,28604,0
+2026-10-30,Taxi,Fee zone,114410,38587
+2026-10-30,Taxi,Outside Manhattan,9092,3821
+2026-10-30,Taxi,Rest of Manhattan,37500,9356
+2026-10-30,Uber,Fee zone,212331,0
+2026-10-30,Uber,Outside Manhattan,355531,0
+2026-10-30,Uber,Rest of Manhattan,77242,0
+2026-10-31,Lyft,Fee zone,70464,0
+2026-10-31,Lyft,Outside Manhattan,145168,0
+2026-10-31,Lyft,Rest of Manhattan,28392,0
+2026-10-31,Taxi,Fee zone,120165,47616
+2026-10-31,Taxi,Outside Manhattan,12255,7590
+2026-10-31,Taxi,Rest of Manhattan,37253,11018
+2026-10-31,Uber,Fee zone,235155,0
+2026-10-31,Uber,Outside Manhattan,395510,0
+2026-10-31,Uber,Rest of Manhattan,84954,0

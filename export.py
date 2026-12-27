@@ -6,10 +6,9 @@ from statistics import median
 
 from pyspark.sql import functions as F
 
-from pipeline import FEE_ZONES, OTHER_MANHATTAN, OUT, get_spark, month_range
+from pipeline import FEE_ZONES, LOOKUP, OTHER_MANHATTAN, OUT, get_spark, month_range
 
 DEST = Path("tableau")
-LOOKUP = "data/taxi_zone_lookup.csv"
 START = "2023-01"
 AVERAGES = {
     "rider cost": "sum(rider_total) / nullif(sum(trips_with_fare), 0)",
@@ -100,7 +99,7 @@ def main():
     hourly, zones, regions = (t.where(finished) for t in (hourly, zones, regions))
     check(hourly, zones, quality, regions)
 
-    names = spark.read.csv(LOOKUP, header=True).select(
+    names = spark.read.csv(str(LOOKUP), header=True).select(
         F.col("LocationID").cast("int").alias("pickup_zone_id"), F.col("Borough").alias("borough"), F.col("Zone").alias("zone"))
     manhattan = {r.pickup_zone_id for r in names.where("borough = 'Manhattan'").collect()}
     assert manhattan == set(FEE_ZONES + OTHER_MANHATTAN), "Manhattan zone lists disagree with the lookup file"

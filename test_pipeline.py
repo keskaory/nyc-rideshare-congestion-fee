@@ -167,6 +167,17 @@ def test_download_only_keeps_complete_files(tmp_path, monkeypatch):
     assert (tmp_path / "2025-01" / "yellow.parquet").read_text().endswith("yellow_tripdata_2025-01.parquet")
 
 
+def test_zone_names_are_downloaded_once(tmp_path, monkeypatch):
+    monkeypatch.setattr(p, "RAW", tmp_path / "raw")
+    monkeypatch.setattr(p, "LOOKUP", tmp_path / "zones.csv")
+    monkeypatch.setattr(p, "run_months", lambda *_: None)
+    calls = []
+    monkeypatch.setattr(p.subprocess, "run", lambda command, **_: calls.append((tmp_path / "zones.part").write_text("ok")))
+    p.main("2025-01", "2025-01")
+    p.main("2025-01", "2025-01")
+    assert len(calls) == 1 and (tmp_path / "zones.csv").read_text() == "ok"
+
+
 def test_months_must_be_written_in_full():
     with pytest.raises(AssertionError, match="2025-01"):
         p.main("2024-01", "2025-1")
@@ -176,7 +187,7 @@ def test_months_must_be_written_in_full():
 def exported(spark):
     """The published CSV files for 2024 and 2025, in the shape check() expects."""
     def read(name, month):
-        return spark.read.csv(f"tableau/{name}.csv", header=True).withColumn("month", F.expr(month)).where("month >= '2024'")
+        return spark.read.csv(f"tableau/{name}.csv", header=True).withColumn("month", F.expr(month)).where("month between '2024-01' and '2025-12'")
 
     quality = read("data_quality", "month")
     return {
@@ -250,6 +261,8 @@ def test_month_needs_all_three_files(monkeypatch, codes, expected):
 def test_schedule_retries_until_every_step_works(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "OUT", tmp_path)
     monkeypatch.setattr(schedule, "is_published", lambda month: month <= "2026-01")
+    monkeypatch.setattr(export, "DEST", tmp_path)
+    (tmp_path / "data_quality.csv").write_text("month\n2025-12\n")
     broken = {"export.py"}
 
     def fake_run(step, *_):
@@ -259,12 +272,17 @@ def test_schedule_retries_until_every_step_works(tmp_path, monkeypatch):
             done = tmp_path / "quality" / "month=2026-01"
             done.mkdir(parents=True, exist_ok=True)
             (done / "_SUCCESS").touch()
+        if step == "export.py":
+            (tmp_path / "data_quality.csv").write_text("month\n2025-12\n2026-01\n")
 
     monkeypatch.setattr(schedule, "run", fake_run)
     job = schedule.defs.resolve_job_def("refresh")
     assert isinstance(schedule.daily_check(), dg.RunRequest)
     assert not job.execute_in_process(raise_on_error=False).success
     # Spark finished the month, but the export failed, so tomorrow has to try again.
+    assert isinstance(schedule.daily_check(), dg.RunRequest)
+    # Running only the last step by hand must not hide the failed export.
+    schedule.fee_effect()
     assert isinstance(schedule.daily_check(), dg.RunRequest)
     broken.clear()
     assert job.execute_in_process().success
@@ -299,7 +317,7 @@ def test_export_skips_unfinished_months_and_keeps_old_files(exported, tmp_path, 
 
     lookup = tmp_path / "lookup.csv"
     lookup.write_text("LocationID,Borough,Zone\n" + "".join(f"{z},Manhattan,x\n" for z in p.FEE_ZONES + p.OTHER_MANHATTAN))
-    monkeypatch.setattr(export, "LOOKUP", str(lookup))
+    monkeypatch.setattr(export, "LOOKUP", lookup)
     monkeypatch.setattr(export, "check", lambda *_: None)
     monkeypatch.setattr(export, "write_csv", fail_on_regions)
     with pytest.raises(AssertionError, match="disk full"):

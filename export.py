@@ -9,6 +9,7 @@ from pyspark.sql import functions as F
 from pipeline import FEE_ZONES, OTHER_MANHATTAN, OUT, get_spark, month_range
 
 DEST = Path("tableau")
+LOOKUP = "data/taxi_zone_lookup.csv"
 START = "2023-01"
 AVERAGES = {
     "rider cost": "sum(rider_total) / nullif(sum(trips_with_fare), 0)",
@@ -80,7 +81,7 @@ def check(hourly, zones, quality, regions, start=START):
 
 def write_csv(df, name):
     rows = df.collect()
-    with open(DEST / name, "w", newline="") as f:
+    with open(DEST / f"{name}.tmp", "w", newline="") as f:
         out = csv.writer(f, lineterminator="\n")
         out.writerow(df.columns)
         out.writerows(rows)
@@ -94,9 +95,12 @@ def main():
     spark.conf.set("spark.sql.sources.partitionColumnTypeInference.enabled", "false")
     hourly, zones, quality, regions = (
         spark.read.parquet(str(OUT / t)) for t in ["hourly", "zones", "quality", "regions"])
+    # quality is written last, so a month without it was interrupted.
+    finished = F.col("month").isin([r.month for r in quality.select("month").collect()])
+    hourly, zones, regions = (t.where(finished) for t in (hourly, zones, regions))
     check(hourly, zones, quality, regions)
 
-    names = spark.read.csv("data/taxi_zone_lookup.csv", header=True).select(
+    names = spark.read.csv(LOOKUP, header=True).select(
         F.col("LocationID").cast("int").alias("pickup_zone_id"), F.col("Borough").alias("borough"), F.col("Zone").alias("zone"))
     manhattan = {r.pickup_zone_id for r in names.where("borough = 'Manhattan'").collect()}
     assert manhattan == set(FEE_ZONES + OTHER_MANHATTAN), "Manhattan zone lists disagree with the lookup file"
@@ -109,6 +113,9 @@ def main():
     write_csv(zones.where(dashboard).drop("month").orderBy("month_start", "pickup_zone_id", "company"), "trips_by_pickup_zone.csv")
     write_csv(regions.drop("month").orderBy("trip_date", "service", "region"), "trips_by_region.csv")
     write_csv(quality.orderBy("month"), "data_quality.csv")
+    # Replace the old files only once every new one is complete.
+    for name in ["trips_hourly.csv", "trips_by_pickup_zone.csv", "trips_by_region.csv", "data_quality.csv"]:
+        (DEST / f"{name}.tmp").replace(DEST / name)
 
 
 if __name__ == "__main__":

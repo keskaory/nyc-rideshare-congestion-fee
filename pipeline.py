@@ -2,6 +2,7 @@
 
 Usage: python pipeline.py 2023-01 2025-12
 """
+import fcntl
 import os
 import re
 import shutil
@@ -183,6 +184,16 @@ def get_spark():
 def main(start, end):
     assert all(re.fullmatch(r"\d{4}-\d{2}", m) for m in (start, end)), "months must look like 2025-01"
     RAW.mkdir(parents=True, exist_ok=True)
+    # Two runs would overwrite each other's files. The system releases this lock even after a crash.
+    with open(RAW / ".lock", "w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            sys.exit("another run is already in progress")
+        run_months(start, end)
+
+
+def run_months(start, end):
     todo = [m for m in month_range(start, end) if not (OUT / "quality" / f"month={m}" / "_SUCCESS").exists()]
     # A run that stops right after finishing a month can leave its raw files behind.
     for month in set(month_range(start, end)) - set(todo):

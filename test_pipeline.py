@@ -2,6 +2,7 @@ import shutil
 import subprocess
 from datetime import date, datetime
 
+import dagster as dg
 import pytest
 from pyspark.sql import functions as F
 
@@ -127,7 +128,7 @@ def test_main_saves_totals_and_resumes(spark, tmp_path, monkeypatch):
 
     monkeypatch.setattr(p, "download", fake_download)
     p.main("2025-01", "2025-02")
-    assert downloads == ["2025-01", "2025-02"] and not list(p.RAW.iterdir())
+    assert downloads == ["2025-01", "2025-02"] and [f.name for f in p.RAW.iterdir()] == [".lock"]
     rows = spark.read.parquet(str(p.OUT / "hourly")).collect()
     assert [(r.trips, r.driver_pay, r.rider_total) for r in rows] == [(2, 30, pytest.approx(68.5))] * 2
     assert spark.read.parquet(str(p.OUT / "zones")).count() == 4
@@ -140,7 +141,7 @@ def test_main_saves_totals_and_resumes(spark, tmp_path, monkeypatch):
     # Finished months are skipped, and leftover raw files are removed.
     (p.RAW / "2025-01").mkdir()
     p.main("2025-01", "2025-02")
-    assert len(downloads) == 2 and not list(p.RAW.iterdir())
+    assert len(downloads) == 2 and [f.name for f in p.RAW.iterdir()] == [".lock"]
 
     # Without its quality table a month is not finished, so it runs again.
     shutil.rmtree(p.OUT / "quality" / "month=2025-01")
@@ -246,16 +247,64 @@ def test_month_needs_all_three_files(monkeypatch, codes, expected):
         assert schedule.is_published("2026-01") is expected
 
 
-def test_schedule_runs_only_for_new_months(tmp_path, monkeypatch):
+def test_schedule_retries_until_every_step_works(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "OUT", tmp_path)
-    done = tmp_path / "quality" / "month=2025-12"
-    done.mkdir(parents=True)
-    (done / "_SUCCESS").touch()
-    published = {"2026-01", "2026-02"}
-    monkeypatch.setattr(schedule, "is_published", published.__contains__)
-    assert schedule.daily_check().run_key == "2026-02"
-    published.clear()
-    assert "2025-12" in schedule.daily_check().skip_message
+    monkeypatch.setattr(schedule, "is_published", lambda month: month <= "2026-01")
+    broken = {"export.py"}
+
+    def fake_run(step, *_):
+        if step in broken:
+            raise subprocess.CalledProcessError(1, step)
+        if step == "pipeline.py":
+            done = tmp_path / "quality" / "month=2026-01"
+            done.mkdir(parents=True, exist_ok=True)
+            (done / "_SUCCESS").touch()
+
+    monkeypatch.setattr(schedule, "run", fake_run)
+    job = schedule.defs.resolve_job_def("refresh")
+    assert isinstance(schedule.daily_check(), dg.RunRequest)
+    assert not job.execute_in_process(raise_on_error=False).success
+    # Spark finished the month, but the export failed, so tomorrow has to try again.
+    assert isinstance(schedule.daily_check(), dg.RunRequest)
+    broken.clear()
+    assert job.execute_in_process().success
+    assert "2026-01" in schedule.daily_check().skip_message
+
+
+def test_only_one_run_at_a_time(tmp_path, monkeypatch):
+    monkeypatch.setattr(p, "RAW", tmp_path)
+    monkeypatch.setattr(p, "run_months", lambda *_: p.main("2025-01", "2025-01"))
+    with pytest.raises(SystemExit, match="already in progress"):
+        p.main("2025-01", "2025-01")
+
+
+def test_export_skips_unfinished_months_and_keeps_old_files(exported, tmp_path, monkeypatch):
+    for name, table in exported.items():
+        rows = table if name != "quality" else table.where("month < '2025-12'")
+        rows.write.partitionBy("month").parquet(str(tmp_path / name))
+    monkeypatch.setattr(export, "OUT", tmp_path)
+    monkeypatch.setattr(export, "DEST", tmp_path / "csv")
+    seen = {}
+    monkeypatch.setattr(export, "check", lambda h, z, q, r: seen.update(
+        {n: t.agg(F.max("month")).first()[0] for n, t in zip(["hourly", "zones", "regions"], [h, z, r])}) or 1 / 0)
+    (tmp_path / "csv").mkdir()
+    (tmp_path / "csv" / "trips_hourly.csv").write_text("old")
+    with pytest.raises(ZeroDivisionError):
+        export.main()
+    assert seen == dict.fromkeys(["hourly", "zones", "regions"], "2025-11")
+
+    def fail_on_regions(df, name):
+        assert name != "trips_by_region.csv", "disk full"
+        (export.DEST / f"{name}.tmp").write_text("new")
+
+    lookup = tmp_path / "lookup.csv"
+    lookup.write_text("LocationID,Borough,Zone\n" + "".join(f"{z},Manhattan,x\n" for z in p.FEE_ZONES + p.OTHER_MANHATTAN))
+    monkeypatch.setattr(export, "LOOKUP", str(lookup))
+    monkeypatch.setattr(export, "check", lambda *_: None)
+    monkeypatch.setattr(export, "write_csv", fail_on_regions)
+    with pytest.raises(AssertionError, match="disk full"):
+        export.main()
+    assert (tmp_path / "csv" / "trips_hourly.csv").read_text() == "old"
 
 
 def test_effect_recovers_a_known_drop():

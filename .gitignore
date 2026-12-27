@@ -9,3 +9,4 @@ warehouse/target/
 warehouse/logs/
 logs/
 .tmp_dagster_home*
+*.tmp

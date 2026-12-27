@@ -7,7 +7,6 @@ import sys
 
 import dagster as dg
 
-import effect
 import export
 import pipeline
 
@@ -25,6 +24,17 @@ def is_published(month):
     return codes == ["200"] * len(pipeline.FILES)
 
 
+def run(*command):
+    """Each step gets its own process, so a retry after a Spark crash starts clean."""
+    subprocess.run([sys.executable, *command], check=True)
+
+
+def last_refresh():
+    """The newest month that made it through every step, not just Spark."""
+    marker = pipeline.OUT / "last_refresh"
+    return marker.read_text() if marker.exists() else ""
+
+
 def finished_months():
     return sorted(f.parent.name.removeprefix("month=") for f in (pipeline.OUT / "quality").glob("month=*/_SUCCESS"))
 
@@ -40,26 +50,27 @@ def latest_published():
 @dg.asset(retry_policy=dg.RetryPolicy(max_retries=2, delay=300))
 def monthly_summaries():
     """Spark: download and summarize every month that is not finished yet."""
-    pipeline.main(START, latest_published())
+    run("pipeline.py", START, latest_published())
     return dg.MaterializeResult(metadata={"months": len(finished_months()), "latest": finished_months()[-1]})
 
 
 @dg.asset(deps=[monthly_summaries])
 def checked_csvs():
     """Check the summaries and write the CSV files."""
-    export.main()
+    run("export.py")
 
 
 @dg.asset(deps=[checked_csvs])
 def warehouse():
     """dbt: build and test the SQL models in DuckDB."""
-    subprocess.run([sys.executable, "-m", "dbt.cli.main", "build", "--project-dir", "warehouse", "--profiles-dir", "warehouse"], check=True)
+    run("-m", "dbt.cli.main", "build", "--project-dir", "warehouse", "--profiles-dir", "warehouse")
 
 
 @dg.asset(deps=[warehouse])
 def fee_effect():
-    """Estimate the effect of the fee."""
-    effect.main()
+    """Estimate the effect of the fee, then record that the whole refresh worked."""
+    run("effect.py")
+    (pipeline.OUT / "last_refresh").write_text(finished_months()[-1])
 
 
 # One step at a time, because Spark needs most of a laptop's memory.
@@ -69,9 +80,9 @@ refresh = dg.define_asset_job("refresh", selection=dg.AssetSelection.all(), exec
 @dg.schedule(job=refresh, cron_schedule="0 6 * * *", execution_timezone="America/New_York")
 def daily_check():
     latest = latest_published()
-    if latest in finished_months():
+    if latest == last_refresh():
         return dg.SkipReason(f"nothing newer than {latest}")
-    return dg.RunRequest(run_key=latest)
+    return dg.RunRequest()
 
 
 defs = dg.Definitions(assets=[monthly_summaries, checked_csvs, warehouse, fee_effect], jobs=[refresh], schedules=[daily_check])

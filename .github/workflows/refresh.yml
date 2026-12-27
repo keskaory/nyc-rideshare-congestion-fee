@@ -1,0 +1,41 @@
+name: refresh
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # Finished months are kept between runs. The first run has to build all of them.
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/summary
+          key: summary-
+      - run: python schedule.py
+      # Save the finished months even if a later step failed, so the next run can continue from there.
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/summary
+          key: summary-${{ hashFiles('data/summary/**') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tables
+          path: |
+            tableau/*.csv
+            warehouse/rideshare.duckdb

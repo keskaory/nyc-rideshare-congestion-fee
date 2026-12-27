@@ -57,8 +57,8 @@ In `trips_by_pickup_zone`, create:
 
 ## 4. Put it together
 
-1. Create a dashboard. Put Trips over time across the top, Before and after below it, and the other two sheets side by side at the bottom.
-2. Show the Company filter on Trips over time, open its menu, and choose **Apply to Worksheets > All Using This Data Source**.
+1. Create a dashboard and set its size to **Fixed size**, 1200 by 1000. Put Trips over time across the top, Before and after below it, and the other two sheets side by side at the bottom.
+2. On the Trips over time sheet, right-click Company in the Data pane and choose **Show Filter**. Right-click the Company pill on Filters and choose **Apply to Worksheets > All Using Related Data Sources**, so it changes all four charts. On the dashboard, select Trips over time, open its menu, and choose **Filters > Company**.
 3. Use the main finding as the title. Add a source line: "NYC Taxi and Limousine Commission trip records, 2024 and 2025".
 4. Choose **File > Save to Tableau Public As** and sign in. The published dashboard and its data are public.
 

@@ -1,8 +1,10 @@
-"""Summarize NYC Uber and Lyft trips with Spark, one month at a time.
+"""Summarize NYC Uber, Lyft and taxi trips with Spark, one month at a time.
 
-Usage: python pipeline.py 2024-01 2025-12
+Usage: python pipeline.py 2023-01 2025-12
 """
 import os
+import re
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -11,7 +13,8 @@ from pathlib import Path
 
 from pyspark.sql import SparkSession, functions as F
 
-URL = "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_{}.parquet"
+URL = "https://d37ci6vzurychx.cloudfront.net/trip-data/{}_tripdata_{}.parquet"
+FILES = ["fhvhv", "yellow", "green"]  # fhvhv is Uber and Lyft
 RAW = Path("data/raw")
 OUT = Path("data/summary")
 
@@ -20,6 +23,10 @@ OUT = Path("data/summary")
 FEE_ZONES = [
     4, 12, 13, 45, 48, 50, 68, 79, 87, 88, 90, 100, 107, 113, 114, 125, 137, 144, 148,
     158, 161, 162, 163, 164, 170, 186, 209, 211, 224, 229, 230, 231, 232, 233, 234, 246, 249, 261,
+]
+OTHER_MANHATTAN = [
+    24, 41, 42, 43, 74, 75, 103, 104, 105, 116, 120, 127, 128, 140, 141, 142, 143, 151, 152, 153,
+    166, 194, 202, 236, 237, 238, 239, 243, 244, 262, 263,
 ]
 HOURLY = ["trip_date", "trip_hour", "company", "area"]
 TOTALS = ["wait_minutes", "trip_minutes", "trip_miles", "base_passenger_fare", "rider_total", "driver_pay", "tips"]
@@ -46,12 +53,24 @@ def month_range(start, end):
 
 
 def download(month):
-    path = RAW / f"{month}.parquet"
-    if not path.exists():
-        part = path.with_suffix(".part")
-        subprocess.run(["curl", "-fsS", "--retry", "3", "-o", part, URL.format(month)], check=True)
-        part.rename(path)
-    return path
+    folder = RAW / month
+    folder.mkdir(exist_ok=True)
+    for kind in FILES:
+        path = folder / f"{kind}.parquet"
+        if not path.exists():
+            part = path.with_suffix(".part")
+            subprocess.run(["curl", "-fsS", "--retry", "3", "--speed-limit", "1000", "--speed-time", "60",
+                            "-o", part, URL.format(kind, month)], check=True)
+            part.rename(path)
+    return folder
+
+
+def region():
+    """Where a trip starts or ends: the fee zone first, then the rest of Manhattan."""
+    def touches(zones):
+        return F.coalesce(F.col("PULocationID").isin(zones), F.lit(False)) | F.coalesce(F.col("DOLocationID").isin(zones), F.lit(False))
+    return (F.when(touches(FEE_ZONES), "Fee zone").when(touches(OTHER_MANHATTAN), "Rest of Manhattan")
+            .otherwise("Outside Manhattan"))
 
 
 def flag(raw, month):
@@ -79,8 +98,8 @@ def clean(flagged, names):
         F.to_date("pickup_datetime").alias("trip_date"),
         F.hour("pickup_datetime").alias("trip_hour"),
         F.when(F.col("hvfhs_license_num") == "HV0003", "Uber").otherwise("Lyft").alias("company"),
-        F.when(F.col("PULocationID").isin(FEE_ZONES) | F.col("DOLocationID").isin(FEE_ZONES), "Fee zone")
-        .otherwise("Elsewhere").alias("area"),
+        F.when(region() == "Fee zone", "Fee zone").otherwise("Elsewhere").alias("area"),
+        region().alias("region"),
         F.col("PULocationID").alias("pickup_zone_id"),
         "trip_miles", "driver_pay",
         F.when(F.expr(HAS_FARE), F.col("base_passenger_fare")).alias("base_passenger_fare"),
@@ -95,7 +114,7 @@ def clean(flagged, names):
 
 
 def summarize(trips):
-    return trips.groupBy(*HOURLY, "pickup_zone_id").agg(
+    return trips.groupBy(*HOURLY, "region", "pickup_zone_id").agg(
         F.count("*").alias("trips"),
         F.count_if("paid_fee").alias("trips_paying_fee"),
         F.count("wait_minutes").alias("trips_with_wait"),
@@ -112,15 +131,41 @@ def roll_up(summary, *keys):
     )
 
 
-def process(spark, path, month):
-    flagged, names = flag(spark.read.parquet(str(path)), month)
-    # Cached so both tables below come from one pass over the trips.
+def read_taxis(spark, folder, month):
+    """Yellow and green taxi trips, with a flag for the ones to keep."""
+    def one(kind, pickup):
+        return spark.read.parquet(str(folder / f"{kind}.parquet")).select(
+            F.to_date(pickup).alias("trip_date"), region().alias("region"),
+            # 0 means the fare was set by an app such as Uber, Curb or Arro.
+            F.coalesce(F.col("payment_type") == 0, F.lit(False)).alias("app_fare"),
+            # A negative fare is a refund, except on app-fare trips. Many of those from 2025 are real rides
+            # with a negative base fare but a normal length and total. About 10% have no distance.
+            F.expr(f"(coalesce(fare_amount, 0) > 0 or coalesce(payment_type = 0, false)) and coalesce(date_format({pickup}, 'yyyy-MM'), '') = '{month}'").alias("keep"))
+    return one("yellow", "tpep_pickup_datetime").unionByName(one("green", "lpep_pickup_datetime"))
+
+
+def count_taxis(taxis):
+    return taxis.where("keep").groupBy("trip_date", F.lit("Taxi").alias("service"), "region").agg(
+        F.count("*").alias("trips"), F.count_if("app_fare").alias("app_fare_trips"))
+
+
+def taxi_quality(taxis):
+    return taxis.agg(F.count("*").alias("raw_taxi_trips"), F.count_if("keep").alias("kept_taxi_trips"))
+
+
+def process(spark, folder, month):
+    flagged, names = flag(spark.read.parquet(str(folder / "fhvhv.parquet")), month)
+    taxis = read_taxis(spark, folder, month)
+    # Cached so the app tables below come from one pass over the trips.
     summary = summarize(clean(flagged, names)).persist()
     roll_up(summary, *HOURLY).coalesce(1).write.mode("overwrite").parquet(str(OUT / "hourly" / f"month={month}"))
     roll_up(summary, "pickup_zone_id", "company").coalesce(1).write.mode("overwrite").parquet(str(OUT / "zones" / f"month={month}"))
+    apps = summary.groupBy("trip_date", F.col("company").alias("service"), "region").agg(
+        F.sum("trips").alias("trips"), F.lit(0).cast("long").alias("app_fare_trips"))
+    apps.unionByName(count_taxis(taxis)).coalesce(1).write.mode("overwrite").parquet(str(OUT / "regions" / f"month={month}"))
     summary.unpersist()
     # Written last, so its _SUCCESS file means the whole month is done.
-    quality(flagged, names).write.mode("overwrite").parquet(str(OUT / "quality" / f"month={month}"))
+    quality(flagged, names).crossJoin(taxi_quality(taxis)).write.mode("overwrite").parquet(str(OUT / "quality" / f"month={month}"))
 
 
 def get_spark():
@@ -136,23 +181,26 @@ def get_spark():
 
 
 def main(start, end):
+    assert all(re.fullmatch(r"\d{4}-\d{2}", m) for m in (start, end)), "months must look like 2025-01"
     RAW.mkdir(parents=True, exist_ok=True)
     todo = [m for m in month_range(start, end) if not (OUT / "quality" / f"month={m}" / "_SUCCESS").exists()]
-    # A run that stops right after finishing a month can leave its raw file behind.
+    # A run that stops right after finishing a month can leave its raw files behind.
     for month in set(month_range(start, end)) - set(todo):
-        (RAW / f"{month}.parquet").unlink(missing_ok=True)
+        shutil.rmtree(RAW / month, ignore_errors=True)
     spark = get_spark()
-    # Download the next month while Spark works on this one. At most two raw files are on disk.
+    # Download the next month while Spark works on this one. At most two months of raw files are on disk.
     with ThreadPoolExecutor(1) as pool:
         following = pool.submit(download, todo[0]) if todo else None
         for i, month in enumerate(todo):
-            path = following.result()
+            folder = following.result()
             if i + 1 < len(todo):
                 following = pool.submit(download, todo[i + 1])
-            process(spark, path, month)
-            path.unlink()
+            process(spark, folder, month)
+            shutil.rmtree(folder)
             print(f"{month} done", flush=True)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    main(*sys.argv[1:])

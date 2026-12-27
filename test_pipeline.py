@@ -1,14 +1,19 @@
 import shutil
-from datetime import datetime
+from datetime import date, datetime
 
 import pytest
 from pyspark.sql import functions as F
 
+import numpy as np
+import pandas as pd
+
+import analysis
+import effect
 import export
 import pipeline as p
 
-T = datetime(2025, 1, 6, 9, 10)
-GOOD = dict(hvfhs_license_num="HV0003", request_datetime=datetime(2025, 1, 6, 9, 5), pickup_datetime=T,
+T = datetime(2025, 1, 6, 9, 3)
+GOOD = dict(hvfhs_license_num="HV0003", request_datetime=datetime(2025, 1, 6, 8, 58), pickup_datetime=T,
             PULocationID=161, DOLocationID=7, trip_miles=2.0, trip_time=600, base_passenger_fare=20.0,
             tolls=6.0, bcf=0.5, sales_tax=1.0, congestion_surcharge=2.75, airport_fee=2.5,
             tips=3.0, driver_pay=15.0, cbd_congestion_fee=1.5)
@@ -36,6 +41,20 @@ def test_good_trip(spark):
 def test_area_uses_either_end(spark):
     _, trips = run(spark, dict(PULocationID=7, DOLocationID=161), dict(PULocationID=7, DOLocationID=7))
     assert [t.area for t in trips] == ["Fee zone", "Elsewhere"]
+
+
+def test_regions(spark):
+    # 161 is in the fee zone, 236 is the Upper East Side, 7 is in Queens and 265 is outside the city.
+    pairs = [(236, 161), (236, 7), (7, 265), (None, 236)]
+    _, trips = run(spark, *[dict(PULocationID=a, DOLocationID=b) for a, b in pairs])
+    assert [t.region for t in trips] == ["Fee zone", "Rest of Manhattan", "Outside Manhattan", "Rest of Manhattan"]
+
+
+def test_summary_adds_up_trips(spark):
+    raw = spark.createDataFrame([GOOD, GOOD, {**GOOD, "request_datetime": datetime(2025, 1, 6, 9, 30)}])
+    [total] = p.summarize(p.clean(*p.flag(raw, "2025-01"))).collect()
+    assert (total.trips, total.trips_with_wait, total.wait_minutes) == (3, 2, 10)
+    assert total.driver_pay == 45 and total.rider_total == pytest.approx(3 * 34.25)
 
 
 def test_bad_rows_are_counted_and_dropped(spark):
@@ -72,6 +91,30 @@ def test_month_range():
     assert p.month_range("2024-11", "2025-02") == ["2024-11", "2024-12", "2025-01", "2025-02"]
 
 
+TAXI = dict(PULocationID=161, DOLocationID=7, payment_type=1, fare_amount=12.0, trip_distance=1.0)
+
+
+def write_month(spark, tmp_path, month):
+    """Three small raw files. Spark writes folders, so take the single file out of each."""
+    year, m = map(int, month.split("-"))
+    pickup = datetime(year, m, 6, 9, 3)
+    app = {**GOOD, "request_datetime": datetime(year, m, 6, 8, 58), "pickup_datetime": pickup}
+    files = {
+        "fhvhv": [app, {**app, "PULocationID": 162}, {**app, "driver_pay": 0.0}],
+        # A normal trip, an app-fare trip with a negative fare and no distance, a refund and a trip from another month.
+        "yellow": [{**TAXI, "tpep_pickup_datetime": pickup, **c} for c in (
+            {}, dict(payment_type=0, trip_distance=0.0, fare_amount=-4.75), dict(fare_amount=-12.0), dict(tpep_pickup_datetime=datetime(2009, 1, 1)))],
+        "green": [{**TAXI, "lpep_pickup_datetime": pickup, "PULocationID": 7}],
+    }
+    folder = p.RAW / month
+    folder.mkdir()
+    for kind, rows in files.items():
+        out = tmp_path / f"{month}-{kind}"
+        spark.createDataFrame(rows).coalesce(1).write.mode("overwrite").parquet(str(out))
+        next(out.glob("part-*.parquet")).rename(folder / f"{kind}.parquet")
+    return folder
+
+
 def test_main_saves_totals_and_resumes(spark, tmp_path, monkeypatch):
     monkeypatch.setattr(p, "RAW", tmp_path / "raw")
     monkeypatch.setattr(p, "OUT", tmp_path / "summary")
@@ -79,60 +122,136 @@ def test_main_saves_totals_and_resumes(spark, tmp_path, monkeypatch):
 
     def fake_download(month):
         downloads.append(month)
-        path = p.RAW / f"{month}.parquet"
-        trips = [GOOD, {**GOOD, "PULocationID": 162}, {**GOOD, "driver_pay": 0.0}]
-        spark.createDataFrame(trips).coalesce(1).write.parquet(str(tmp_path / f"trips{len(downloads)}"))
-        next((tmp_path / f"trips{len(downloads)}").glob("part-*.parquet")).rename(path)
-        return path
+        return write_month(spark, tmp_path, month)
 
     monkeypatch.setattr(p, "download", fake_download)
-    p.main("2025-01", "2025-01")
-    [row] = spark.read.parquet(str(p.OUT / "hourly")).collect()
-    assert (row.trips, row.driver_pay, row.rider_total) == (2, 30, pytest.approx(68.5))
-    assert spark.read.parquet(str(p.OUT / "zones")).count() == 2
-    assert not list(p.RAW.iterdir())
+    p.main("2025-01", "2025-02")
+    assert downloads == ["2025-01", "2025-02"] and not list(p.RAW.iterdir())
+    rows = spark.read.parquet(str(p.OUT / "hourly")).collect()
+    assert [(r.trips, r.driver_pay, r.rider_total) for r in rows] == [(2, 30, pytest.approx(68.5))] * 2
+    assert spark.read.parquet(str(p.OUT / "zones")).count() == 4
+    regions = spark.read.parquet(str(p.OUT / "regions" / "month=2025-01")).collect()
+    assert {(r.service, r.region, r.trips, r.app_fare_trips) for r in regions} == {
+        ("Uber", "Fee zone", 2, 0), ("Taxi", "Fee zone", 2, 1), ("Taxi", "Outside Manhattan", 1, 0)}
+    q = spark.read.parquet(str(p.OUT / "quality" / "month=2025-01")).first()
+    assert (q.raw_trips, q.kept_trips, q.raw_taxi_trips, q.kept_taxi_trips) == (3, 2, 5, 3)
 
-    # A finished month is skipped, and its leftover raw file is removed.
-    (p.RAW / "2025-01.parquet").touch()
-    p.main("2025-01", "2025-01")
-    assert len(downloads) == 1 and not list(p.RAW.iterdir())
+    # Finished months are skipped, and leftover raw files are removed.
+    (p.RAW / "2025-01").mkdir()
+    p.main("2025-01", "2025-02")
+    assert len(downloads) == 2 and not list(p.RAW.iterdir())
 
-    # Without the quality table the month is not finished, so it runs again.
-    shutil.rmtree(p.OUT / "quality")
-    p.main("2025-01", "2025-01")
-    assert len(downloads) == 2
+    # Without its quality table a month is not finished, so it runs again.
+    shutil.rmtree(p.OUT / "quality" / "month=2025-01")
+    p.main("2025-01", "2025-02")
+    assert downloads[2:] == ["2025-01"]
+
+
+def test_download_only_keeps_complete_files(tmp_path, monkeypatch):
+    monkeypatch.setattr(p, "RAW", tmp_path)
+
+    def fake_curl(command, check):
+        assert check and "-fsS" in command
+        path = command[command.index("-o") + 1]
+        assert path.suffix == ".part"
+        if "green" in command[-1]:
+            raise OSError("connection lost")
+        path.write_text(command[-1])
+
+    monkeypatch.setattr(p.subprocess, "run", fake_curl)
+    with pytest.raises(OSError):
+        p.download("2025-01")
+    assert sorted(f.name for f in (tmp_path / "2025-01").iterdir()) == ["fhvhv.parquet", "yellow.parquet"]
+    assert (tmp_path / "2025-01" / "yellow.parquet").read_text().endswith("yellow_tripdata_2025-01.parquet")
+
+
+def test_months_must_be_written_in_full():
+    with pytest.raises(AssertionError, match="2025-01"):
+        p.main("2024-01", "2025-1")
+
+
+MONTHS = p.month_range("2024-01", "2025-12")
 
 
 @pytest.fixture(scope="module")
 def exported(spark):
-    """The three published CSV files, in the shape check() expects."""
-    hourly, zones, quality = (spark.read.csv(f"tableau/{name}.csv", header=True)
-                              for name in ["trips_hourly", "trips_by_pickup_zone", "data_quality"])
-    numbers = [F.col(c).cast("long").alias(c) for c in ["raw_trips", "kept_trips", "kept_without_fare"]]
-    return (hourly.withColumn("month", F.substring("trip_date", 1, 7)).cache(),
-            zones.withColumn("month", F.substring("month_start", 1, 7))
-            .withColumn("pickup_zone_id", F.col("pickup_zone_id").cast("int")).cache(),
-            quality.select("month", *numbers).cache())
+    """The published CSV files for 2024 and 2025, in the shape check() expects."""
+    def read(name, month):
+        return spark.read.csv(f"tableau/{name}.csv", header=True).withColumn("month", F.expr(month)).where("month >= '2024'")
+
+    quality = read("data_quality", "month")
+    return {
+        "hourly": read("trips_hourly", "substring(trip_date, 1, 7)").cache(),
+        "zones": read("trips_by_pickup_zone", "substring(month_start, 1, 7)")
+        .withColumn("pickup_zone_id", F.col("pickup_zone_id").cast("int")).cache(),
+        "quality": quality.select("month", *[F.col(c).cast("long").alias(c) for c in quality.columns if c != "month"]).cache(),
+        "regions": read("trips_by_region", "substring(trip_date, 1, 7)").cache(),
+    }
 
 
 def test_check_accepts_published_data(exported):
-    export.check(*exported)
+    export.check(**exported, months=MONTHS)
+
+
+def test_check_rejects_a_missing_month(exported):
+    with pytest.raises(AssertionError, match="2026-01"):
+        export.check(**exported, months=MONTHS + ["2026-01"])
+
+
+def when(condition, column, value):
+    """Change one column on the rows that match."""
+    return lambda df: df.withColumn(column, F.when(F.expr(condition), F.expr(value)).otherwise(F.col(column)))
 
 
 AUGUST = "month = '2025-08'"
 
 
-def double_august(df, *columns):
-    return df.withColumns({c: F.when(F.expr(AUGUST), F.col(c) * 2).otherwise(F.col(c)) for c in columns})
-
-
-@pytest.mark.parametrize("message, change", [
-    ("without a fare", lambda h, z, q: (h, z, q.withColumn("kept_without_fare", F.when(F.expr(AUGUST), F.col("kept_trips")).otherwise(0)))),
-    ("unusual number", lambda h, z, q: (double_august(h, "trips"), double_august(z, "trips"), double_august(q, "raw_trips", "kept_trips"))),
-    # Relabel an hour instead of removing it, so the totals still agree.
-    ("missing hours", lambda h, z, q: (h.withColumn("trip_hour", F.when(F.col("trip_date") == "2025-08-15", "0").otherwise(F.col("trip_hour"))), z, q)),
-    ("area labels", lambda h, z, q: (h.withColumn("area", F.when(F.col("area") == "Fee zone", "Elsewhere").otherwise("Fee zone")), z, q)),
+@pytest.mark.parametrize("message, changes", [
+    ("a company is missing", dict(hourly=lambda df: df.where(f"not ({AUGUST} and company = 'Lyft')"))),
+    ("totals differ", dict(hourly=when(AUGUST, "trips", "trips + 1"))),
+    # Swapped labels keep the monthly total the same.
+    ("company totals differ", dict(hourly=when(AUGUST, "company", "if(company = 'Uber', 'Lyft', 'Uber')"))),
+    ("1% of trips dropped", dict(quality=when(AUGUST, "raw_trips", "raw_trips * 2"))),
+    ("5% of taxi trips dropped", dict(quality=when(AUGUST, "raw_taxi_trips", "raw_taxi_trips * 2"))),
+    ("without a fare", dict(quality=when(AUGUST, "kept_without_fare", "kept_trips"))),
+    ("unusual number", {t: when(AUGUST, "trips", "trips * 2") for t in ("hourly", "zones")}
+     | dict(quality=lambda df: when(AUGUST, "raw_trips", "raw_trips * 2")(when(AUGUST, "kept_trips", "kept_trips * 2")(df)))),
+    ("unexpected fee data", dict(hourly=when(AUGUST, "trips_paying_fee", "0"))),
+    # Relabel hours instead of removing them, so the totals still agree.
+    ("missing hours", dict(hourly=when("trip_date = '2025-08-15' and company = 'Lyft'", "trip_hour", "0"))),
+    ("missing waits", dict(hourly=when(AUGUST, "trips_with_wait", "0"))),
+    ("unusual rider cost", dict(hourly=when(AUGUST, "rider_total", "cast(rider_total as double) * 100"))),
+    ("unusual driver pay", dict(hourly=when(AUGUST, "driver_pay", "0D"))),
+    ("region totals differ", dict(regions=when(f"{AUGUST} and service = 'Uber'", "region", "'Fee zone'"))),
+    ("taxi totals differ", dict(regions=when(f"{AUGUST} and service = 'Taxi'", "trips", "trips + 1"))),
+    ("missing taxi days", dict(regions=when("trip_date = '2025-08-15' and service = 'Taxi'", "trip_date", "'2025-08-14'"))),
+    ("zone list disagrees", dict(zones=when("pickup_zone_id = 161", "trips_paying_fee", "0"))),
+    ("area labels", dict(hourly=when("area = 'Elsewhere'", "trips_paying_fee", "trips_paying_fee * 2"))),
 ])
-def test_check_rejects_bad_data(exported, message, change):
+def test_check_rejects_bad_data(exported, message, changes):
+    changed = {name: changes[name](df) if name in changes else df for name, df in exported.items()}
     with pytest.raises(AssertionError, match=message):
-        export.check(*change(*exported))
+        export.check(**changed, months=MONTHS)
+
+
+def test_comparison_uses_matching_dates(spark):
+    base = {c: 1.0 for c in p.TOTALS} | dict(trips=10, trips_with_wait=4, trips_with_fare=5, rider_total=100.0)
+    days = ["2024-01-04", "2024-01-05", "2024-02-29", "2024-12-31", "2025-01-05"]
+    rows = analysis.compare(spark.createDataFrame([{**base, "trip_date": date.fromisoformat(d)} for d in days])).collect()
+    assert {r.year: (r.trips_per_day, r.avg_rider_total) for r in rows} == {2024: (10, 20), 2025: (10, 20)}
+    assert analysis.compare(spark.createDataFrame([{**base, "trip_date": date(2024, 2, 29)}])).count() == 0
+
+
+def test_effect_recovers_a_known_drop():
+    days = pd.date_range("2023-01-01", "2025-12-31")
+    noise = np.random.default_rng(0).normal(0, 0.02, len(days))
+    season = 1 + 0.1 * np.sin(days.day_of_year / 58)
+    # The zone was already slipping 2% a year, then lost another 8% when the fee began.
+    zone = 1000 * season * np.exp(noise) * 0.98 ** (days.year - 2023) * np.where(days >= "2025-01-05", 0.92, 1)
+    trips = pd.concat([pd.DataFrame(dict(trip_date=days, service="Uber", region=name, trips=n))
+                       for name, n in [("Fee zone", zone), ("Rest of Manhattan", 500 * season)]])
+    found = effect.estimate(effect.weekly_gap(trips, ["Uber"], "Rest of Manhattan"))
+    assert found["placebo"][0] == pytest.approx(-2, abs=0.5)
+    assert found["fee year"][0] == pytest.approx(-9.8, abs=0.5)
+    low, high = found["difference"][1:]
+    assert low < -8 < high and high - low < 2

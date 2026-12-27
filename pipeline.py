@@ -2,6 +2,7 @@
 
 Usage: python pipeline.py 2024-01 2025-12
 """
+import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -116,6 +117,8 @@ def process(spark, path, month):
 
 
 def get_spark():
+    # Otherwise Spark workers use whichever python3 is first on PATH, which may be too old.
+    os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
     spark = (SparkSession.builder.master("local[6]").appName("nyc-rideshare")
              .config("spark.driver.memory", "3g")
              .config("spark.sql.shuffle.partitions", 12)

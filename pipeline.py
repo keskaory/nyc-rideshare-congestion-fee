@@ -20,6 +20,8 @@ FEE_ZONES = [
     4, 12, 13, 45, 48, 50, 68, 79, 87, 88, 90, 100, 107, 113, 114, 125, 137, 144, 148,
     158, 161, 162, 163, 164, 170, 186, 209, 211, 224, 229, 230, 231, 232, 233, 234, 246, 249,
 ]
+HOURLY = ["trip_date", "trip_hour", "company", "area"]
+TOTALS = ["wait_minutes", "trip_minutes", "trip_miles", "base_passenger_fare", "rider_total", "driver_pay", "tips"]
 RULES = {
     "bad_fare": "coalesce(base_passenger_fare, 0) <= 0",
     "bad_pay": "coalesce(driver_pay, 0) <= 0",
@@ -85,21 +87,30 @@ def clean(flagged, names):
     )
 
 
-def summarize(trips, *keys):
-    return trips.groupBy(*keys).agg(
+def summarize(trips):
+    return trips.groupBy(*HOURLY, "pickup_zone_id").agg(
         F.count("*").alias("trips"),
         F.count_if("paid_fee").alias("trips_paying_fee"),
         F.count("wait_minutes").alias("trips_with_wait"),
-        *[F.round(F.sum(c), 2).alias(c)
-          for c in ["wait_minutes", "trip_minutes", "trip_miles", "base_passenger_fare", "rider_total", "driver_pay", "tips"]],
+        *[F.sum(c).alias(c) for c in TOTALS],
+    )
+
+
+def roll_up(summary, *keys):
+    counts = ["trips", "trips_paying_fee", "trips_with_wait"]
+    return summary.groupBy(*keys).agg(
+        *[F.sum(c).alias(c) for c in counts],
+        *[F.round(F.sum(c), 2).alias(c) for c in TOTALS],
     )
 
 
 def process(spark, path, month):
     flagged, names = flag(spark.read.parquet(str(path)), month)
-    trips = clean(flagged, names)
-    summarize(trips, "trip_date", "trip_hour", "company", "area").coalesce(1).write.mode("overwrite").parquet(str(OUT / "hourly" / f"month={month}"))
-    summarize(trips, "pickup_zone_id", "company").coalesce(1).write.mode("overwrite").parquet(str(OUT / "zones" / f"month={month}"))
+    # Cached so both tables below come from one pass over the trips.
+    summary = summarize(clean(flagged, names)).persist()
+    roll_up(summary, *HOURLY).coalesce(1).write.mode("overwrite").parquet(str(OUT / "hourly" / f"month={month}"))
+    roll_up(summary, "pickup_zone_id", "company").coalesce(1).write.mode("overwrite").parquet(str(OUT / "zones" / f"month={month}"))
+    summary.unpersist()
     # Written last, so its _SUCCESS file means the whole month is done.
     quality(flagged, names).write.mode("overwrite").parquet(str(OUT / "quality" / f"month={month}"))
 

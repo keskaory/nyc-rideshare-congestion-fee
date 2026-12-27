@@ -25,6 +25,11 @@ def check(hourly, zones, quality):
         assert row.kept_trips > 0.99 * row.raw_trips, f"{month}: more than 1% of trips dropped"
         assert h[month].days == calendar.monthrange(year, m)[1], f"{month}: missing days"
         assert (h[month].fee > 0) == (year >= 2025), f"{month}: unexpected fee data"
+    # January is skipped because the fee began on the 5th. Zones with under 1,000 trips are too small to judge.
+    paid = zones.where("month between '2025-02' and '2025-12'").groupBy("pickup_zone_id").agg(
+        F.sum("trips").alias("trips"), F.sum("trips_paying_fee").alias("fee"))
+    found = {r.pickup_zone_id for r in paid.where("trips >= 1000 and fee >= 0.95 * trips").collect()}
+    assert found == set(FEE_ZONES), f"fee zone list disagrees with the data: {found ^ set(FEE_ZONES)}"
 
 
 def write_csv(df, name):

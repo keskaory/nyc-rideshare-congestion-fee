@@ -15,11 +15,11 @@ URL = "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_{}.parquet
 RAW = Path("data/raw")
 OUT = Path("data/summary")
 
-# Pickup zones where at least 95% of January 2025 trips paid the congestion fee.
-# The next busy zone (Lincoln Square East) is at 68% because the 60th Street boundary cuts through it.
+# Pickup zones where at least 95% of trips paid the congestion fee. export.py checks this list against the data.
+# The next busy zone (Lincoln Square East) is near 70% because the 60th Street boundary cuts through it.
 FEE_ZONES = [
     4, 12, 13, 45, 48, 50, 68, 79, 87, 88, 90, 100, 107, 113, 114, 125, 137, 144, 148,
-    158, 161, 162, 163, 164, 170, 186, 209, 211, 224, 229, 230, 231, 232, 233, 234, 246, 249,
+    158, 161, 162, 163, 164, 170, 186, 209, 211, 224, 229, 230, 231, 232, 233, 234, 246, 249, 261,
 ]
 HOURLY = ["trip_date", "trip_hour", "company", "area"]
 TOTALS = ["wait_minutes", "trip_minutes", "trip_miles", "base_passenger_fare", "rider_total", "driver_pay", "tips"]

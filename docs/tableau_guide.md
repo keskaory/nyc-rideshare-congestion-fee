@@ -41,13 +41,13 @@ In `trips_by_pickup_zone`, create:
 
 **Before and after** (`trips_hourly`)
 1. Put Same dates on Filters and keep True.
-2. Put Area, then Trip Date (as Year), on Rows.
-3. Double-click Trips per day, Average wait, Average rider cost and Average driver pay to make a table.
+2. Put Area, then Trip Date (as Year), on Rows. Right-click the Year pill and choose **Discrete** so it turns blue.
+3. Double-click Trips per day, Average wait, Average rider cost and Average driver pay. If Tableau draws a chart, open **Show Me** and pick the text table.
 
 **By hour of day** (`trips_hourly`)
 1. Put Same dates on Filters and keep True. Put Area on Filters and keep Fee zone.
 2. Put Trip Hour on Columns as a dimension and Trips per day on Rows.
-3. Put Trip Date (as Year) on Color.
+3. Put Trip Date (as Year) on Color. Right-click it and choose **Discrete** so each year gets its own color.
 
 **Pickup zones** (`trips_by_pickup_zone`)
 1. Put Zone on Rows and Change in trips on Columns. Format the axis as a percentage.

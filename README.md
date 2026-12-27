@@ -4,17 +4,17 @@ On January 5, 2025, New York began charging a $1.50 fee on Uber and Lyft trips t
 
 ## What changed
 
-Trips that start or end in the fee zone fell 3.7% per day in 2025, while trips elsewhere grew 4.8%. The fee zone did worse than the rest of the city in all 12 months.
+Trips that start or end in the fee zone fell 3.6% per day in 2025, while trips elsewhere grew 4.9%. The fee zone did worse than the rest of the city in all 12 months.
 
 | | Fee zone 2024 | Fee zone 2025 | Change | Elsewhere 2024 | Elsewhere 2025 | Change |
 |---|---|---|---|---|---|---|
-| Trips per day | 224,854 | 216,607 | -3.7% | 430,204 | 451,067 | +4.8% |
-| Average rider cost before tip | $41.19 | $45.41 | +10.2% | $26.61 | $26.69 | +0.3% |
-| Average driver pay per trip | $23.74 | $25.08 | +5.6% | $18.37 | $18.79 | +2.3% |
-| Average wait, request to pickup (minutes) | 4.55 | 4.50 | -1.0% | 4.73 | 4.96 | +4.8% |
+| Trips per day | 226,823 | 218,647 | -3.6% | 428,235 | 449,027 | +4.9% |
+| Average rider cost before tip | $41.37 | $45.60 | +10.2% | $26.45 | $26.51 | +0.2% |
+| Average driver pay per trip | $23.85 | $25.19 | +5.6% | $18.29 | $18.70 | +2.3% |
+| Average wait, request to pickup (minutes) | 4.55 | 4.51 | -1.0% | 4.73 | 4.96 | +4.8% |
 
-- Riders paid $4.22 more per fee-zone trip. The fee is $1.50 of that. Most of the rest is a higher base fare.
-- Uber and Lyft moved in opposite directions. Uber's fee-zone trips fell 8.0% per day and Lyft's rose 9.2%.
+- Riders paid $4.23 more per fee-zone trip. The fee is $1.50 of that. Most of the rest is a higher base fare.
+- Uber and Lyft moved in opposite directions. Uber's fee-zone trips fell 7.9% per day and Lyft's rose 9.2%.
 
 These numbers cover January 5 to December 31 in both years, without February 29, so each year has the same 361 calendar dates.
 
@@ -27,14 +27,14 @@ These numbers cover January 5 to December 31 in both years, without February 29,
 ## How it works
 
 1. `pipeline.py` downloads one month at a time, checks and summarizes it with Spark, then deletes the raw file. The full 11.7 GB never has to fit on disk, and a stopped run picks up where it left off.
-2. `export.py` checks that no days are missing and that the tables agree, then writes the CSV files in `tableau/`.
+2. `export.py` checks that no days are missing, the tables agree and the fee-zone list matches the data, then writes the CSV files in `tableau/`.
 3. `analysis.py` prints the 2024 and 2025 comparison, including the split by company.
 
 [docs/tableau_guide.md](docs/tableau_guide.md) explains how to build the dashboard.
 
 ### Choices worth knowing about
 
-- The data has no fee-zone label for 2024. I marked the 37 pickup zones where at least 95% of January 2025 trips paid the fee, and used the same list for both years.
+- The data has no fee-zone label for 2024. I marked the 38 pickup zones where at least 95% of trips paid the fee from February to December 2025, and used the same list for both years. The export stops if the list and the data disagree.
 - Trips with no driver pay, time or distance are dropped. That is 0.04% of trips overall and about 0.1% in the worst month.
 - About 184,000 August 2025 trips have a $0 fare in the source. Nearly all are Lyft trips from August 16 to 18 with normal distances and driver pay. They stay in the trip counts but are left out of fare averages.
 - Some pickups are logged before the request. Those trips count, but their wait times don't.

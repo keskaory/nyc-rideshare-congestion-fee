@@ -1,6 +1,6 @@
 # NYC rideshare trips after the congestion fee
 
-On January 5, 2025, New York began charging a $1.50 fee on Uber and Lyft trips that enter Manhattan's congestion zone (60th Street and below). This project uses Spark to summarize 482.9 million trips from 2024 and 2025 and compares trips that touch the zone with trips that don't.
+On January 5, 2025, New York began charging a $1.50 fee on Uber and Lyft trips to, from, within or through Manhattan's congestion zone, which covers local streets south of 60th Street. This project uses Spark to summarize 482.9 million trips from 2024 and 2025 and compares trips that touch the zone with trips that don't.
 
 ## What changed
 
@@ -35,7 +35,7 @@ These numbers cover January 5 to December 31 in both years, without February 29,
 ### Choices worth knowing about
 
 - The data has no fee-zone label for 2024. I marked the 37 pickup zones where at least 95% of January 2025 trips paid the fee, and used the same list for both years.
-- Trips with no driver pay, time or distance are dropped. That is under 0.1% of trips in every month.
+- Trips with no driver pay, time or distance are dropped. That is 0.04% of trips overall and about 0.1% in the worst month.
 - About 184,000 August 2025 trips have a $0 fare in the source. Nearly all are Lyft trips from August 16 to 18 with normal distances and driver pay. They stay in the trip counts but are left out of fare averages.
 - Some pickups are logged before the request. Those trips count, but their wait times don't.
 

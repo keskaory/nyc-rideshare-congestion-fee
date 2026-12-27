@@ -2,6 +2,8 @@
 
 On January 5, 2025, New York began charging a $1.50 fee on Uber and Lyft trips to, from, within or through Manhattan's congestion zone, which covers local streets south of 60th Street. This project uses Spark to summarize 482.9 million trips from 2024 and 2025 and compares trips that touch the zone with trips that don't.
 
+**[View the dashboard on Tableau Public](https://public.tableau.com/app/profile/kaory.gatmaitan/viz/NYCridesharetripsaftercongestionfee/Dashboard1)**
+
 ## What changed
 
 Trips that start or end in the fee zone fell 3.6% per day in 2025, while trips elsewhere grew 4.9%. The fee zone did worse than the rest of the city in all 12 months.
@@ -30,7 +32,7 @@ These numbers cover January 5 to December 31 in both years, without February 29,
 2. `export.py` checks that no days are missing, the tables agree and the fee-zone list matches the data, then writes the CSV files in `tableau/`.
 3. `analysis.py` prints the 2024 and 2025 comparison, including the split by company.
 
-[docs/tableau_guide.md](docs/tableau_guide.md) explains how to build the dashboard.
+[docs/tableau_guide.md](docs/tableau_guide.md) explains how the dashboard is built.
 
 ### Choices worth knowing about
 

@@ -63,7 +63,7 @@ The tests run on GitHub with every push.
 
 ## data decisions
 
-- **Fee zone:** the data doesn't say which 2024 trips were in the zone, since the fee didn't exist yet. I used the 38 pickup zones where at least 95% of trips paid it from February to December 2025, and applied that list to both years.
+- **Fee zone:** the data doesn't say which 2024 trips were in the zone, since the fee didn't exist yet. I used the 38 pickup zones where at least 95% of trips paid it from February to December 2025, and applied that list to every year.
 - **$0 fares:** about 184,000 trips in August 2025 have no fare. Almost all are Lyft rides from August 16 to 18, with normal distances and driver pay, so they look like real trips with a missing number. I kept them in the trip counts and left them out of the fare averages.
 - **Negative taxi fares:** at first I threw out every taxi trip with a negative fare as a refund. My export check stopped on August 2025 because too many were gone. About 184,000 of them were real rides from apps, with normal lengths and totals and no matching original trip, so I kept those.
 - **Dropped trips:** anything with no driver pay, time or distance is out. That's 0.04% of Uber and Lyft trips in 2024 and 2025. January to March 2023 lose about 1.6% because many Lyft trips have $0 driver pay, but leaving those months out doesn't change the answer.

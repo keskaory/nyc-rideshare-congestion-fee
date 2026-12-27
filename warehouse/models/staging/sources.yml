@@ -1,6 +1,7 @@
 sources:
   - name: spark
-    description: CSV files written by export.py. Paths are relative to the project root.
+    description: CSV files written by export.py. DuckDB reads them directly. BigQuery uses the copies made by load_bigquery.py.
+    schema: rideshare_raw
     config:
       meta:
         external_location: "read_csv('tableau/{name}.csv', header = true)"

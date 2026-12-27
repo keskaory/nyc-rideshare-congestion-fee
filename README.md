@@ -57,7 +57,7 @@ What I still can't rule out:
 1. `pipeline.py` downloads a month of Uber, Lyft and taxi trips, cleans and summarizes them in Spark, then deletes the raw files before they can pile up. All 36 months are 19.8 GB, which I didn't want sitting on my laptop. If it stops partway, it picks up at the month it was on.
 2. `export.py` checks for missing hours, missing companies, odd totals or prices, and tables that don't match, then writes the CSVs in `tableau/`.
 3. `effect.py` makes the table above. It's a difference-in-differences regression on weekly trips.
-4. `warehouse/` has the SQL models. dbt builds them in DuckDB and tests them, including whether the 2025 trip changes in this README still match the data.
+4. `warehouse/` has the SQL models. dbt builds them in DuckDB and tests them, including whether the 2025 trip changes in this README still match the data. The same models run in BigQuery, and I checked that both give the same results.
 5. `schedule.py` runs all of that in order with Dagster. When it's switched on, it checks every morning for a new month and skips the day if there isn't one.
 
 The dashboard and the results here stop at December 2025, even when newer months come in. The tests run on GitHub with every push.
@@ -88,6 +88,16 @@ Or let Dagster do it, and turn on `daily_check` at localhost:3000 if you want th
 
 ```bash
 .venv/bin/dagster dev -f schedule.py
+```
+
+To build the SQL models in BigQuery, use your own Google Cloud project. The free sandbox is enough.
+
+```bash
+gcloud auth application-default login
+export GCP_PROJECT=your-project-id
+.venv/bin/pip install dbt-bigquery==1.12.5
+.venv/bin/python load_bigquery.py
+.venv/bin/dbt build --target cloud --project-dir warehouse --profiles-dir warehouse
 ```
 
 To run the tests without setting up Python or Spark:

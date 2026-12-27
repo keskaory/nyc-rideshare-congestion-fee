@@ -4,3 +4,10 @@ rideshare:
     local:
       type: duckdb
       path: warehouse/rideshare.duckdb
+    cloud:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT') }}"
+      dataset: rideshare
+      location: US
+      threads: 4

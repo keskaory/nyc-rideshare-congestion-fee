@@ -5,8 +5,8 @@ with zones as (
         zone,
         borough,
         in_fee_zone,
-        sum(trips) filter (where extract(year from month_start) = 2024) as trips_2024,
-        sum(trips) filter (where extract(year from month_start) = 2025) as trips_2025
+        sum(case when extract(year from month_start) = 2024 then trips end) as trips_2024,
+        sum(case when extract(year from month_start) = 2025 then trips end) as trips_2025
     from {{ ref('stg_pickup_zones') }}
     group by all
 )

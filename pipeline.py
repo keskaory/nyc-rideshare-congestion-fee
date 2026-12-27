@@ -138,6 +138,9 @@ def get_spark():
 def main(start, end):
     RAW.mkdir(parents=True, exist_ok=True)
     todo = [m for m in month_range(start, end) if not (OUT / "quality" / f"month={m}" / "_SUCCESS").exists()]
+    # A run that stops right after finishing a month can leave its raw file behind.
+    for month in set(month_range(start, end)) - set(todo):
+        (RAW / f"{month}.parquet").unlink(missing_ok=True)
     spark = get_spark()
     # Download the next month while Spark works on this one. At most two raw files are on disk.
     with ThreadPoolExecutor(1) as pool:

@@ -6,6 +6,8 @@ The short version: daily trips in the fee zone fell 3.6% while the rest of the c
 
 **Dashboard:** [see it on Tableau Public](https://public.tableau.com/app/profile/kaory.gatmaitan/viz/NYCridesharetripsaftercongestionfee/Dashboard1)
 
+[![Tableau dashboard comparing Uber and Lyft trips in the fee zone and elsewhere, 2024 and 2025](tableau/dashboard.png)](https://public.tableau.com/app/profile/kaory.gatmaitan/viz/NYCridesharetripsaftercongestionfee/Dashboard1)
+
 ## the results
 
 | | fee zone 2024 | fee zone 2025 | change | elsewhere 2024 | elsewhere 2025 | change |

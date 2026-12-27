@@ -1,11 +1,18 @@
 models:
   - name: dim_dates
+    description: One row per day. Holds the rule for which days can be compared across years.
     columns:
       - name: trip_date
         data_tests: [unique, not_null]
+      - name: fee_active
+        description: True from January 5, 2025, when the fee began.
+      - name: is_comparable
+        description: False for January 1 to 4 and February 29, so each full year has the same 361 days.
   - name: year_comparison
+    description: One row per area, company and year for 2024 and 2025. Uber and Lyft only. Both is the two companies together.
     columns:
       - name: area
+        description: Fee zone if the trip starts or ends in the zone, otherwise Elsewhere.
         data_tests:
           - accepted_values:
               arguments: {values: [Fee zone, Elsewhere]}
@@ -14,16 +21,40 @@ models:
           - accepted_values:
               arguments: {values: [Uber, Lyft, Both]}
       - name: trips_per_day
+        description: Average over the 361 comparable days.
         data_tests: [not_null]
+      - name: avg_rider_cost
+        description: Fare, tolls, taxes and fees before tip. Leaves out trips with a missing fare.
   - name: region_by_year
+    description: One row per region, service group and full year. Includes taxis.
     columns:
       - name: region
         data_tests:
           - accepted_values:
               arguments: {values: [Fee zone, Rest of Manhattan, Outside Manhattan]}
       - name: trips_per_day
+        description: Average over the 361 comparable days.
         data_tests: [not_null]
+      - name: app_fare_trips_per_day
+        description: Taxi trips with a fare set by an app. Always 0 for Uber and Lyft.
+  - name: monthly_trips
+    description: One row per month, region and service. The only mart that includes months after 2025.
+    columns:
+      - name: month_start
+        data_tests: [not_null]
+      - name: trips_per_day
+        data_tests: [not_null]
+      - name: change_from_last_year_pct
+        description: Compared with the same month a year earlier. Empty for 2023.
+  - name: trips_by_time_of_day
+    description: One row per time of day and year for Uber and Lyft trips in the fee zone.
+    columns:
+      - name: time_of_day
+        data_tests:
+          - accepted_values:
+              arguments: {values: [11pm to 5am, 5am to 7pm, 7pm to 11pm]}
   - name: zone_changes
+    description: One row per pickup zone with at least 500,000 Uber and Lyft pickups in 2024. Compares full calendar years.
     columns:
       - name: zone_id
         data_tests: [unique, not_null]

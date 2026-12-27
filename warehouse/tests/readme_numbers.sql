@@ -16,7 +16,7 @@ actual as (
     select 'zone with taxis', change_pct from {{ ref('region_by_year') }}
     where trip_year = 2025 and region = 'Fee zone' and service_group = 'All three'
     union all
-    select t.time_of_day, t.change_pct from {{ ref('time_of_day') }} as t where t.trip_year = 2025
+    select t.time_of_day, t.change_pct from {{ ref('trips_by_time_of_day') }} as t where t.trip_year = 2025
 )
 select e.name, e.value as expected, a.value as actual
 from expected as e left join actual as a on e.name = a.name

@@ -83,7 +83,7 @@ What I can't rule out:
 5. `schedule.py` runs all of that in order with Dagster. It looks for a new month and stops there if there isn't one. If any step fails, the next check tries again.
 6. GitHub runs `schedule.py` every day, so new months get processed without my laptop.
 
-The first real refresh through Dagster was on December 27, 2026. It picked up all ten months from January to October 2026, about 250 million rows, and finished in 3 minutes and 18 seconds on my laptop. Every check passed and the 2024 and 2025 dashboard files came out unchanged.
+The first real refresh through Dagster was on December 27, 2026. It picked up all ten months from January to October 2026, about 250 million rows, and finished in 3 minutes and 18 seconds on my laptop. Every check passed and the 2024 and 2025 dashboard files came out unchanged. The first GitHub run rebuilt all 46 months from scratch in about 20 minutes, and its CSVs were identical to the ones from my laptop.
 
 The dashboard and the results here stop at December 2025 on purpose, so they compare full years. Newer months go into the `monthly_trips` table. The tests run on GitHub with every push.
 

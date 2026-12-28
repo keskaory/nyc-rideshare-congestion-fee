@@ -21,6 +21,13 @@ GOOD = dict(hvfhs_license_num="HV0003", request_datetime=datetime(2025, 1, 6, 8,
             tips=3.0, driver_pay=15.0, cbd_congestion_fee=1.5)
 
 
+@pytest.fixture(autouse=True)
+def zone_names_already_downloaded(tmp_path_factory, monkeypatch):
+    lookup = tmp_path_factory.mktemp("lookup") / "zones.csv"
+    lookup.touch()
+    monkeypatch.setattr(p, "LOOKUP", lookup)
+
+
 @pytest.fixture(scope="module")
 def spark():
     return p.get_spark()

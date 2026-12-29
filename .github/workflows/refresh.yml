@@ -4,7 +4,8 @@ on:
     - cron: "17 11 * * *"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 concurrency: refresh
 jobs:
   refresh:
@@ -27,13 +28,38 @@ jobs:
           path: data/summary
           key: summary-
       - run: python schedule.py
+      # The CSVs only change when there is a new month. The commit uses the name on the latest commit.
+      - id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- tableau; then
+            echo "no new data"
+            exit 0
+          fi
+          month=$(cat data/summary/last_refresh)
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git switch -C new-data
+          git commit -m "load trips through $month" -- tableau
+          git push --force origin new-data
+          open=$(gh pr list --head new-data --state open --json number --jq length)
+          if [ "$open" = 0 ]; then
+            gh pr create --base main --head new-data --title "load new trip data" \
+              --body "The city published new trips. The export checks and dbt tests passed before this was opened."
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # Without this marker, the next run tries again.
+      - if: failure() && steps.publish.outcome == 'failure'
+        run: rm -f data/summary/last_refresh
       # Save the finished months even if a later step failed, so the next run can continue from there.
       - if: always()
         uses: actions/cache/save@v4
         with:
           path: data/summary
           key: summary-${{ hashFiles('data/summary/**') }}
-      - uses: actions/upload-artifact@v4
+      - if: steps.publish.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
         with:
           name: tables
           path: |

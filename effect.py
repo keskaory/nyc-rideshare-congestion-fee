@@ -6,6 +6,7 @@ from 2024 to 2025 (the fee) and from 2023 to 2024 (a placebo, since there was no
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
+from scipy import stats
 
 GROUPS = {"Uber + Lyft": ["Uber", "Lyft"], "with taxis": ["Uber", "Lyft", "Taxi"],
           "Uber": ["Uber"], "Lyft": ["Lyft"], "taxis": ["Taxi"]}
@@ -87,6 +88,21 @@ def zone_change_2026(trips, group):
     t = trips[trips.service.isin(GROUPS[group]) & (trips.region == "Fee zone") & iso.week.between(*WEEKS_2026)]
     total = t.groupby(iso.year).trips.sum()
     return 100 * (total[2026] / total[2025] - 1)
+
+
+def quarterly_change(trips, control, zone="Fee zone"):
+    """Percent change in the Uber and Lyft gap from the same weeks a year earlier, by 13-week quarter, with 95% ranges.
+
+    The last quarter only has the first four weeks of October 2026. Weekly changes are close to independent here,
+    so each range is a plain t interval. HAC errors come out too small with this few weeks.
+    """
+    gap = weekly_gap(trips, GROUPS["Uber + Lyft"], control, zone, last_year=2026)
+    gap = gap[(gap.year < 2026) | (gap.week <= WEEKS_2026[1])]
+    change = gap.pivot(index="week", columns="year", values="gap").diff(axis=1).unstack().dropna().rename("change").reset_index()
+    change["quarter"] = (change.week - 1) // 13 + 1
+    q = change.groupby(["year", "quarter"]).change.agg(["mean", "sem", "count"])
+    margin = q["sem"] * stats.t.ppf(0.975, q["count"] - 1)
+    return pd.DataFrame({"change": q["mean"], "low": q["mean"] - margin, "high": q["mean"] + margin}).apply(np.expm1) * 100
 
 
 def checks_2026(trips):

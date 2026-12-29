@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 
-GROUPS = {"Uber + Lyft": ["Uber", "Lyft"], "All three": ["Uber", "Lyft", "Taxi"],
-          "Uber": ["Uber"], "Lyft": ["Lyft"], "Taxi": ["Taxi"]}
+GROUPS = {"Uber + Lyft": ["Uber", "Lyft"], "with taxis": ["Uber", "Lyft", "Taxi"],
+          "Uber": ["Uber"], "Lyft": ["Lyft"], "taxis": ["Taxi"]}
 CONTROLS = ["Rest of Manhattan", "Outside Manhattan"]
 
 
@@ -51,12 +51,16 @@ def smallest_detectable(gap):
     return 100 * 2.8 * (np.log1p(high / 100) - np.log1p(low / 100)) / (2 * 1.98)
 
 
+def table_rows(trips):
+    """The rows of the two README tables."""
+    return [f"| {group} | {control[0].lower() + control[1:]} | {describe(weekly_gap(trips, services, control))} |"
+            for group, services in GROUPS.items() for control in CONTROLS]
+
+
 def main():
     trips = pd.read_csv("tableau/trips_by_region.csv", parse_dates=["trip_date"])
-    print("| trips | compared with | 2023 to 2024 (placebo) | 2024 to 2025 (fee) | difference |\n|---|---|---|---|---|")
-    for group, services in GROUPS.items():
-        for control in CONTROLS:
-            print(f"| {group} | {control[0].lower() + control[1:]} | {describe(weekly_gap(trips, services, control))} |")
+    print("| trips | compared with | 2023 to 2024 (no fee) | 2024 to 2025 (fee) | difference |\n|---|---|---|---|---|")
+    print(*table_rows(trips), sep="\n")
     for control in CONTROLS:
         gap = weekly_gap(trips, ["Uber", "Lyft"], control)
         before, fee = winter_change(gap)

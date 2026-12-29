@@ -345,3 +345,14 @@ def test_effect_recovers_a_known_drop():
     assert found["fee year"][0] == pytest.approx(-9.8, abs=0.5)
     low, high = found["difference"][1:]
     assert low < -8 < high and high - low < 2
+
+
+def test_readme_matches_the_model():
+    readme = open("README.md").read()
+    trips = pd.read_csv("tableau/trips_by_region.csv", parse_dates=["trip_date"])
+    in_readme = [line for line in readme.splitlines() if line.startswith("|") and " to " in line and "%" in line]
+    assert in_readme == effect.table_rows(trips)
+    near, far = (effect.smallest_detectable(effect.weekly_gap(trips, ["Uber", "Lyft"], c)) for c in effect.CONTROLS)
+    assert f"about {near:.1f}% against the rest of Manhattan, or {far:.1f}% against everywhere else" in readme
+    pretend = effect.weekly_gap(trips, ["Uber", "Lyft"], "Outside Manhattan", zone="Rest of Manhattan")
+    assert f"I got a difference of {effect.describe(pretend).split(' | ')[-1]}" in readme

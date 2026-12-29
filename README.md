@@ -74,18 +74,37 @@ What I can't rule out:
 - Normal ups and downs between years. I only have two year-to-year changes, and the ranges only cover week-to-week noise. When I pretended the rest of Manhattan was the fee zone, I got a difference of -1.6% (-2.9 to -0.4), and it isn't in the zone at all.
 - The fee affecting the areas I'm comparing with. About 3% of those trips paid it in 2025, and probably more than that in the rest of Manhattan.
 
+## what about 2026?
+
+The fee's second year isn't over, so this only covers January 5 to October 25, 2026, compared with the same weeks in earlier years. That's why the older columns don't quite match the tables above. The last column compares the 2026 change with the one from before the fee.
+
+| trips | compared with | 2023 to 2024 (no fee) | 2024 to 2025 (fee) | 2025 to 2026 (fee) | 2026 vs before the fee |
+|---|---|---|---|---|---|
+| Uber + Lyft | rest of Manhattan | -5.5% (-6.4 to -4.5) | -4.8% (-5.5 to -4.2) | -5.9% (-6.9 to -4.9) | -0.5% (-2.0 to +1.0) |
+| Uber + Lyft | outside Manhattan | -7.8% (-9.3 to -6.2) | -8.6% (-10.4 to -6.7) | -10.3% (-13.2 to -7.2) | -2.7% (-6.2 to +1.0) |
+| with taxis | rest of Manhattan | -3.8% (-4.8 to -2.9) | -2.3% (-2.8 to -1.7) | -6.1% (-7.1 to -5.0) | -2.3% (-3.8 to -0.8) |
+| with taxis | outside Manhattan | -5.7% (-7.7 to -3.7) | -4.4% (-5.8 to -3.1) | -10.7% (-13.4 to -7.8) | -5.3% (-8.8 to -1.6) |
+
+For Uber and Lyft, the answer is the same as before. Their trips in the zone fell 1.5% from 2025 to 2026, but the zone lost ground at a rate I can't tell apart from the one before the fee.
+
+With taxis it looks different. Total trips in the zone fell 2.6%, and the zone lost ground faster than it did before the fee. I still wouldn't put that on the fee:
+
+- It showed up in the fee's second year, not its first. A delayed effect is possible, but this can't separate one from anything else that changed in 2026.
+- Pretending the rest of Manhattan is the fee zone, with taxis in 2026 included, gives -3.0% (-5.4 to -0.5). So a similar drop shows up where there's no zone at all.
+- It isn't just the [February blizzard](https://www.claimsjournal.com/news/national/2026/02/23/335841.htm). Without the weeks from January 19 to March 1, the last column with taxis is -2.1% (-3.4 to -0.8) and -4.2% (-6.7 to -1.7).
+
 ## how it works
 
 1. `pipeline.py` downloads a month of Uber, Lyft and taxi trips, cleans and summarizes them in Spark, then deletes the raw files before they can pile up. All 36 months are 19.8 GB, which I didn't want sitting on my laptop. If it stops partway, it picks up at the month it was on.
 2. `export.py` checks for missing hours, missing companies, odd totals or prices, and tables that don't match, then writes the CSVs in `tableau/`.
-3. `effect.py` makes the two model tables above, and `chart.py` draws the chart. It's a difference-in-differences regression on weekly trips.
+3. `effect.py` makes the model tables above, and `chart.py` draws the chart. It's a difference-in-differences regression on weekly trips.
 4. `warehouse/` has the SQL models. dbt builds them in DuckDB and tests them, including whether the 2025 trip changes in this README still match the data. They also run in BigQuery, so they aren't tied to my laptop. That copy only holds the summary tables, not the raw trips.
 5. `schedule.py` runs all of that in order with Dagster. It looks for a new month and stops there if there isn't one. If any step fails, the next check tries again.
 6. GitHub runs `schedule.py` every day, so new months get processed without my laptop. When there is one, it opens a pull request with the updated CSVs.
 
 The first real refresh through Dagster was on December 27, 2026. It picked up all ten months from January to October 2026, about 250 million rows, and finished in 3 minutes and 18 seconds on my laptop. Every check passed and the 2024 and 2025 dashboard files came out unchanged. The first GitHub run rebuilt all 46 months from scratch in about 20 minutes, and its CSVs were identical to the ones from my laptop.
 
-The dashboard and the results here stop at December 2025 on purpose, so they compare full years. Newer months go into the `monthly_trips` table. The tests run on GitHub with every push.
+The dashboard and the main results stop at December 2025 on purpose, so they compare full years. The 2026 section stops at October 25, and newer months go into the `monthly_trips` table. The tests run on GitHub with every push.
 
 ## data decisions
 

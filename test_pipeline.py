@@ -351,8 +351,13 @@ def test_readme_matches_the_model():
     readme = open("README.md").read()
     trips = pd.read_csv("tableau/trips_by_region.csv", parse_dates=["trip_date"])
     in_readme = [line for line in readme.splitlines() if line.startswith("|") and " to " in line and "%" in line]
-    assert in_readme == effect.table_rows(trips)
+    assert in_readme == effect.table_rows(trips) + effect.table_rows_2026(trips)
     near, far = (effect.smallest_detectable(effect.weekly_gap(trips, ["Uber", "Lyft"], c)) for c in effect.CONTROLS)
     assert f"about {near:.1f}% against the rest of Manhattan, or {far:.1f}% against everywhere else" in readme
     pretend = effect.weekly_gap(trips, ["Uber", "Lyft"], "Outside Manhattan", zone="Rest of Manhattan")
     assert f"I got a difference of {effect.describe(pretend).split(' | ')[-1]}" in readme
+    assert f"Their trips in the zone fell {-effect.zone_change_2026(trips, 'Uber + Lyft'):.1f}%" in readme
+    assert f"Total trips in the zone fell {-effect.zone_change_2026(trips, 'with taxis'):.1f}%" in readme
+    near, far, pretend = effect.checks_2026(trips)
+    assert f"the last column with taxis is {near} and {far}" in readme
+    assert f"with taxis in 2026 included, gives {pretend}" in readme

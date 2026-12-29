@@ -93,11 +93,17 @@ With taxis it looks different. Total trips in the zone fell 2.6%, and the zone l
 - Pretending the rest of Manhattan is the fee zone, with taxis in 2026 included, gives -3.0% (-5.4 to -0.5). So a similar drop shows up where there's no zone at all.
 - It isn't just the [February blizzard](https://www.claimsjournal.com/news/national/2026/02/23/335841.htm). Without the weeks from January 19 to March 1, the last column with taxis is -2.1% (-3.4 to -0.8) and -4.2% (-6.7 to -1.7).
 
+The same thing by quarter, for Uber and Lyft:
+
+![Change in the Uber and Lyft gap by quarter from a year earlier, 2024 to October 2026, in three panels. The fee zone loses ground at a similar pace in most quarters. January to March 2026 drops much further against outside Manhattan, both for the fee zone and for the rest of Manhattan.](tableau/gap_by_quarter.png)
+
+Against the rest of Manhattan, the zone lost between 4.3% and 7.2% every quarter, with or without the fee. The biggest move is January to March 2026, the quarter with the blizzard, when the zone lost 15.0% against everywhere outside Manhattan. The rest of Manhattan lost 8.4% against those same areas that quarter, so much of that drop wasn't specific to the zone. The ranges are rough, since each quarter has 13 weeks at most.
+
 ## how it works
 
 1. `pipeline.py` downloads a month of Uber, Lyft and taxi trips, cleans and summarizes them in Spark, then deletes the raw files before they can pile up. All 36 months are 19.8 GB, which I didn't want sitting on my laptop. If it stops partway, it picks up at the month it was on.
 2. `export.py` checks for missing hours, missing companies, odd totals or prices, and tables that don't match, then writes the CSVs in `tableau/`.
-3. `effect.py` makes the model tables above, and `chart.py` draws the chart. It's a difference-in-differences regression on weekly trips.
+3. `effect.py` makes the model tables above, and `chart.py` draws the charts. It's a difference-in-differences regression on weekly trips.
 4. `warehouse/` has the SQL models. dbt builds them in DuckDB and tests them, including whether the 2025 trip changes in this README still match the data. They also run in BigQuery, so they aren't tied to my laptop. That copy only holds the summary tables, not the raw trips.
 5. `schedule.py` runs all of that in order with Dagster. It looks for a new month and stops there if there isn't one. If any step fails, the next check tries again.
 6. GitHub runs `schedule.py` every day, so new months get processed without my laptop. When there is one, it opens a pull request with the updated CSVs.

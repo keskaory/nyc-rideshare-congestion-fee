@@ -361,3 +361,9 @@ def test_readme_matches_the_model():
     near, far, pretend = effect.checks_2026(trips)
     assert f"the last column with taxis is {near} and {far}" in readme
     assert f"with taxis in 2026 included, gives {pretend}" in readme
+    near = -effect.quarterly_change(trips, "Rest of Manhattan").change
+    assert f"between {near.min():.1f}% and {near.max():.1f}% every quarter" in readme
+    far = -effect.quarterly_change(trips, "Outside Manhattan").change
+    assert far.idxmax() == (2026, 1) and f"the zone lost {far.max():.1f}% against" in readme
+    pretend = -effect.quarterly_change(trips, "Outside Manhattan", "Rest of Manhattan").change
+    assert f"The rest of Manhattan lost {pretend[2026, 1]:.1f}% against" in readme

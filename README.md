@@ -81,7 +81,7 @@ What I can't rule out:
 3. `effect.py` makes the two model tables above, and `chart.py` draws the chart. It's a difference-in-differences regression on weekly trips.
 4. `warehouse/` has the SQL models. dbt builds them in DuckDB and tests them, including whether the 2025 trip changes in this README still match the data. They also run in BigQuery, so they aren't tied to my laptop. That copy only holds the summary tables, not the raw trips.
 5. `schedule.py` runs all of that in order with Dagster. It looks for a new month and stops there if there isn't one. If any step fails, the next check tries again.
-6. GitHub runs `schedule.py` every day, so new months get processed without my laptop.
+6. GitHub runs `schedule.py` every day, so new months get processed without my laptop. When there is one, it opens a pull request with the updated CSVs.
 
 The first real refresh through Dagster was on December 27, 2026. It picked up all ten months from January to October 2026, about 250 million rows, and finished in 3 minutes and 18 seconds on my laptop. Every check passed and the 2024 and 2025 dashboard files came out unchanged. The first GitHub run rebuilt all 46 months from scratch in about 20 minutes, and its CSVs were identical to the ones from my laptop.
 
